@@ -285,10 +285,43 @@ function renderOutcome(choice, changes) {
   (result.textContent ? result : next).focus();
 }
 
+// 使用已選定的結局來源，避免多個條件同時成立時誤報原因。
+const earlyReasons = {
+  體力: "你的體力已耗盡，無法繼續大學生活。",
+  社交: "你的社交能力已耗盡，無法繼續大學生活。",
+  金錢: "你的金錢已耗盡，無法負擔接下來的大學生活。",
+  壓力: "你的壓力已超出負荷，無法繼續大學生活。"
+};
+
+const eventReasons = {
+  "CAM003-A": "你覺得校園裡的怪味樹很香，外星人身分曝光，大學生活就此中斷。",
+  "CAM010-B": "你走過二一門後，連續三學期有一半以上的科目不及格，因此被退學。",
+  "DOR003-C": "神秘買家把你關起來研製宿舍限定香水，你無法回校上課。",
+  "FOD001-B1": "你為了省下滷味錢參加魷魚遊戲，贏得最終獎金，大學生活就此告一段落。",
+  "SOC006-B": "你在高爾夫球場遇到金主，從此被包養，大學生活就此中斷。",
+  "SPE001-C": "你喝醉走進鳳梨田，被做成地瓜球，沒辦法再回教室上課。"
+};
+
+function graduationReason(ending, early) {
+  const id = ending.ending_id;
+  if (early) return eventReasons[id] || earlyReasons[ending.stat] || "";
+  if (id === "END008") return "你選擇退學經營健身頻道，提前結束了大學學業。";
+  if (id === "END010") return "你的學業表現未達要求，未能完成大學學業。";
+  if (["END009", "END011", "END012", "END013", "END014"].includes(id)) {
+    return "你的學業表現未達畢業要求，因此需要延長修業時間。";
+  }
+  return "";
+}
+
 function renderGraduation(ending) {
   const { player, initialStats, history } = state;
   graduation.dataset.ending = ending.ending_id;
-  find("ending-stage").textContent = state.early ? semesterName(state.semester) + " · 提前結局" : "畢業快樂 · 八個學期已完成";
+  const reason = graduationReason(ending, state.early);
+  find("graduation-reason").hidden = !reason;
+  find("reason-text").textContent = reason;
+  find("ending-stage").textContent = state.early
+    ? semesterName(state.semester) + " · 提前結局"
+    : reason ? "八個學期已完成" : "畢業快樂 · 八個學期已完成";
   find("ending-title").textContent = ending.text;
   find("ending-review").textContent = [player.name, `共做出 ${history.length} 次選擇`, history.at(-1)?.result].join("\n");
   find("ending-art").replaceChildren(endingImage(ending.ending_id));
