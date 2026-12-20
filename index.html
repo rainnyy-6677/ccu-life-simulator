@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173329">
+  <title>中正人生模擬器——我的大學四年</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- 用相對路徑載入資料和程式，支援本機開啟與 GitHub Pages。 -->
+  <script defer src="characters.generated.js"></script>
+  <script defer src="campuses.js"></script>
+  <script defer src="events.generated.js"></script>
+  <script defer src="basic-events.generated.js"></script>
+  <script defer src="abs-events.generated.js"></script>
+  <script defer src="endings.js"></script>
+  <script defer src="reactions.js"></script>
+  <script defer src="ui.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell brand"><span class="brand-mark" aria-hidden="true"></span>CCU Life Simulator
+      <button id="gallery-button" type="button" aria-haspopup="dialog">結局圖鑑</button>
+    </div>
+  </header>
+  <dialog id="gallery" aria-labelledby="gallery-title">
+    <form method="dialog"><button class="secondary">關閉</button></form>
+    <h2 id="gallery-title">結局圖鑑</h2>
+    <p id="gallery-count"></p>
+    <ol id="gallery-list"></ol>
+  </dialog>
+  <dialog id="notice" aria-labelledby="notice-text">
+    <p id="notice-text">內容僅供娛樂，許多訊息請勿當真</p>
+    <form method="dialog"><button class="primary" value="play">開始遊戲</button>
+      <button class="secondary" value="cancel">取消</button></form>
+  </dialog>
+  <main class="shell">
+    <section id="home" aria-labelledby="home-title">
+      <div class="cover">
+        <div class="cover-copy">
+          <p class="eyebrow"><span class="pixel-dot"></span> 國立中正大學 · 校園文字 RPG</p>
+          <h1 id="home-title">中正人生<br>模擬器</h1>
+          <p class="subtitle">我的大學四年</p>
+          <p class="intro">恭喜錄取國立中正大學！接下來的四年，你將面對選課大戰、宿舍生活、社團誘惑，以及永遠不知道什麼時候會攻擊你的噴水池。你能順利畢業嗎？</p>
+          <div class="actions">
+            <button id="start" disabled class="primary" type="button">開始遊戲 <span aria-hidden="true">▸</span></button>
+            <a class="text-link" href="#how-to">遊戲玩法 ↓</a>
+          </div>
+        </div>
+        <figure class="cover-art">
+          <img src="assets/campus.svg" width="480" height="440" alt="夕陽下的像素校園，樹林和校舍倒映在寧靜湖畔">
+          <figcaption><span class="pixel-dot"></span> 寧靜湖畔 <span class="caption-note">民雄 · 嘉義</span></figcaption>
+        </figure>
+      </div>
+      <div class="home-info">
+        <section id="how-to" class="panel">
+          <h2>遊戲玩法</h2>
+          <ol class="instructions">
+            <li><b>新生報到</b><span>隨機取得姓名、學系、頭像與座右銘。</span></li>
+            <li><b>做出選擇</b><span>每學期最多遇到三個事件，選項會改變屬性。</span></li>
+            <li><b>迎接畢業</b><span>走過八學期，讓四年的選擇決定你的結局。</span></li>
+          </ol>
+        </section>
+        <section class="panel team">
+          <h2>製作團隊</h2>
+          <!-- 可直接填上小組名稱與組員姓名。 -->
+          <p>程式設計期末專題</p>
+          <p class="muted">組別與組員名單待補</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="game" hidden aria-labelledby="semester-title">
+      <header class="game-heading">
+        <div>
+          <p id="semester-count" class="eyebrow"></p>
+          <h1 id="semester-title" tabindex="-1"></h1>
+        </div>
+        <button id="restart" class="secondary" type="button">重新開始</button>
+      </header>
+      <div class="game-grid">
+        <section class="panel character" aria-labelledby="player-name">
+          <div class="character-head">
+            <img id="player-avatar" class="portrait" width="62" height="62" alt="">
+            <div><p class="eyebrow">學生證</p><h2 id="player-name"></h2></div>
+          </div>
+          <p id="player-campus" class="muted"></p>
+          <div class="motto">
+            <p id="player-motto"></p>
+            <p id="motto-author" hidden></p>
+          </div>
+          <dl id="stats"></dl>
+        </section>
+        <section id="story" class="panel story" aria-labelledby="event-title">
+          <div id="story-copy">
+            <h2 id="event-title" tabindex="-1"></h2>
+          </div>
+          <div id="choices"></div>
+          <figure id="reaction" aria-live="polite" hidden></figure>
+          <div id="event-outcome" class="outcome" hidden>
+            <h3>選擇結果</h3>
+            <p id="result" tabindex="-1"></p>
+          </div>
+          <div class="actions continue"><button id="next" class="primary" type="button"></button></div>
+        </section>
+        <aside class="panel journey" aria-labelledby="journey-title">
+          <h2 id="journey-title">大學旅程</h2>
+          <p id="journey-count" class="muted"></p>
+          <progress id="journey-bar" aria-label="已完成學期" max="8" value="0"></progress>
+          <ol id="timeline" aria-label="八個學期的進度"></ol>
+          <p id="term-events" class="term-events"></p>
+          <h3>近期回憶</h3>
+          <ul id="recent-events" class="recent-events"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="graduation" class="graduation" hidden aria-labelledby="ending-title">
+      <header class="graduation-cover">
+        <div>
+          <p class="eyebrow" id="ending-stage"></p>
+          <h1 id="ending-title" tabindex="-1"></h1>
+          <button id="graduation-restart" class="primary" type="button">重新開始遊戲 <span aria-hidden="true">▸</span></button>
+        </div>
+        <div id="ending-art"></div>
+      </header>
+      <div class="graduation-grid">
+        <section class="panel" aria-labelledby="growth-title">
+          <h2 id="growth-title">屬性變化</h2>
+          <table class="growth-table" aria-labelledby="growth-title">
+            <thead><tr><th scope="col">屬性</th><th scope="col">入學</th><th scope="col">結算</th></tr></thead>
+            <tbody id="growth-rows"></tbody>
+          </table>
+        </section>
+        <section class="panel review" aria-labelledby="review-title">
+          <h2 id="review-title">遊戲回顧</h2>
+          <p id="ending-review"></p>
+        </section>
+      </div>
+      <section class="panel memories" aria-labelledby="history-title">
+        <h2 id="history-title">校園回憶</h2>
+        <div id="history-list"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
