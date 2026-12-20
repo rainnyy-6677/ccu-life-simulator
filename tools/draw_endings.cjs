@@ -1,4 +1,4 @@
-// Source for the 49 standalone 640×480 SVG ending cards. No external images or fonts required.
+// Source for the standalone 640×480 SVG ending cards. No external images or fonts required.
 const fs = require("node:fs"), path = require("node:path");
 const dir = path.resolve(__dirname, "../assets/endings");
 fs.mkdirSync(dir,{recursive:true});
@@ -123,8 +123,36 @@ scene("FOD001-B1","night",kid(80,50,1.37,"cool",dark)+p("M61 27L57 9 71 16 80 3 
 scene("SPE001-C","burst",p("M0 0H35Q34 39 0 67ZM160 0H125Q126 39 160 67Z",red)+dot(80,100,51,dark,12)+dot(80,93,51,red,10)+p("M60 64L39 49M100 64L120 45M72 78L65 93M89 79L96 93",none,4)+dot(80,54,31,orange,30)+dot(77,50,26,sun,25,0)+g(80,55,1.45,face("cool"))+mic(114,41,.96)+g(80,18,1,star)+steam(48,33)+shine(35,70)+shine(126,77));
 scene("CAM003-A","night",g(115,26,1.1,ufo,12)+p("M30 43L20 21M62 43L71 21",none,3)+dot(20,20,5,mint)+dot(71,20,5,mint)+g(46,62,1.6,dot(0,0,21,mint,19)+dot(-9,-2,5,ink,8)+dot(9,-2,5,ink,8)+p("M-3 10q3 4 6 0"))+g(117,81,1.27,head("wow"),19)+shine(90,49));
 scene("CAM010-B","day",box(0,31,72,13,red)+box(9,42,13,58,brown)+box(57,42,13,58,brown)+box(18,19,39,17,white,2)+label(38,31,10,"CCU")+kid(110,58,1.08,"wow",jade,"run",26)+g(94,19,.91,hat,29)+paper(48,82,1.05,-15,"X")+p("M61 59h26M72 66h11M53 109h75",none,2));
-if(scenes.length!==49 || new Set(scenes.map(([id])=>id)).size!==49) throw Error("Duplicate or missing scene");
+const patron = g(0,0,1,
+  p("M-21 36L-19 20Q0 7 19 20L22 36Z",dark)+p("M-11 16L0 34 11 16",white)+p("M-3 16H3L2 21 4 26 0 32 -4 26 -2 21Z",sun)+
+  dot(0,0,16,ink,17)+label(0,9,22,"?",white)+box(-14,-27,28,16,dark,2)+box(-14,-17,28,5,sun)+box(-22,-12,44,4,ink));
+const wad = box(-12,-6,24,12,jade)+box(-12,-8,24,10,mint)+dot(0,-3,4,jade)+box(-2,-8,4,14,sun,0,1);
+const scent = box(-6,-24,12,13,sun)+box(-8,-28,20,5,ink)+box(9,-27,5,3,white,0,1)+
+  box(-18,-14,36,36,orange,6)+box(-15,-7,30,26,"#c4d755",4,1)+
+  p("M-6 0l-2-6 6 2 4-5 2 6 5-2 -3 7Z",red)+dot(0,6,9,white)+dot(-3,4,1,ink)+dot(3,4,1,ink)+p("M-4 8H4L0 12Z",orange,1);
+scene("DOR003-C","burst",
+  g(33,51,1.02,patron,-7)+kid(122,46,1.14,"wow",jade,"up",8)+
+  g(77,34,1,p("M-7 0l-5-6 6-4 -6-6 5-8M2 -2l5-6 -5-7 4-6",none,3).replace("<path",'<path stroke="#64862d"'))+
+  g(80,72,1.27,scent,-6)+
+  repeat(5,j=>repeat(5-j,i=>g(10+i*22,112-j*8,.92,wad,j%2?4:-3)))+
+  repeat(4,j=>repeat(4-j,i=>g(151-i*21,111-j*8,.91,wad,j%2?-6:4)))+
+  g(77,108,1.2,wad,8)+coin(106,93,.82)+coin(52,81,.77)+shine(101,21)+shine(20,70)+shine(144,17));
+const limo = p("M-39 0L-30-9H-15L-5-19H19L30-9 41-6V6H-39Z",sun)+
+  p("M-10-9L-3-16H16L24-9Z",blue)+p("M6-16v7M-36-2h73",none,1)+
+  repeat(2,i=>dot(-24+i*49,6,7,ink)+dot(-24+i*49,6,3,white))+box(32,-5,7,4,white);
+scene("SOC006-B","day",
+  dot(80,102,101,"#7fbd60",30,0)+dot(36,97,30,mint,10,0)+dot(19,96,6,ink,2)+
+  p("M19 96V26")+p("M19 26l24 7 -24 8Z",red)+
+  g(124,50,.94,patron,4)+g(119,91,.94,limo)+
+  shadow(63,107,19)+kid(63,65,.99,"cool",plum,"up")+
+  p("M52 72l11 12 10-12",none,2).replace("<path",'<path stroke="#ffca54"')+coin(63,84,.48)+
+  p("M42 69L29 103l9 3",none,2.6)+dot(43,105,3,white)+
+  p("M50 43l-4-14 11 7 6-12 6 12 12-8 -5 15Z",sun)+
+  g(92,64,.55,p("M0-9L12-1 0 12 -12-1Z",sky)+box(-3,11,6,15,sun)+p("M2 23h9",none,4),-32)+
+  shine(91,34)+shine(145,73,.7)+shine(99,103,.8));
+if(scenes.length!==51 || new Set(scenes.map(([id])=>id)).size!==51) throw Error("Duplicate or missing scene");
 scenes.forEach(([id,mode,art],index)=>{
+ if(process.argv.length>2 && !process.argv.slice(2).includes(id)) return;
  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 160 120" stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">${background(mode,index)}${art}</svg>\n`;
  fs.writeFileSync(path.join(dir,id+".svg"),svg);
 });

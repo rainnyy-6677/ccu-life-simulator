@@ -32,10 +32,10 @@ async function test() {
       }
       return amounts;
     });
-    assert.deepEqual(balances,[9000,9000,9000,8700,8700,8700,8400,8400,8400,8100]);
-    assert.deepEqual(await page.evaluate(()=>state.history.map(h=>h.livingCost)),[0,0,300,0,0,300,0,0,300]);
+    assert.deepEqual(balances,[9000,9000,9000,8200,8200,8200,7400,7400,7400,6600]);
+    assert.deepEqual(await page.evaluate(()=>state.history.map(h=>h.livingCost)),[0,0,800,0,0,800,0,0,800]);
     const badge = page.locator(".living-cost");
-    assert.equal(await badge.textContent(),"生活費 −$300");
+    assert.equal(await badge.textContent(),"生活費 −$800");
     assert.equal(await badge.evaluate(el=>getComputedStyle(el).color),"rgb(177, 39, 32)");
     await page.click("#next");
     assert.ok(await badge.isVisible());
@@ -46,27 +46,27 @@ async function test() {
       const {effects,changes,livingCost}=state.history.at(-1);
       return [balance,effects.money,changes.money,livingCost];
     });
-    assert.deepEqual(combined,[8500,-200,-200,300]);
+    assert.deepEqual(combined,[8000,-200,-200,800]);
     await page.click("#restart");
     await page.click("#notice .primary");
     await page.waitForFunction(()=>state.history.length===0);
     assert.equal(await badge.count(),0);
-    assert.deepEqual(await page.evaluate(()=>[state.player.stats.money,answer(),answer(),answer(150)]),[9000,9000,9000,8850]);
-    for(const balance of [300,100]) {
+    assert.deepEqual(await page.evaluate(()=>[state.player.stats.money,answer(),answer(),answer(150)]),[9000,9000,9000,8350]);
+    for(const balance of [800,100]) {
       const result=await page.evaluate(amount=>{
         startGame();answer();answer();state.player.stats.money=amount;
         return [answer(),state.finished,state.early,graduation.dataset.ending];
       },balance);
       assert.deepEqual(result.slice(0,3),[0,true,true]);
       assert.match(result[3],/^END0(38|39|40|41|42)$/);
-      assert.equal(await page.locator("#growth-rows .living-cost").textContent(),"生活費 −$300");
+      assert.equal(await page.locator("#growth-rows .living-cost").textContent(),"生活費 −$800");
       console.log(balance,"->",result);
     }
     const simultaneous=await page.evaluate(()=>{
       const original=Math.random;
       try {
         return [0,0.99].map(roll=>{
-          startGame();answer();answer();state.player.stats.money=300;
+          startGame();answer();answer();state.player.stats.money=800;
           Math.random=()=>roll;
           answer(0,endingCatalog.get("SPE001-C"));
           return graduation.dataset.ending;

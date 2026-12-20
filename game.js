@@ -1,7 +1,7 @@
 const TOTAL_SEMESTERS = 8;
 const EVENTS_PER_SEMESTER = 3;
 const LIVING_COST_INTERVAL = 3;
-const LIVING_COST = 300;
+const LIVING_COST = 800;
 const DEFAULT_CAMPUS = "ccu";
 const years = ["大一", "大二", "大三", "大四"];
 const campusEvents = typeof generatedEvents !== "undefined" && Array.isArray(generatedEvents)

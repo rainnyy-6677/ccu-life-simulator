@@ -81,7 +81,7 @@ async function main() {
             expected[key]=key==="money"?value:Math.max(0,Math.min(100,value));
             if(expected[key]!==current.stats[key]) changed=true;
           }
-          const fee = seen.size % 3 === 0 ? 300 : 0;
+          const fee = seen.size % 3 === 0 ? 800 : 0;
           expected.money = Math.max(0, expected.money - fee);
           assert.equal(after.last.livingCost, fee);
           assert.deepEqual(after.stats,expected);
@@ -116,7 +116,7 @@ async function main() {
     assert.ok(advanced && changed && graduated && directHit);
     await page.reload();
     await page.click("#gallery-button");
-    assert.equal(await page.locator("#gallery-list li").count(),49);
+    assert.equal(await page.locator("#gallery-list li").count(),51);
     assert.ok(await page.locator("#gallery-list .known").count()>0);
     assert.deepEqual(errors,[]);
     console.log("PASS live homepage");

@@ -19,11 +19,11 @@ async function test() {
     page.setDefaultTimeout(5000);
     await page.goto(pathToFileURL(path.join(root,"index.html")).href);
     const rows = await page.evaluate(()=>Array.from(endingCatalog.values()));
-    assert.equal(rows.length,49);
+    assert.equal(rows.length,51);
     const files = rows.map(r=>fs.readFileSync(path.join(root,"assets/endings",r.ending_id+".svg"),"utf8"));
-    assert.equal(new Set(files).size,49);
+    assert.equal(new Set(files).size,51);
     await page.click("#gallery-button");
-    assert.equal(await page.textContent("#gallery-count"),"已解鎖 0 / 49");
+    assert.equal(await page.textContent("#gallery-count"),"已解鎖 0 / 51");
     assert.equal(await page.locator("#gallery-list img").count(),0);
     assert.ok((await page.locator("#gallery-list li").allTextContents()).every(t=>t==="？"));
     assert.equal(photos.length,0);
@@ -46,12 +46,45 @@ async function test() {
     await page.click("#notice .primary");
     await page.waitForSelector("#choices button");
     await page.click("#gallery-button");
-    assert.equal(await page.textContent("#gallery-count"),"已解鎖 1 / 49");
+    assert.equal(await page.textContent("#gallery-count"),"已解鎖 1 / 51");
     assert.ok(photos.length>0 && photos.every(s=>s.endsWith("/CAM003-A.svg")));
     await page.reload();
     await page.click("#gallery-button");
     assert.equal(await page.locator("#gallery-list .known").textContent(),first.text);
     await page.click("#gallery button");
+    // 保留舊存檔，從正式事件池作答並重載，檢查同主題的結局不會互相覆蓋。
+    await page.evaluate(()=>localStorage.setItem("ccu.endings.v3",JSON.stringify(["END044"])));
+    await page.reload();
+    const expected=["END044"];
+    for (const [id,choiceId,money,stress,result,title] of [
+      ["DOR003","C",109000,30,"有個神秘人花重金買下了你的特製香水","被神秘人抓走，關起來研製香水"],
+      ["SOC006","B",8500,35,"沒想到遇到金主，你被包養了","沒想到遇到金主，你被包養了🥳"]
+    ]) {
+      const key=id+"-"+choiceId;
+      const index=await page.evaluate(([id,choiceId])=>{
+        startGame();
+        state.player.stats.stress=50;
+        const event=campusEvents.find(e=>e.id===id);
+        showEvent(event);
+        return event.choices.findIndex(c=>c.id===choiceId &&
+          c.outcomes.length===1 && c.outcomes[0].probability===100);
+      },[id,choiceId]);
+      assert.ok(index>=0);
+      await page.locator("#choices button").nth(index).click();
+      assert.deepEqual(await page.evaluate(()=>[state.early,state.player.stats.money,
+        state.player.stats.stress,state.history.at(-1).result]),[true,money,stress,result]);
+      assert.equal(await page.getAttribute("#graduation","data-ending"),key);
+      assert.equal(await page.textContent("#ending-title"),title);
+      await page.locator("#ending-art img").evaluate(img=>img.decode());
+      assert.equal(await page.getAttribute("#ending-art img","src"),"assets/endings/"+key+".svg");
+      expected.push(key);
+      await page.reload();
+      await page.click("#gallery-button");
+      assert.equal(await page.textContent("#gallery-count"),"已解鎖 "+expected.length+" / 51");
+      assert.deepEqual(await page.evaluate(()=>Array.from(unlocked).sort()),[...expected].sort());
+      assert.ok((await page.locator("#gallery-list .known").allTextContents()).includes(title));
+      await page.click("#gallery button");
+    }
     await page.evaluate(()=>startGame());
     for(const width of [1280,375,320]){
       await page.setViewportSize({width,height:850});
@@ -70,7 +103,7 @@ async function test() {
         }
       });
       await page.click("#gallery-button");
-      assert.equal(await page.textContent("#gallery-count"),"已解鎖 49 / 49");
+      assert.equal(await page.textContent("#gallery-count"),"已解鎖 51 / 51");
       await page.evaluate(async()=>{
         const list=find("gallery-list");
         if(list.scrollWidth>list.clientWidth)throw Error("gallery overflow");
@@ -84,7 +117,7 @@ async function test() {
       await page.click("#gallery button");
     }
     assert.deepEqual(errors,[]);
-    console.log("PASS 49 unique images, 49 captions, 0 locked image requests, restart, reload, money, 1280/375/320px");
+    console.log("PASS 51 unique images, 51 captions, 0 locked image requests, restart, reload, money, 1280/375/320px");
   } finally {await browser.close();}
 }
 test().catch(e=>{console.error(e);process.exitCode=1;});

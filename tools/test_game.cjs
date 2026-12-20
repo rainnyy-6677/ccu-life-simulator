@@ -17,7 +17,7 @@ async function test() {
     page.on("requestfailed", r => errors.push(r.url()));
     await page.goto(pathToFileURL(path.join(root, "index.html")).href);
     await page.click("#gallery-button");
-    assert.equal(await page.locator("#gallery-list li").count(), 49);
+    assert.equal(await page.locator("#gallery-list li").count(), 51);
     assert.equal(await page.locator("#gallery-list li").first().textContent(), "？");
     await page.click("#gallery button");
     await page.evaluate(() => {
@@ -154,7 +154,7 @@ async function test() {
     await page.click("#notice .primary");
     await page.waitForSelector("#choices button");
     await page.evaluate(() => { state.remainingPools=[]; showEvent(campusEvents[0]); });
-    assert.equal(await page.locator("#choices button").last().isDisabled(), true);
+    assert.equal(await page.locator("#choices button").last().isDisabled(), false);
     await page.evaluate(() => {
       Math.random=()=>0.5;
       Object.assign(state.player.stats,{stress:50,social:50,money:5000});

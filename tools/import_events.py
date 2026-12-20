@@ -9,7 +9,8 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parents[1]
 STATS = ("academics", "energy", "social", "stress", "money")
-DIRECT_CHOICES = {("SPE001", "C"), ("CAM003", "A"), ("CAM010", "B")}
+DIRECT_CHOICES = {("SPE001", "C"), ("CAM003", "A"), ("CAM010", "B"),
+                  ("DOR003", "C"), ("SOC006", "B")}
 CATEGORIES = dict(zip("課業 交通 住宿 飲食 社交 校園 特殊".split(),
                       "study transport housing food social campus special".split()))
 BLOCK = re.compile(r"結果 ID：([A-Z]\d+)\n結果描述：(.*?)\n機率：(\d+(?:\.\d+)?)%", re.S)
@@ -75,8 +76,10 @@ def read(root):
         options = list(book["02 選項與結果"].values)
     finally:
         book.close()
+    header = options.pop(0)
     if master.pop(0)[:6] != tuple("事件 ID|事件名稱|類別|劇情描述|稀有度|備註".split("|")) or (
-        options.pop(0)[:11] != tuple("事件 ID|問題|選項 ID|選項文字|結果描述|學業變化|健康體力變化|社交變化|壓力變化|金錢變化（NT$）|備註".split("|"))
+        header[:10] != tuple("事件 ID|問題|選項 ID|選項文字|結果描述|學業變化|健康體力變化|社交變化|壓力變化|金錢變化（NT$）".split("|"))
+        or "備註" not in header
     ):
         raise ValueError("請核對主表欄位")
     rows = json.loads((data / "endings_v3.json").read_text(encoding="utf-8-sig"))["ending_rows"]
@@ -99,8 +102,20 @@ def read(root):
             events[key]["issues"].append("標題重複或基本資料不完整")
     orphan = []
     previous_key = None
-    for line, row in enumerate(options, 2):
-        row = (tuple(row) + (None,) * 11)[:11]
+    # 舊工作簿的備註在 K，線上新版在 L。只補舊版缺少的兩個結局。
+    numbered = [(i, tuple(r[:10]) + (r[header.index("備註")],)) for i, r in enumerate(options, 2)]
+    snapshot = json.loads(Path(__file__).with_name("direct-ending-rows.json").read_text(encoding="utf-8"))
+    def synced(line):
+        r = snapshot[str(line)]
+        return line, tuple(r[:10]) + (r[11] if len(r) > 11 else None,)
+    if not any(r[0] == "SOC006" and any(r[3:10]) for _, r in numbered):
+        numbered = [(i, r) for i, r in numbered if r[0] != "SOC006"]
+        numbered.extend(synced(i) for i in range(191, 195))
+    for line, row in numbered:
+        if row[0] == "SOC006" and row[2]:
+            row = (*row[:2], row[2].translate(str.maketrans("ＡＢＣＤ", "ABCD")), *row[3:])
+        if row[0] == "DOR003" and row[2] == "C" and not row[10] and row[4] == "有個神秘人花重金買下了你的特製香水，你賺到了":
+            line, row = synced(73)
         key, question, cid, label, text = row[:5]
         if key not in events:
             if any(row[:10]):

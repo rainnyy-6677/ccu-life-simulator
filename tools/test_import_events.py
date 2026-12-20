@@ -47,12 +47,17 @@ class ImportTests(unittest.TestCase):
     def test_direct_endings(self):
         direct = {r["directEnding"]["ending_id"]: (c, r) for e in self.events.values()
                   for c in e["choices"] for r in c["outcomes"] if "directEnding" in r}
-        self.assertEqual(set(direct), {"FOD001-B1", "SPE001-C", "CAM003-A", "CAM010-B"})
-        for key in ("SPE001-C", "CAM003-A", "CAM010-B"):
+        self.assertEqual(set(direct), {"FOD001-B1", "SPE001-C", "CAM003-A", "CAM010-B", "DOR003-C", "SOC006-B"})
+        for key in ("SPE001-C", "CAM003-A", "CAM010-B", "DOR003-C", "SOC006-B"):
             choice, branch = direct[key]
             self.assertEqual(branch["directEnding"]["text"], choice["raw"][-1])
             self.assertEqual(branch["result"], choice["raw"][0])
         self.assertIsNone(direct["CAM003-A"][1]["result"])
+        self.assertEqual(direct["DOR003-C"][1]["effects"], {"stress": -20, "money": 100000})
+        self.assertEqual(direct["SOC006-B"][1]["effects"], {"money": -500})
+        for event in ("DOR003", "SOC006"):
+            self.assertFalse(self.events[event]["issues"])
+            self.assertEqual([c["id"] for c in self.events[event]["choices"]], list("ABCD"))
 
     def test_four(self):
         rows = self.events["SOC001"]["choices"][0]["outcomes"]
