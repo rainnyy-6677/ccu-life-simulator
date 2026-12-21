@@ -16,6 +16,7 @@
   <script defer src="endings.js"></script>
   <script defer src="reactions.js"></script>
   <script defer src="story.js"></script>
+  <script defer src="feedback.js"></script>
   <script defer src="ui.js"></script>
   <script defer src="game.js"></script>
 </head>
@@ -116,6 +117,7 @@
             <button id="start" disabled class="primary" type="button">開始遊戲 <span aria-hidden="true">▸</span></button>
             <a class="text-link" href="#how-to">遊戲玩法 ↓</a>
           </div>
+          <p class="work-note">本作為非營利學生期末專題，內容虛構，僅供娛樂，非國立中正大學官方作品。</p>
         </div>
         <figure class="cover-art">
           <img src="assets/campus.svg" width="480" height="440" alt="夕陽下的像素校園，樹林和校舍倒映在寧靜湖畔">
@@ -250,7 +252,54 @@
         <button class="secondary" id="book-gallery" type="button" aria-haspopup="dialog">結局圖鑑</button>
         <button id="graduation-restart" class="secondary" type="button">重新開始遊戲</button>
       </footer>
+      <button type="button" id="letter-open" aria-expanded="false" aria-controls="letter-window">
+        <svg aria-hidden="true" width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 1H21V15H1Z M1 2L11 10L21 2"/>
+        </svg>給開發者的信
+      </button>
+      <section id="letter-window" aria-labelledby="letter-title" hidden>
+        <div id="letter-bar">
+          <h2 id="letter-title" tabindex="0" aria-label="想對開發者說的話，方向鍵移動視窗，Escape 收合">想對開發者說的話</h2>
+          <button type="button" aria-label="最小化" title="最小化">−</button>
+          <button type="button" aria-label="關閉意見箱" title="關閉">×</button>
+        </div>
+      <form id="letter" method="post" aria-labelledby="letter-title">
+        <p>你的中正人生告一段落，但我們的故事還在繼續。</p>
+        <label>留言分類
+          <select name="category">
+            <option>遊戲心得</option><option>事件投稿</option><option>問題回報</option><option>許願池</option><option>其他</option>
+          </select>
+        </label>
+        <textarea name="message" rows="4" aria-label="留言內容" aria-describedby="letter-note letter-count" placeholder="想吐槽、告白、許願，還是分享你的中正荒謬日常？"></textarea>
+        <div id="letter-count"></div>
+        <p id="letter-note">匿名、自願填寫，請勿留下姓名、學號或聯絡方式。寄出時會附上本局結局 ID、結束學期、五項最終數值與遊戲版本，並記錄送出時間。</p>
+        <button type="submit" class="primary">寄給開發者</button>
+        <p role="status"></p>
+      </form>
+      </section>
     </dialog>
   </main>
+  <footer class="shell site-footer">
+    <button id="statement-open" type="button" aria-haspopup="dialog" aria-controls="work-statement">作品聲明</button>
+  </footer>
+  <dialog id="work-statement" aria-labelledby="statement-title">
+    <header>
+      <h2 id="statement-title">中正人生模擬器｜作品聲明</h2>
+      <form method="dialog"><button class="secondary" autofocus>關閉</button></form>
+    </header>
+    <div class="statement-copy">
+      <h3>01｜創作目的</h3>
+      <p>本作品為學生自主開發之非營利課程期末專題，以中正大學校園生活為創作靈感，旨在呈現大學生活的多樣性，並提供輕鬆、有趣的互動遊戲體驗。</p>
+      <h3>02｜虛構與娛樂性質</h3>
+      <p>遊戲中的人物、姓名、形象、對話、事件及結局均經虛構、改編或誇飾處理，僅供遊戲娛樂使用，不應視為對現實人物、事件或機構的事實陳述。如有與現實人物或事件相似之處，並非有意影射特定對象。</p>
+      <h3>03｜非官方聲明</h3>
+      <p>本作品為學生獨立製作之非官方專題，非由國立中正大學官方製作或發布，亦不代表校方及其相關單位之立場。</p>
+      <h3>04｜創作立場</h3>
+      <p>本作品無意煽動仇恨、製造對立、引發衝突、鼓勵歧視，或冒犯任何個人、團體及機構。遊戲中的角色言論、行為及劇情不代表開發團隊的價值觀或立場，亦不鼓勵玩家於現實生活中模仿不當行為。</p>
+      <h3>05｜權益尊重與內容反映</h3>
+      <p>開發團隊尊重他人之名譽、隱私、智慧財產權及其他合法權益。如對遊戲內容或素材使用有任何疑慮，歡迎透過意見箱與我們聯繫，我們將視實際情況進行檢視與適當修正。</p>
+      <p>感謝每一位遊玩及支持本作品的玩家，祝你擁有一段精彩的中正人生！</p>
+    </div>
+  </dialog>
 </body>
 </html>

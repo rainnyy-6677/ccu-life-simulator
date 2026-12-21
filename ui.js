@@ -61,6 +61,11 @@ function bindGameControls(hasEvents) {
     find("gallery-count").textContent = `已解鎖 ${count} / ${endingCatalog.size}`;
     find("gallery").showModal();
   });
+  find("statement-open").addEventListener("click", () => {
+    const statement = find("work-statement");
+    statement.showModal();
+    statement.scrollTop = 0;
+  });
   const start = find("start");
   start.disabled = !hasEvents;
   if (!hasEvents) {
@@ -504,6 +509,7 @@ function renderGameReview(ending, reason) {
 
 function renderGraduation(ending) {
   const { player, initialStats, history } = state;
+  if (typeof prepareLetter === "function") prepareLetter(ending.ending_id, state.semester, player.stats);
   graduation.dataset.ending = ending.ending_id;
   const reason = graduationReason(ending, state.early);
   find("graduation-reason").hidden = !reason;

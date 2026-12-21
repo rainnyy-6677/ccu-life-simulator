@@ -27,3 +27,5 @@ tools/test*
 tools/draw*
 tools/export*
 tools/__pycache__/
+tmp/
+server/

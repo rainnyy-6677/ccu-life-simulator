@@ -372,6 +372,23 @@ progress { display: block; width: 100%; height: .6rem; margin-top: .4rem; accent
 #gallery-button { margin-left:auto; flex:none; padding:.45rem .8rem; color:var(--forest-deep); background:var(--gold); font: bold 1rem sans-serif; }
 dialog { width:min(92vw, 36rem); max-height:80vh; padding:1.5rem; background:var(--paper); color:var(--forest-deep); border:3px solid; box-shadow:5px 5px 0 var(--forest-deep); }
 dialog::backdrop { background:#0b251db0; }
+.work-note { max-width: 34em; margin-top: 1rem; font-size: .9rem; color: var(--paper); text-wrap: pretty; }
+.site-footer { border-top: 1px solid var(--line); padding: .5rem 0 1rem; text-align: center; }
+#statement-open { background: transparent; border: 0; text-decoration: underline; text-underline-offset: .3em; }
+#statement-open:hover { color: var(--green); }
+body:has(#work-statement[open]) { overflow: hidden; }
+#work-statement { padding: 0; width: min(92vw, 38rem); max-height: 82dvh; overflow-y: auto; overscroll-behavior: contain; }
+#work-statement header {
+  position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between;
+  background: var(--forest); border-bottom: 3px solid var(--gold); color: var(--paper);
+  padding: .65rem 1rem;
+}
+#work-statement header form { flex: none; }
+#statement-title { font-size: clamp(1rem, 4vw, 1.35rem); text-wrap: balance; }
+.statement-copy p + p { margin-top: 1rem; color: var(--green); }
+.statement-copy { padding: clamp(1rem, 4vw, 1.6rem); }
+.statement-copy h3 { color: var(--green); padding-left: .6rem; border-left: 3px solid var(--gold); margin-bottom: .4rem; }
+.statement-copy p + h3 { margin-top: 1.15rem; }
 #gallery { width:min(94vw, 62rem); padding:clamp(.85rem,3vw,1.6rem); }
 #gallery form { float:right; position:sticky; top:0; z-index:1; }
 #gallery-count { margin:.25rem 0 1rem; font-weight:700; }
@@ -491,3 +508,78 @@ body:has(#graduation[open]) #gallery-button { display: none; }
   #chapter-copy { font-size:1rem; }
   #chapter-page .opening-footer { flex-direction:column; }
 }
+
+/* 終章信箋 */
+#letter, .inbox {
+  max-width: 46rem; margin: 1.6rem auto; padding: clamp(1rem, 4vw, 2rem);
+  background: var(--card); border-top: 3px solid var(--gold); line-height: 1.75;
+}
+#letter h2, .inbox h1 { color: var(--forest); margin-bottom: .35rem; }
+#letter label, .inbox label { display: block; margin: 1rem 0 .5rem; }
+:is(#letter,.inbox) :is(textarea,select,input) {
+  max-width: 100%; min-width: 0; font: inherit; color: var(--forest); padding: .45rem;
+  background: var(--paper); border: none; border-bottom: 1px solid var(--line);
+}
+#letter textarea { display: block; width: 100%; resize: vertical; }
+#letter-count { text-align: right; }
+#letter-note, #letter-count { font-size: .9rem; color: var(--muted); }
+#letter button, .inbox button { margin: .75rem 0; }
+#letter [role=status], .inbox [role=status] { color: var(--green); font-weight: bold; }
+.inbox { overflow-wrap: anywhere; }
+.inbox article { border-top: 1px solid var(--line); padding: 1rem 0; }
+.inbox article p { white-space: pre-wrap; }
+.inbox nav { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+/* 終章信箱 */
+#letter-open, #letter-window {
+  position: fixed; z-index: 10;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  border: 2px solid var(--forest);
+  background: var(--forest);
+  box-shadow: 3px 4px 0 #11291f38, 0 5px 18px #11291f20;
+}
+#letter-open {
+  display:flex; align-items:center; gap:.6rem;
+  color:var(--card); outline:1px solid var(--gold); outline-offset:-5px;
+}
+#letter-open svg { color:var(--gold); }
+#letter-open:hover { background:var(--green); }
+#letter-window {
+  display:flex; flex-direction:column;
+  width:min(364px, 100vw - 16px);
+  max-height:calc(100dvh - 16px);
+  background:var(--card);
+}
+#letter-bar {
+  display:flex; align-items:center; flex:none;
+  background:var(--forest); color:var(--card);
+  border-bottom:2px solid var(--gold); padding-left:12px;
+  touch-action:none; user-select:none; cursor:grab;
+}
+#letter-bar:active { cursor:grabbing; }
+#letter-title { flex:1; font-size:1.04rem; padding:10px 0; }
+#letter-bar button {
+  color:var(--gold); background:transparent; border:0;
+  width:40px; min-height:42px; padding:0; font-size:1.4rem;
+}
+#letter-bar button:hover { background:var(--green); }
+#letter-bar :focus-visible, #letter-open:focus-visible { outline:2px dashed var(--gold); outline-offset:-3px; }
+#letter-window #letter {
+  margin:0; padding:14px 16px 16px; border:none;
+  overflow:auto; overscroll-behavior:contain; line-height:1.5;
+}
+#letter p:first-child { font-size:.9rem; color:var(--green); }
+#letter label { display:flex; align-items:center; gap:.7rem; margin:.65rem 0; }
+#letter select { flex:1; }
+#letter textarea { min-height:5rem; }
+#letter-note, #letter-count { font-size:.81rem; }
+#letter button { width:100%; margin:.75rem 0 0; }
+#letter [role=status]:not(:empty) { margin-top:.7rem; font-size:.9rem; }
+@media (max-width: 760px) {
+  #graduation .book-actions { padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
+}
+
+#letter-window { right:auto; bottom:auto; }
+/* 進場後解除 transform 對固定定位的影響。 */
+#graduation.semester-enter { animation-fill-mode: backwards; }

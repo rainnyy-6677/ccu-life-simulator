@@ -17,7 +17,7 @@ function include(file, data) {
   assert(bytes.length, file);
   if (/\.(js|html|css|svg)$/.test(file)) {
     const source = bytes.toString("utf8");
-    const sensitive = /docs\.google\.com|Google Sheets|[A-Z]:[\\/]Users[\\/]|[\w.+-]+@[\w.-]+\.[a-z]{2,}|09\d{8}\b|-----BEGIN .*PRIVATE KEY|gh[pousr]_[\w]+|github_pat_|AKIA[A-Z0-9]{16}|AIza[\w-]{35}|sk-[\w-]{20,}|(?:api[_-]?key|password|secret|access[_-]?token)\s*[:=]/i;
+    const sensitive = /docs\.google\.com|Google Sheets|[A-Z]:[\\/]Users[\\/]|[\w.+-]+@[\w.-]+\.[a-z]{2,}|09\d{8}\b|-----BEGIN .*PRIVATE KEY|gh[pousr]_[\w]+|github_pat_|AKIA[A-Z0-9]{16}|AIza[\w-]{35}|sk-[\w-]{20,}|sb_secret_|SUPABASE_SECRET_KEY|(?:api[_-]?key|password|secret|access[_-]?token)\s*[:=]/i;
     assert(!sensitive.test(source), "Review potentially private content: " + file);
   }
   files.set(file, bytes);
@@ -32,7 +32,7 @@ function declare(name, value) {
     return v;
   })+";\n";
 }
-for(const file of ["index.html","style.css","ui.js","story.js","game.js","campuses.js","endings.js",
+for(const file of ["index.html","style.css","feedback.js","inbox.html","inbox.js","ui.js","story.js","game.js","campuses.js","endings.js",
   "assets/campus.svg","assets/pineapple.svg","assets/fonts/jf-openhuninn/LICENSE",
   "assets/fonts/jf-openhuninn/jf-openhuninn-2.1.ttf"]) include(file);
 
@@ -70,6 +70,10 @@ function verifyDirectory(dir, prefix="") {
     else assert(files.has(name),"Unexpected deployment file, use a clean output folder: "+name);
   }
 }
+// Stamp the client so a tab opened before a release reports its own build.
+const version = process.env.VERCEL_GIT_COMMIT_SHA || require("node:crypto").createHash("sha256")
+  .update(Buffer.concat([...files.values()])).digest("hex");
+include("feedback.js", files.get("feedback.js").toString().replace('"local-build"', JSON.stringify(version)));
 const output="dist";
 fs.mkdirSync(output,{recursive:true});
 assert(!fs.lstatSync(output).isSymbolicLink());

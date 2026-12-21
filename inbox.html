@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>玩家意見箱｜中正人生模擬器</title>
+<link rel="stylesheet" href="style.css"><script defer src="inbox.js"></script>
+</head><body><main class="inbox">
+<h1>玩家意見箱</h1>
+<form id="login" method="post">
+<label>管理員信箱 <input type="email" autocomplete="username" required></label>
+<label>密碼 <input name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary">登入</button>
+</form>
+<p id="inbox-status" role="status"></p>
+<section hidden id="desk">
+<nav><strong id="summary"></strong><button id="logout">登出</button></nav>
+<form id="filters">
+<label>分類 <select name="category"><option value="">全部</option><option>遊戲心得</option><option>事件投稿</option><option>問題回報</option><option>許願池</option><option>其他</option></select></label>
+<label>結局 ID <input name="ending" placeholder="例如 END001 或 DOR003-C"></label>
+<label>起日（台灣） <input type="date" name="from"></label>
+<label>迄日（含當天） <input type="date" name="to"></label>
+<nav><button class="primary">篩選</button><button type="button" id="export">匯出篩選結果 CSV</button></nav>
+</form>
+<div id="entries"></div><button id="more">載入更多</button>
+</section></main></body></html>
