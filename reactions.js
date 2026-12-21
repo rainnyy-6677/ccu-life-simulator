@@ -299,7 +299,7 @@ const basicReactions = {
     "C": {
       "image": "assets/reactions/BAS014_C.png",
       "alt": "躺在花椰菜枕頭上的水豚",
-      "caption": "吃得很蔬芙，飽得很短暫。"
+      "caption": "吃得很蔬芙，飽到想睡覺。"
     },
     "D": {
       "image": "assets/reactions/BAS014_D.png",
