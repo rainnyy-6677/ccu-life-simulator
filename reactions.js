@@ -167,7 +167,7 @@ const basicReactions = {
     "C": {
       "image": "assets/reactions/BAS008_C.png",
       "alt": "小學生在黑板教傻眼的家教",
-      "caption": "弟弟等一下，這題姊姊也要問同學。"
+      "caption": "弟弟等一下，這題老師也要問同學。"
     },
     "D": {
       "image": "assets/reactions/BAS008_D.png",
@@ -833,6 +833,512 @@ const basicReactions = {
       "image": "assets/reactions/BAS038_D.png",
       "alt": "踩到投影機電線的雷隊友",
       "caption": "我一出手，投影機就沒訊號。"
+    }
+  },
+  "ABS001": {
+    "A": {
+      "image": "assets/reactions/ABS001_A.png",
+      "caption": "周公有幫我刷卡。",
+      "alt": "夢裡舉手點名，肉身躺平"
+    },
+    "B": {
+      "image": "assets/reactions/ABS001_B.png",
+      "caption": "教授的夢我加不進去。",
+      "alt": "兩顆腦袋的夢境連線失敗"
+    },
+    "C": {
+      "image": "assets/reactions/ABS001_C.png",
+      "caption": "點到再叫我投胎。",
+      "alt": "靈魂探頭偷看點名簿"
+    },
+    "D": {
+      "image": "assets/reactions/ABS001_D.png",
+      "caption": "連潛意識都退選。",
+      "alt": "夢中小人跳窗逃課"
+    }
+  },
+  "ABS002": {
+    "A": {
+      "image": "assets/reactions/ABS002_A.png",
+      "caption": "腦袋終於有進水以外的東西。",
+      "alt": "熟睡的貓從書堆吸入字母"
+    },
+    "B": {
+      "image": "assets/reactions/ABS002_B.png",
+      "caption": "海馬迴在上夜班。",
+      "alt": "睡著的人頭頂有小人挑燈讀書"
+    },
+    "C": {
+      "image": "assets/reactions/ABS002_C.png",
+      "caption": "書香都往高樓層飄。",
+      "alt": "圖書館頂樓睡著一隻貓"
+    },
+    "D": {
+      "image": "assets/reactions/ABS002_D.png",
+      "caption": "學分沒拿到，拿到凍傷。",
+      "alt": "冷氣把學生凍成冰磚"
+    }
+  },
+  "ABS003": {
+    "A": {
+      "image": "assets/reactions/ABS003_A.png",
+      "caption": "全班唯一缺席的是我本人。",
+      "alt": "唯一到場的人被打叉"
+    },
+    "B": {
+      "image": "assets/reactions/ABS003_B.png",
+      "caption": "再講下去要重修邏輯了。",
+      "alt": "貓伸長手堵住說話的嘴"
+    },
+    "C": {
+      "image": "assets/reactions/ABS003_C.png",
+      "caption": "老師沒加到班群。",
+      "alt": "教授站在教室窗外看群聊"
+    },
+    "D": {
+      "image": "assets/reactions/ABS003_D.png",
+      "caption": "我的出席率很有原則。",
+      "alt": "棉被用鐵鍊鎖住學生"
+    }
+  },
+  "ABS004": {
+    "A": {
+      "image": "assets/reactions/ABS004_A.png",
+      "caption": "腦內垃圾桶已清空。",
+      "alt": "橡皮擦把腦袋擦掉一半"
+    },
+    "B": {
+      "image": "assets/reactions/ABS004_B.png",
+      "caption": "教務處的記憶體真大。",
+      "alt": "長出眼睛的成績單盯著學生"
+    },
+    "C": {
+      "image": "assets/reactions/ABS004_C.png",
+      "caption": "老師：又是你。",
+      "alt": "教授拿著通緝照片認出貓"
+    },
+    "D": {
+      "image": "assets/reactions/ABS004_D.png",
+      "caption": "蛤，剛剛有題目？",
+      "alt": "空白對話框漏出問號"
+    }
+  },
+  "ABS005": {
+    "A": {
+      "image": "assets/reactions/ABS005_A.png",
+      "caption": "人生第一個搶到的第一名。",
+      "alt": "火柴人抱著白卷衝過終點線"
+    },
+    "B": {
+      "image": "assets/reactions/ABS005_B.png",
+      "caption": "脖子先修完延伸課程。",
+      "alt": "伸長脖子偷看隔壁考卷"
+    },
+    "C": {
+      "image": "assets/reactions/ABS005_C.png",
+      "caption": "這張是我的人生說明書。",
+      "alt": "袖口掉出超長小抄"
+    },
+    "D": {
+      "image": "assets/reactions/ABS005_D.png",
+      "caption": "上輩子的答案還在嗎？",
+      "alt": "考古學家挖出化石試卷"
+    }
+  },
+  "ABS006": {
+    "A": {
+      "image": "assets/reactions/ABS006_A.png",
+      "caption": "我的戶頭只看到支出。",
+      "alt": "鈔票從錢包長翅膀飛走"
+    },
+    "B": {
+      "image": "assets/reactions/ABS006_B.png",
+      "caption": "省到只剩一枚。",
+      "alt": "小豬撲滿死守最後一元"
+    },
+    "C": {
+      "image": "assets/reactions/ABS006_C.png",
+      "caption": "算盤打到冒煙。",
+      "alt": "算盤冒煙，貓宣布獲利"
+    },
+    "D": {
+      "image": "assets/reactions/ABS006_D.png",
+      "caption": "為了省運費，買了一座山。",
+      "alt": "包裹山只露出一隻手"
+    }
+  },
+  "ABS007": {
+    "A": {
+      "image": "assets/reactions/ABS007_A.png",
+      "caption": "我跟錯誤沒有交集。",
+      "alt": "學生和錯誤的集合完全分開"
+    },
+    "B": {
+      "image": "assets/reactions/ABS007_B.png",
+      "caption": "空白也是一種作答。",
+      "alt": "白卷被蓋上巨大紅叉"
+    },
+    "C": {
+      "image": "assets/reactions/ABS007_C.png",
+      "caption": "先把風險睡掉。",
+      "alt": "枕頭壓扁警告三角形"
+    },
+    "D": {
+      "image": "assets/reactions/ABS007_D.png",
+      "caption": "躺平系，應屆畢業。",
+      "alt": "橫躺火柴人戴學士帽"
+    }
+  },
+  "ABS008": {
+    "A": {
+      "image": "assets/reactions/ABS008_A.png",
+      "caption": "明天的我欠我一杯。",
+      "alt": "今天的自己塞假單給明天的自己"
+    },
+    "B": {
+      "image": "assets/reactions/ABS008_B.png",
+      "caption": "跨日就不歸我管。",
+      "alt": "午夜分隔線切開兩個自己"
+    },
+    "C": {
+      "image": "assets/reactions/ABS008_C.png",
+      "caption": "請假單卡在時光隧道。",
+      "alt": "昨日的假單掉進時間漩渦"
+    },
+    "D": {
+      "image": "assets/reactions/ABS008_D.png",
+      "caption": "全票通過，散會。",
+      "alt": "昨天今天明天三人共用一床棉被"
+    }
+  },
+  "ABS009": {
+    "A": {
+      "image": "assets/reactions/ABS009_A.png",
+      "caption": "躺到都發芽了。",
+      "alt": "長出嫩芽的馬鈴薯攤在沙發上"
+    },
+    "B": {
+      "image": "assets/reactions/ABS009_B.png",
+      "caption": "民雄烤箱，翻面靠自己。",
+      "alt": "地瓜在烈日下烤自己"
+    },
+    "C": {
+      "image": "assets/reactions/ABS009_C.png",
+      "caption": "沒配菜也要撐場。",
+      "alt": "白飯舉重撐起兩根筷子"
+    },
+    "D": {
+      "image": "assets/reactions/ABS009_D.png",
+      "caption": "這坨曾經很有條理。",
+      "alt": "筷子牽起發霉的糾結麵條"
+    }
+  },
+  "ABS010": {
+    "A": {
+      "image": "assets/reactions/ABS010_A.png",
+      "caption": "我連走路都會撞牆欸。",
+      "alt": "自信的主角臉貼磚牆"
+    },
+    "B": {
+      "image": "assets/reactions/ABS010_B.png",
+      "caption": "左半邊還在跑劇情。",
+      "alt": "半邊人臉半邊遊戲機器"
+    },
+    "C": {
+      "image": "assets/reactions/ABS010_C.png",
+      "caption": "歡迎光臨。歡迎光臨。",
+      "alt": "四個複製人排排站頭頂同一個驚嘆號"
+    },
+    "D": {
+      "image": "assets/reactions/ABS010_D.png",
+      "caption": "你已觸發無限對話。",
+      "alt": "兩顆頭互問問題形成迴圈"
+    }
+  },
+  "ABS011": {
+    "A": {
+      "image": "assets/reactions/ABS011_A.png",
+      "caption": "肝先舉白旗了。",
+      "alt": "一顆肝向咖啡投降"
+    },
+    "B": {
+      "image": "assets/reactions/ABS011_B.png",
+      "caption": "器官群組在標註你。",
+      "alt": "肝臟拿擴音器對熬夜貓吶喊"
+    },
+    "C": {
+      "image": "assets/reactions/ABS011_C.png",
+      "caption": "器捐卡指定拒收。",
+      "alt": "肝帶著行李走向投胎出口"
+    },
+    "D": {
+      "image": "assets/reactions/ABS011_D.png",
+      "caption": "最後上線：期中考前。",
+      "alt": "肝臟關閉通訊躲在手機背後"
+    }
+  },
+  "ABS012": {
+    "A": {
+      "image": "assets/reactions/ABS012_A.png",
+      "caption": "打開直接寒流南下。",
+      "alt": "錢包裡住了一隻企鵝"
+    },
+    "B": {
+      "image": "assets/reactions/ABS012_B.png",
+      "caption": "鹽酥雞跟我只能活一個。",
+      "alt": "錢包跟炸雞腿在擂台對決"
+    },
+    "C": {
+      "image": "assets/reactions/ABS012_C.png",
+      "caption": "連皮夾都要跟我分手。",
+      "alt": "錢包和主人中間的心碎裂"
+    },
+    "D": {
+      "image": "assets/reactions/ABS012_D.png",
+      "caption": "它先幫我投履歷了。",
+      "alt": "長手的錢包把履歷塞進信箱"
+    }
+  },
+  "ABS013": {
+    "A": {
+      "image": "assets/reactions/ABS013_A.png",
+      "caption": "難怪我對民雄有鄉愁。",
+      "alt": "鳳梨人看著田裡祖先的照片"
+    },
+    "B": {
+      "image": "assets/reactions/ABS013_B.png",
+      "caption": "泡湯學分已抵免。",
+      "alt": "水豚頭頂橘子泡湯"
+    },
+    "C": {
+      "image": "assets/reactions/ABS013_C.png",
+      "caption": "這輩子還是沒電。",
+      "alt": "電動車插頭距離插座差一點"
+    },
+    "D": {
+      "image": "assets/reactions/ABS013_D.png",
+      "caption": "跨世重修，學分不認。",
+      "alt": "紅字考卷破土重生"
+    }
+  },
+  "ABS014": {
+    "A": {
+      "image": "assets/reactions/ABS014_A.png",
+      "caption": "連螞蟻都來蹭分。",
+      "alt": "蜂蜜從成績單往下滴引來螞蟻"
+    },
+    "B": {
+      "image": "assets/reactions/ABS014_B.png",
+      "caption": "阿嬤說退火，我直接退選。",
+      "alt": "苦瓜變成學士帽的主人"
+    },
+    "C": {
+      "image": "assets/reactions/ABS014_C.png",
+      "caption": "教務處的煙霧警報響了。",
+      "alt": "成績單從烤麵包機冒出黑煙"
+    },
+    "D": {
+      "image": "assets/reactions/ABS014_D.png",
+      "caption": "放到連蒼蠅都想轉系。",
+      "alt": "蒼蠅戴口罩逃離發霉成績單"
+    }
+  },
+  "ABS015": {
+    "A": {
+      "image": "assets/reactions/ABS015_A.png",
+      "caption": "這行情連雞都搖頭。",
+      "alt": "雞戴領帶劃掉五百元報價"
+    },
+    "B": {
+      "image": "assets/reactions/ABS015_B.png",
+      "caption": "雞還沒叫，手機先叮。",
+      "alt": "雞正盯著手機的入帳通知"
+    },
+    "C": {
+      "image": "assets/reactions/ABS015_C.png",
+      "caption": "鳳凰大道合唱團徵雞。",
+      "alt": "指揮棒前是一排雞頭"
+    },
+    "D": {
+      "image": "assets/reactions/ABS015_D.png",
+      "caption": "工讀金還沒核准就開工。",
+      "alt": "大學生搶在雞之前放聲大叫"
+    }
+  },
+  "ABS016": {
+    "A": {
+      "image": "assets/reactions/ABS016_A.png",
+      "caption": "攻略開一半，鏡頭轉過來。",
+      "alt": "偷看攻略的貓被放大鏡抓包"
+    },
+    "B": {
+      "image": "assets/reactions/ABS016_B.png",
+      "caption": "選課手氣，別鬧。",
+      "alt": "閉上眼睛射飛鏢，飛鏢飛回來"
+    },
+    "C": {
+      "image": "assets/reactions/ABS016_C.png",
+      "caption": "偷問一下也被鎖喔。",
+      "alt": "答案藏在巨大鎖頭後面"
+    },
+    "D": {
+      "image": "assets/reactions/ABS016_D.png",
+      "caption": "有加，肉眼看不到。",
+      "alt": "顯微鏡下的小加號"
+    }
+  },
+  "ABS017": {
+    "A": {
+      "image": "assets/reactions/ABS017_A.png",
+      "caption": "點名簿行使緘默權。",
+      "alt": "點名簿用膠帶封嘴"
+    },
+    "B": {
+      "image": "assets/reactions/ABS017_B.png",
+      "caption": "肉身連上了校園網路。",
+      "alt": "靈魂卡在講桌上方的讀取條"
+    },
+    "C": {
+      "image": "assets/reactions/ABS017_C.png",
+      "caption": "必修三學分，分號修三天。",
+      "alt": "電腦裡的分號戴著學士帽"
+    },
+    "D": {
+      "image": "assets/reactions/ABS017_D.png",
+      "caption": "系統進入省電模式。",
+      "alt": "螢幕蓋著棉被睡著，滑鼠送愛心"
+    }
+  },
+  "ABS018": {
+    "A": {
+      "image": "assets/reactions/ABS018_A.png",
+      "caption": "我先衝，校醫跟上。",
+      "alt": "學生衝向尖刺，急救箱在後面追"
+    },
+    "B": {
+      "image": "assets/reactions/ABS018_B.png",
+      "caption": "四條路，同一家保健中心。",
+      "alt": "四條箭頭都通到同一個醫療箱"
+    },
+    "C": {
+      "image": "assets/reactions/ABS018_C.png",
+      "caption": "客服專線直接接到陷阱。",
+      "alt": "投訴信箱長出牙齒咬游標"
+    },
+    "D": {
+      "image": "assets/reactions/ABS018_D.png",
+      "caption": "手指有自己的想法。",
+      "alt": "游標按下了拒絕按鈕"
+    }
+  },
+  "ABS019": {
+    "A": {
+      "image": "assets/reactions/ABS019_A.png",
+      "caption": "提線木偶今天請特休。",
+      "alt": "提線木偶攤平讓繩子鬆掉"
+    },
+    "B": {
+      "image": "assets/reactions/ABS019_B.png",
+      "caption": "他剛剛好像翻白眼了。",
+      "alt": "螢幕中的呆臉正往上翻白眼"
+    },
+    "C": {
+      "image": "assets/reactions/ABS019_C.png",
+      "caption": "你頭上那條線呢？",
+      "alt": "玩家的游標又被更大的游標操控"
+    },
+    "D": {
+      "image": "assets/reactions/ABS019_D.png",
+      "caption": "滑鼠交出來，換我。",
+      "alt": "小人衝出螢幕奪回滑鼠"
+    }
+  },
+  "ABS020": {
+    "A": {
+      "image": "assets/reactions/ABS020_A.png",
+      "caption": "按到鍵帽掉了還在原系。",
+      "alt": "轉系表被巨大的重新整理鍵壓住"
+    },
+    "B": {
+      "image": "assets/reactions/ABS020_B.png",
+      "caption": "頭貼本人已經在哭了。",
+      "alt": "貓頭像照鏡子看到鳳梨"
+    },
+    "C": {
+      "image": "assets/reactions/ABS020_C.png",
+      "caption": "這局就當來修行。",
+      "alt": "小人坐在蓮花上接受命運"
+    },
+    "D": {
+      "image": "assets/reactions/ABS020_D.png",
+      "caption": "鍵盤上有指紋啦。",
+      "alt": "偵探貓在鍵帽上找到指紋"
+    }
+  },
+  "ABS021": {
+    "A": {
+      "image": "assets/reactions/ABS021_A.png",
+      "caption": "黑眼圈已經可以當游泳圈。",
+      "alt": "學生套著兩圈巨大黑眼圈漂浮"
+    },
+    "B": {
+      "image": "assets/reactions/ABS021_B.png",
+      "caption": "原廠設定，無法退貨。",
+      "alt": "包裝盒中出廠就歪掉的問號"
+    },
+    "C": {
+      "image": "assets/reactions/ABS021_C.png",
+      "caption": "考卷先申請精神賠償。",
+      "alt": "試卷長腿逃離暴走鉛筆"
+    },
+    "D": {
+      "image": "assets/reactions/ABS021_D.png",
+      "caption": "括號裡的字好大聲。",
+      "alt": "獎盃旁的括號大到快把它夾扁"
+    }
+  },
+  "ABS022": {
+    "A": {
+      "image": "assets/reactions/ABS022_A.png",
+      "caption": "輸入完才發現是計算機。",
+      "alt": "匯款畫面只有加減乘除"
+    },
+    "B": {
+      "image": "assets/reactions/ABS022_B.png",
+      "caption": "我的學費已經有自己的星系。",
+      "alt": "鈔票繞著行星運行"
+    },
+    "C": {
+      "image": "assets/reactions/ABS022_C.png",
+      "caption": "預算在這，請自備顯微鏡。",
+      "alt": "打開保險箱只剩一個硬幣"
+    },
+    "D": {
+      "image": "assets/reactions/ABS022_D.png",
+      "caption": "轉帳成功，現實餘額沒動。",
+      "alt": "像素鈔票穿過螢幕變成方塊"
+    }
+  },
+  "ABS023": {
+    "A": {
+      "image": "assets/reactions/ABS023_A.png",
+      "caption": "嘴角先幫我按了下一題。",
+      "alt": "超長微笑按到下一題按鈕"
+    },
+    "B": {
+      "image": "assets/reactions/ABS023_B.png",
+      "caption": "時間被我拿去磨成粉了。",
+      "alt": "貓用銼刀把時鐘磨出碎屑"
+    },
+    "C": {
+      "image": "assets/reactions/ABS023_C.png",
+      "caption": "縮到工作列還在瞪我。",
+      "alt": "工作列的期末考探出眼睛"
+    },
+    "D": {
+      "image": "assets/reactions/ABS023_D.png",
+      "caption": "想通之前再開一局。",
+      "alt": "腦內的問號推著重新開始齒輪"
     }
   }
 };

@@ -34,10 +34,11 @@ const { pathToFileURL } = require("node:url");
           check(Boolean(expected)===(i>=15),event.id+" description");
           if(expected) descriptions++;
           check(state.history[0].result===expected && find("result").textContent===expected,event.id+" result");
-          check(find("event-outcome").hidden===!expected && find("reaction").hidden,event.id+" visibility");
+          check(find("event-outcome").hidden===!expected && !find("reaction").hidden,event.id+" visibility");
           check(!find("next").disabled && !find("next").parentElement.hidden,event.id+" continue");
           find("next").click();
           check(find("event-outcome").hidden && !find("result").textContent,"clear result");
+          check(find("reaction").hidden && !find("reaction").childElementCount,"clear reaction");
           check(basicEvents.includes(state.event) && !state.answered,"next");
           answers++;
         }

@@ -15,6 +15,7 @@
   <script defer src="abs-events.generated.js"></script>
   <script defer src="endings.js"></script>
   <script defer src="reactions.js"></script>
+  <script defer src="story.js"></script>
   <script defer src="ui.js"></script>
   <script defer src="game.js"></script>
 </head>
@@ -30,10 +31,78 @@
     <p id="gallery-count"></p>
     <ol id="gallery-list"></ol>
   </dialog>
-  <dialog id="notice" aria-labelledby="notice-text">
-    <p id="notice-text">內容僅供娛樂，許多訊息請勿當真</p>
-    <form method="dialog"><button class="primary" value="play">開始遊戲</button>
-      <button class="secondary" value="cancel">取消</button></form>
+  <dialog id="notice" aria-labelledby="opening-title">
+    <div id="prologue-page">
+    <header class="opening-banner">
+      <div>
+        <p class="eyebrow">PROLOGUE — A NEW BEGINNING</p>
+        <h2 id="opening-title" tabindex="-1" autofocus>序章：故事的開始</h2>
+      </div>
+      <img src="assets/campus.svg" alt="">
+    </header>
+    <div class="opening-body">
+      <section class="opening-narrative" aria-label="開場故事">
+        <button type="button" id="skip-story">略過動畫 ▸▸</button>
+        <div id="opening-story">
+          <p><span id="opening-age"></span>歲的這年，你拖著行李，來到了嘉義民雄。</p>
+          <p>穿過一片片鳳梨田，眼前是即將陪伴你度過大學生活的國立中正大學。你對未來充滿期待，卻還不知道這裡有著什麼樣的故事等著你。</p>
+          <p>帶著家人給你的 <span id="opening-funds"></span> 元生活費，以及一點對未來的想像，你正式成為了一名中正大學生。</p>
+        </div>
+      </section>
+      <section class="opening-file panel" aria-labelledby="file-title">
+        <h3 id="file-title">新生入學檔案</h3>
+        <div class="character-head">
+          <img class="portrait" id="freshman-avatar" width="62" height="62" alt="">
+          <div><strong id="freshman-name"></strong><p id="freshman-year"></p></div>
+        </div>
+        <p id="freshman-department"></p>
+        <div class="motto"><q id="freshman-motto"></q><p id="freshman-credit"></p></div>
+        <p class="opening-money">初始生活費 <strong id="freshman-money"></strong></p>
+      </section>
+      <section class="opening-guide" aria-labelledby="guide-title">
+        <h3 id="guide-title">生存指南</h3>
+        <ul>
+          <li>每一次選擇，都可能改變你的人生走向。四年共八學期，每學期最多三題。</li>
+          <li>留意各項能力數值與自身狀態。選擇後，記得查看血條與警示。</li>
+          <li>妥善分配生活費，小心意外開銷。每完成 <span id="opening-interval"></span> 題，會自動扣除 <span id="opening-cost"></span> 元。</li>
+          <li>不同的經歷與選擇，將帶你走向不同的結局。大學生活也可能提前結束。</li>
+        </ul>
+      </section>
+    </div>
+    <footer class="opening-footer">
+      <div><strong>「四年之後，你會成為什麼樣的人？」</strong>
+        <p id="notice-text">內容僅供娛樂，許多訊息請勿當真</p></div>
+      <div class="opening-actions">
+        <button type="button" class="secondary" id="opening-cancel">取消</button>
+        <button type="button" class="primary" id="opening-confirm">踏上我的中正人生</button>
+      </div>
+    </footer>
+    </div>
+    <section id="chapter-page" hidden>
+      <header class="opening-banner">
+        <div>
+          <p id="chapter-number" class="eyebrow"></p>
+          <h2 id="chapter-title" tabindex="-1"></h2>
+        </div>
+        <img src="assets/campus.svg" alt="">
+      </header>
+      <div class="chapter-content">
+        <progress id="chapter-progress" max="8" aria-label="本章進度"></progress>
+        <div id="chapter-copy"></div>
+        <button type="button" id="chapter-skip">略過動畫 ▸▸</button>
+        <div class="chapter-ledger">
+          <div class="character-head">
+            <img id="chapter-avatar" class="portrait" width="62" height="62" alt="">
+            <div><strong id="chapter-name"></strong><p id="chapter-money"></p></div>
+          </div>
+          <div id="chapter-stats"></div>
+        </div>
+      </div>
+      <footer class="opening-footer">
+        <span id="chapter-count"></span>
+        <button id="chapter-continue" type="button" class="primary">繼續故事 <span aria-hidden="true">▸</span></button>
+      </footer>
+    </section>
   </dialog>
   <main class="shell">
     <section id="home" aria-labelledby="home-title">
@@ -116,37 +185,72 @@
       </div>
     </section>
 
-    <section id="graduation" class="graduation" hidden aria-labelledby="ending-title">
-      <header class="graduation-cover">
+    <dialog id="graduation" class="graduation" hidden aria-labelledby="epilogue-title">
+      <header class="book-heading">
+        <p class="eyebrow">EPILOGUE</p>
+        <h2 id="epilogue-title" tabindex="-1">終章：屬於你的中正人生</h2>
+      </header>
+      <section class="graduation-cover" aria-labelledby="ending-title">
         <div>
           <p class="eyebrow" id="ending-stage"></p>
           <h1 id="ending-title" tabindex="-1"></h1>
-          <button id="graduation-restart" class="primary" type="button">重新開始遊戲 <span aria-hidden="true">▸</span></button>
+          <div class="ending-verdict">
+            <strong id="review-status"></strong>
+            <div id="graduation-reason" hidden>
+              <strong>未能順利畢業</strong>
+              <p id="reason-text"></p>
+            </div>
+          </div>
         </div>
         <div id="ending-art"></div>
-      </header>
-      <section class="panel graduation-reason" id="graduation-reason" hidden aria-labelledby="reason-heading">
-        <h2 id="reason-heading">未能順利畢業</h2>
-        <p id="reason-text"></p>
       </section>
-      <div class="graduation-grid">
-        <section class="panel" aria-labelledby="growth-title">
-          <h2 id="growth-title">屬性變化</h2>
-          <table class="growth-table" aria-labelledby="growth-title">
-            <thead><tr><th scope="col">屬性</th><th scope="col">入學</th><th scope="col">結算</th></tr></thead>
-            <tbody id="growth-rows"></tbody>
-          </table>
-        </section>
-        <section class="panel review" aria-labelledby="review-title">
-          <h2 id="review-title">遊戲回顧</h2>
-          <p id="ending-review"></p>
-        </section>
-      </div>
-      <section class="panel memories" aria-labelledby="history-title">
-        <h2 id="history-title">校園回憶</h2>
+      <section class="epilogue-story" aria-labelledby="recap-title">
+        <h2 id="recap-title">回首這段中正人生</h2>
+        <div id="epilogue-copy"></div>
+      </section>
+      <section aria-labelledby="totals-title">
+        <h2 id="totals-title">最終人生統計</h2>
+        <div id="book-totals"></div>
+      </section>
+      <section class="memories" id="life-book" hidden aria-labelledby="history-title">
+        <h2 id="history-title" tabindex="-1">人生故事書</h2>
+        <div class="graduation-grid">
+          <section aria-labelledby="growth-title">
+            <h2 id="growth-title">屬性變化</h2>
+            <table class="growth-table" aria-labelledby="growth-title">
+              <thead><tr><th scope="col">屬性</th><th scope="col">入學</th><th scope="col">結算</th></tr></thead>
+              <tbody id="growth-rows"></tbody>
+            </table>
+          </section>
+          <section class="review" aria-labelledby="review-title">
+            <header class="review-heading">
+              <h2 id="review-title">人物檔案</h2>
+              <span lang="en">STUDENT PROFILE</span>
+            </header>
+            <div id="ending-review">
+              <div class="review-profile">
+                <img id="review-avatar" class="portrait" width="104" height="104" alt="">
+                <div>
+                  <h3 id="review-name"></h3>
+                  <p id="review-campus"></p>
+                  <p id="review-department"></p>
+                </div>
+              </div>
+              <div class="review-quote">
+                <p id="review-motto"></p>
+                <p id="review-credit" hidden></p>
+              </div>
+            </div>
+          </section>
+        </div>
         <div id="history-list"></div>
       </section>
-    </section>
+      <footer class="book-actions">
+        <button class="primary" id="read-book" type="button" aria-expanded="false" aria-controls="life-book">翻開人生故事書</button>
+        <button class="secondary" id="book-gallery" type="button" aria-haspopup="dialog">結局圖鑑</button>
+        <button id="graduation-restart" class="secondary" type="button">重新開始遊戲</button>
+      </footer>
+    </dialog>
   </main>
 </body>
 </html>

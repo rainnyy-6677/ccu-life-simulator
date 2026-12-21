@@ -67,21 +67,181 @@ function bindGameControls(hasEvents) {
     start.textContent = "事件資料庫建置中";
     return;
   }
-  const notice = find("notice");
-  for (const button of [start, find("restart"), find("graduation-restart")]) {
-    button.addEventListener("click", () => {
-      notice.returnValue = "";
-      notice.showModal();
-    });
-  }
-  notice.addEventListener("close", () => {
-    if (notice.returnValue === "play") startGame();
-  });
-  next.addEventListener("click", event => {
-    // 連點只採用第一次點擊。新事件也會在玩家選擇前鎖住繼續按鈕。
-    if (event.detail <= 1) advanceGame();
+  bindOpening([start, find("restart"), find("graduation-restart")]);
+  find("book-gallery").addEventListener("click", () => find("gallery-button").click());
+  find("read-book").addEventListener("click", () => {
+    const book = find("life-book");
+    setBookOpen(book.hidden);
+    if (book.hidden) return;
+    find("history-title").focus({preventScroll:true});
+    find("history-title").scrollIntoView({block:"start"});
   });
   game.addEventListener("keydown", event => {
+    if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
+  });
+}
+
+function bindOpening(triggers) {
+  const modal = find("notice");
+  let skip = find("skip-story");
+  const confirm = find("opening-confirm");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let story = find("opening-story");
+  let pending = null;
+  let frame;
+  let closing = false;
+
+  function reveal() {
+    cancelAnimationFrame(frame);
+    for (const part of story.querySelectorAll(".unread")) part.classList.remove("unread");
+    skip.hidden = true;
+  }
+
+  function typeStory() {
+    // 逐字顯示但保留全文高度，避免閱讀途中按鈕移動。
+    const letters = [];
+    for (const paragraph of story.querySelectorAll("p")) {
+      const text = paragraph.textContent;
+      paragraph.setAttribute("aria-label", text);
+      paragraph.replaceChildren();
+      for (const char of text) {
+        const span = document.createElement("span");
+        span.textContent = char;
+        span.setAttribute("aria-hidden", "true");
+        span.className = "unread";
+        paragraph.append(span);
+        letters.push(span);
+      }
+    }
+    skip.hidden = false;
+    if (reduced.matches) return reveal();
+    let index = 0;
+    const start = performance.now();
+    function tick(now) {
+      while (index < letters.length && index * 35 < now - start) {
+        letters[index++].classList.remove("unread");
+      }
+      if (index < letters.length) frame = requestAnimationFrame(tick);
+      else skip.hidden = true;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  // 保留原始段落範本，重開時重新帶入當局資料。
+  const template = story.cloneNode(true);
+  function open() {
+    if (pending || modal.open || closing) return;
+    find("prologue-page").hidden = false;
+    find("chapter-page").hidden = true;
+    modal.setAttribute("aria-labelledby", "opening-title");
+    story = find("opening-story");
+    skip = find("skip-story");
+    pending = createGameState();
+    const { player, initialStats, semester } = pending;
+    const age = player.age ?? 18;
+    story.replaceChildren(...template.cloneNode(true).childNodes);
+    find("opening-age").textContent = age === 18 ? "十八" : String(age);
+    find("opening-funds").textContent = moneyFormat.format(initialStats.money);
+    find("freshman-avatar").src = player.avatar;
+    find("freshman-name").textContent = player.name;
+    find("freshman-year").textContent = `${age} 歲 · ${semesterName(semester)}`;
+    find("freshman-department").textContent = player.department.name;
+    find("freshman-motto").textContent = player.motto.text;
+    const credit = find("freshman-credit");
+    credit.textContent = [player.motto.author, player.motto.source && `《${player.motto.source}》`].filter(Boolean).join(" ");
+    credit.hidden = !credit.textContent;
+    find("freshman-money").textContent = moneyText(initialStats.money);
+    find("opening-interval").textContent = LIVING_COST_INTERVAL;
+    find("opening-cost").textContent = moneyFormat.format(LIVING_COST);
+    typeStory();
+    modal.showModal();
+    modal.scrollTop = 0;
+  }
+
+  function turnPage(run, term) {
+    reveal();
+    find("prologue-page").hidden = true;
+    const page = find("chapter-page");
+    page.hidden = false;
+    modal.setAttribute("aria-labelledby", "chapter-title");
+    story = find("chapter-copy");
+    skip = find("chapter-skip");
+    const {player, history} = run;
+    const {stats} = player;
+    find("chapter-number").textContent = chapterNumber(term);
+    find("chapter-title").textContent = chapterTitle(term);
+    find("chapter-progress").max = TOTAL_SEMESTERS;
+    find("chapter-progress").value = term;
+    find("chapter-count").textContent = `第 ${term} 章 ／ 共 ${TOTAL_SEMESTERS} 章 · 已做出 ${history.length} 次選擇`;
+    find("chapter-name").textContent = player.name;
+    find("chapter-money").textContent = moneyText(stats.money);
+    find("chapter-avatar").src = player.avatar;
+    const bars = find("chapter-stats");
+    bars.replaceChildren();
+    for (const [key,label] of Object.entries(statLabels)) {
+      if (key === "money") continue;
+      const row = document.createElement("div");
+      row.dataset.stat = key;
+      row.append(label, makeBar("stat", stats[key]));
+      bars.append(row);
+    }
+    story.replaceChildren();
+    const chapter = chapters[term - 1];
+    for (const line of [chapter.story, chapter.quote]) {
+      const p = document.createElement("p");
+      p.textContent = line;
+      story.append(p);
+    }
+    typeStory();
+    if (!modal.open) modal.showModal();
+    animateEntry(page, "story-enter");
+    find("chapter-title").focus({preventScroll:true});
+    modal.scrollTop = 0;
+  }
+
+  // 跨學期只預覽下一頁；真正的推進、抽題仍由 advanceGame 負責。
+  next.addEventListener("click", event => {
+    if (event.detail > 1 || modal.open || closing || !state || state.finished ||
+        (state.event && !state.answered)) return;
+    if (!state.upcomingEvent && state.semester < TOTAL_SEMESTERS) {
+      pending = state;
+      turnPage(state, state.semester + 1);
+    } else {
+      advanceGame();
+    }
+  });
+
+  async function dismiss(play) {
+    if (!pending || closing) return;
+    closing = true;
+    reveal();
+    if (!reduced.matches) {
+      await modal.animate([{opacity:1}, {opacity:0}], {duration:180, fill:"none"}).finished.catch(() => {});
+    }
+    const prepared = pending;
+    pending = null;
+    modal.close();
+    if (play) {
+      if (prepared === state) advanceGame();
+      else startGame(prepared);
+    }
+    closing = false;
+  }
+
+  for (const trigger of triggers) trigger.addEventListener("click", open);
+  skip.addEventListener("click", reveal);
+  story.addEventListener("click", reveal);
+  find("chapter-skip").addEventListener("click", reveal);
+  find("chapter-copy").addEventListener("click", reveal);
+  confirm.addEventListener("click", () => {
+    if (pending && !closing && find("chapter-page").hidden) turnPage(pending, 1);
+  });
+  find("chapter-continue").addEventListener("click", event => {
+    if (event.detail <= 1 && !find("chapter-page").hidden) dismiss(true);
+  });
+  find("opening-cancel").addEventListener("click", () => dismiss(false));
+  modal.addEventListener("cancel", event => { event.preventDefault(); if (pending !== state) dismiss(false); else reveal(); });
+  modal.addEventListener("keydown", event => {
     if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
   });
 }
@@ -107,9 +267,11 @@ function showLivingCost(amount) {
 function resetGameView() {
   clearLivingCost();
   find("home").hidden = true;
+  graduation.close();
   graduation.hidden = true;
   delete graduation.dataset.ending;
-  for (const id of ["ending-title", "ending-review", "ending-art", "growth-rows", "history-list"]) {
+  find("review-avatar").removeAttribute("src");
+  for (const id of ["ending-title", "ending-art", "growth-rows", "history-list"]) {
     find(id).replaceChildren();
   }
   game.hidden = false;
@@ -124,8 +286,8 @@ function animateEntry(element, animation) {
 
 function renderProgress() {
   const { semester, completedEvents, event, answered, upcomingEvent, history } = state;
-  find("semester-count").textContent = `學期 ${semester} / ${TOTAL_SEMESTERS}`;
-  if (semesterTitle.textContent !== semesterName(semester)) semesterTitle.textContent = semesterName(semester);
+  find("semester-count").textContent = `${chapterNumber(semester)} · 學期 ${semester} / ${TOTAL_SEMESTERS}`;
+  semesterTitle.textContent = chapterTitle(semester);
   find("journey-count").textContent = `已完成 ${semester - 1} / ${TOTAL_SEMESTERS} 學期`;
   find("journey-bar").value = semester - 1;
   const timeline = find("timeline");
@@ -313,17 +475,43 @@ function graduationReason(ending, early) {
   return "";
 }
 
+function setBookOpen(open) {
+  find("life-book").hidden = !open;
+  const toggle = find("read-book");
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.textContent = open ? "收合人生故事書" : "翻開人生故事書";
+}
+
+function renderGameReview(ending, reason) {
+  const { player, early } = state;
+  const { text, author, source } = player.motto;
+  find("review-avatar").src = player.avatar;
+  find("review-name").textContent = player.name;
+  find("review-campus").textContent = campuses[player.campusId].name;
+  find("review-department").textContent = player.department.name;
+  find("review-motto").textContent = "「" + text + "」";
+  const credit = find("review-credit");
+  credit.hidden = !author && !source;
+  credit.textContent = [author, source && `《${source}》`].filter(Boolean).join(" ");
+
+  let status = "順利畢業";
+  if (early) status = ending.ending_id === "CAM010-B" ? "退學（提前結局）" : "未畢業（提前結局）";
+  else if (reason) status = ["END008", "END010"].includes(ending.ending_id) ? "退學" : "延畢";
+  find("review-status").textContent = status;
+}
+
 function renderGraduation(ending) {
   const { player, initialStats, history } = state;
   graduation.dataset.ending = ending.ending_id;
   const reason = graduationReason(ending, state.early);
   find("graduation-reason").hidden = !reason;
   find("reason-text").textContent = reason;
-  find("ending-stage").textContent = state.early
-    ? semesterName(state.semester) + " · 提前結局"
-    : reason ? "八個學期已完成" : "畢業快樂 · 八個學期已完成";
+  const type = state.early ? "提前結局" : ending.category || "學期結算";
+  find("ending-stage").textContent = `${semesterName(state.semester)} · ${type}`;
+  find("review-status").hidden = Boolean(reason);
+  setBookOpen(false);
   find("ending-title").textContent = ending.text;
-  find("ending-review").textContent = [player.name, `共做出 ${history.length} 次選擇`, history.at(-1)?.result].join("\n");
+  renderGameReview(ending, reason);
   find("ending-art").replaceChildren(endingImage(ending.ending_id));
   const growthRows = find("growth-rows");
 
@@ -333,7 +521,6 @@ function renderGraduation(ending) {
     const heading = document.createElement("th");
     heading.scope = "row";
     heading.textContent = label;
-    if (key === "money" && livingCostTimer !== undefined) heading.append(livingCostNotice);
     row.append(heading);
 
     const initial = initialStats[key];
@@ -352,11 +539,43 @@ function renderGraduation(ending) {
     growthRows.append(row);
   }
 
+  renderBook();
   renderHistory(history);
   game.hidden = true;
   graduation.hidden = false;
+  if (!graduation.open) graduation.show();
   animateEntry(graduation, "semester-enter");
-  find("ending-title").focus();
+  find("epilogue-title").focus({preventScroll:true});
+  graduation.scrollIntoView({block:"start"});
+}
+
+function renderBook() {
+  const { history, initialStats, player } = state;
+  const copy = find("epilogue-copy");
+  copy.replaceChildren();
+  for (const text of epilogueLines(state, find("review-status").textContent)) {
+    const p = document.createElement("p");
+    const label = document.createElement("strong");
+    const boundary = text.indexOf("｜") + 1;
+    label.textContent = text.slice(0, boundary);
+    p.append(label, text.slice(boundary));
+    copy.append(p);
+  }
+  const totals = find("book-totals");
+  totals.replaceChildren();
+  for (const [label, value] of [
+    ["已完成章節", `${completedChapters(state)} / ${TOTAL_SEMESTERS}`],
+    ["經歷事件", `${history.length} 件`],
+    ["入學生活費", moneyText(initialStats.money)],
+    ["最後餘額", moneyText(player.stats.money)]
+  ]) {
+    const item = document.createElement("div");
+    const number = document.createElement("strong");
+    number.textContent = value;
+    item.append(label, number);
+    if (label === "最後餘額" && livingCostTimer !== undefined) item.append(livingCostNotice);
+    totals.append(item);
+  }
 }
 
 function renderHistory(history) {
@@ -368,7 +587,8 @@ function renderHistory(history) {
     const group = document.createElement("details");
     group.open = semester === lastSemester;
     const heading = document.createElement("summary");
-    heading.textContent = `${semesterName(semester)}（${entries.length} 個事件）`;
+    const mark = semester <= completedChapters(state) ? "已完成" : "提前結束";
+    heading.textContent = `${chapterNumber(semester)}｜${chapterTitle(semester)} · ${entries.length} 件 · ${mark}`;
     group.append(heading);
 
     if (!entries.length) {
@@ -383,7 +603,12 @@ function renderHistory(history) {
         title.textContent = entry.choice;
         const outcome = document.createElement("p");
         outcome.textContent = entry.result;
-        item.append(title, outcome);
+        const source = [...campusEvents, ...basicEvents, ...absEvents].find(e => e.id === entry.eventId);
+        const question = document.createElement("p");
+        question.className = "memory-question";
+        question.textContent = source?.question || entry.title || entry.eventId;
+        item.append(question, title);
+        if (entry.result) item.append(outcome);
         list.append(item);
       }
       group.append(list);

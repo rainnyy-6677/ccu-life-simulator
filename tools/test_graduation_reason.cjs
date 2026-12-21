@@ -9,7 +9,8 @@ async function run(){
     const page=await browser.newPage({reducedMotion:"reduce",viewport:{width:1100,height:950}});
     await page.goto(pathToFileURL(path.join(root,"index.html")).href);
     await page.click("#start");
-    await page.click("#notice .primary");
+    await page.click("#opening-confirm");
+    await page.click("#chapter-continue");
     page.setDefaultTimeout(4000);
     await page.waitForSelector("#choices button");
     const ids=await page.evaluate(()=>[...endingCatalog.keys()]);
@@ -41,10 +42,23 @@ async function run(){
             document.querySelector("#ending-stage").textContent,document.querySelector("#ending-title").textContent===row.text,
             document.documentElement.scrollWidth<=innerWidth,row.stat];
         },{id,early});
+        const lines=await page.locator("#epilogue-copy p").allTextContents();
+        assert.deepEqual(lines.map(line=>line.split("｜")[0]),["那年的你","這段時間的你","現在的你"]);
+        assert(lines[0].includes("NT$ 9,000"));
+        if(early){
+          assert(lines[2].includes("大二上"),id);
+          assert.doesNotMatch(lines[2],/順利畢業|八個學期|大四下|四年/);
+        }else if(n===8||n===10)assert(lines[2].includes("退學"),id);
+        else if(n>=9&&n<=14)assert(lines[2].includes("還沒達到畢業要求"),id);
+        else assert(lines[2].includes("順利畢業"),id);
         const show=early||(n>=8&&n<=14);
         assert.equal(info[0],show,id);
         assert.equal(Boolean(info[1]),show,id);
-        assert.equal(info[2].includes("畢業快樂"),!show,id);
+        assert(info[2].startsWith(early ? "大二上 · 提前結局" : "大四下 · "),id);
+        assert.equal(await page.isVisible(".graduation-cover #review-status"),!show,id);
+        assert.equal(await page.isVisible(".graduation-cover #graduation-reason"),show,id);
+        assert.deepEqual(await page.locator("#graduation > .book-actions button").allTextContents(),
+          ["翻開人生故事書","結局圖鑑","重新開始遊戲"]);
         assert(info[3]&&info[4],id);
         if(early&&!direct)assert(info[1].includes(info[5]),id);
         if(direct)assert(info[1].includes({"CAM003-A":"怪味","CAM010-B":"二一門","DOR003-C":"香水","FOD001-B1":"魷魚","SOC006-B":"高爾夫","SPE001-C":"地瓜球"}[id]));

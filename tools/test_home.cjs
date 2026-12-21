@@ -42,7 +42,8 @@ async function main() {
     let directHit=false;
     for (let round=0;round<12 && !(advanced && changed && graduated && directHit);round++) {
       await page.click(round ? "#graduation-restart" : "#start");
-      await page.click("#notice .primary");
+      await page.click("#opening-confirm");
+    await page.click("#chapter-continue");
       await page.waitForSelector("#choices button:enabled");
       const seen = new Set();
       for (let step=0;step<35;step++) {
@@ -90,6 +91,7 @@ async function main() {
           assert.doesNotMatch(await page.textContent("#result"),/undefined|null/);
         }
         await page.click("#next");
+        if (await page.isVisible("#chapter-continue")) await page.click("#chapter-continue");
       }
       await page.waitForSelector("#graduation");
       const id=await page.getAttribute("#graduation","data-ending");

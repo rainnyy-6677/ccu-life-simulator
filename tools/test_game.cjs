@@ -151,7 +151,8 @@ async function test() {
     await page.reload();
     await page.click("#start");
     assert.equal(await page.textContent("#notice-text"), "內容僅供娛樂，許多訊息請勿當真");
-    await page.click("#notice .primary");
+    await page.click("#opening-confirm");
+    await page.click("#chapter-continue");
     await page.waitForSelector("#choices button");
     await page.evaluate(() => { state.remainingPools=[]; showEvent(campusEvents[0]); });
     assert.equal(await page.locator("#choices button").last().isDisabled(), false);

@@ -19,13 +19,25 @@ function pickRandom(items) {
   return items[randomInt(0, items.length - 1)];
 }
 
+const totalNameWeight = characterData.nameWeights.reduce((sum, weight) => sum + weight, 0);
+
+function drawPlayerName() {
+  let ticket = Math.floor(Math.random() * totalNameWeight);
+  for (const [index, weight] of characterData.nameWeights.entries()) {
+    if (ticket < weight) return characterData.names[index];
+    ticket -= weight;
+  }
+  throw new Error("姓名權重資料不完整");
+}
+
 function createPlayer(campusId) {
+  const name = drawPlayerName();
   const campus = campuses[campusId];
   return {
-    name: pickRandom(characterData.names),
+    name,
     campusId,
     department: pickRandom(campus.departments),
-    avatar: pickRandom(characterData.avatars),
+    avatar: characterData.namedAvatars[name] ?? pickRandom(characterData.avatars),
     motto: pickRandom(characterData.mottos),
     livesInDorm: Math.random() < 0.65,
     hasScooter: Math.random() < 0.5,
@@ -37,10 +49,9 @@ function createPlayer(campusId) {
   };
 }
 
-function startGame() {
-  if (!hasEventPools) return;
+function createGameState() {
   const player = createPlayer(DEFAULT_CAMPUS);
-  state = {
+  return {
     player,
     // 複製入學數值，避免之後更新角色時一起改到比較基準。
     initialStats: { ...player.stats },
@@ -53,6 +64,12 @@ function startGame() {
     upcomingEvent: null,
     answered: false
   };
+}
+
+// 只有確認入學才替換本局。無畫面模擬直接建立同一種新局。
+function startGame(newGame) {
+  if (!hasEventPools) return;
+  state = newGame ?? createGameState();
   resetGameView();
   enterSemester();
 }

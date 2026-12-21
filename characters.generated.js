@@ -54,8 +54,25 @@ const characterData = {
     "陳柏宇",
     "顧北辰",
     "柳如煙",
-    "王銘宏"
+    "小新",
+    "王銘宏",
+    "陳添福",
+    "林春嬌",
+    "黃淑芬",
+    "張建國",
+    "李秀蘭",
+    "吳金龍",
+    "王美玉",
+    "蔡文雄",
+    "劉麗華",
+    "楊國榮",
+    "許阿珠",
+    "鄭明德",
+    "謝月娥",
+    "郭清水",
+    "洪素貞"
   ],
+  nameWeights: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 17, 17, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
   departments: [
     {"id":"chinese","name":"中國文學學系","college":"文學院"},
     {"id":"foreign","name":"外國語文學學系","college":"文學院"},
@@ -90,9 +107,13 @@ const characterData = {
     {"id":"bauhinia","name":"紫荊不分系學士學位學程","college":"其他"}
   ],
   // 頭像由本機資源提供，全部放在同一個等機率抽選池。
+  namedAvatars: {
+    "顧北辰": "assets/portraits/gu_beichen.png",
+    "柳如煙": "assets/portraits/liu_ruyan.png"
+  },
   avatars: [
-    ...Array.from({length: 35}, (_, i) => `assets/portraits/human_${String(i + 1).padStart(3, "0")}.png`),
-    ...Array.from({length: 15}, (_, i) => `assets/portraits/special_${String(i + 1).padStart(3, "0")}.png`)
+    ...Array.from({length: 38}, (_, i) => `assets/portraits/human_${String(i + 1).padStart(3, "0")}.png`),
+    ...Array.from({length: 22}, (_, i) => `assets/portraits/special_${String(i + 1).padStart(3, "0")}.png`)
   ],
   stats: {
     "academics": {
@@ -178,6 +199,21 @@ const characterData = {
     {"category":"經典語錄","text":"欲速則不達。"},
     {"category":"經典語錄","text":"人外有人，天外有天。"},
     {"category":"經典語錄","text":"凡事留一線，日後好相見。"},
-    {"category":"經典語錄","text":"既來之，則安之。"}
+    {"category":"經典語錄","text":"既來之，則安之。"},
+    {"category":"渣人語錄","text":"我不是不喜歡你，只是還沒準備好失去自由。"},
+    {"category":"渣人語錄","text":"我們又沒有在一起，你幹嘛生氣？"},
+    {"category":"渣人語錄","text":"我對你是真的，對其他人也是真的。"},
+    {"category":"渣人語錄","text":"你很好，只是我現在不想被任何人綁住。"},
+    {"category":"渣人語錄","text":"我只是跟對方聊天，又沒有怎樣。"},
+    {"category":"渣人語錄","text":"不公開是因為我想保護我們的感情。"},
+    {"category":"渣人語錄","text":"我沒說過喜歡你就不能喜歡別人啊。"},
+    {"category":"渣人語錄","text":"已讀不回是因為太忙，發限動是因為剛好有空。"},
+    {"category":"渣人語錄","text":"我跟前任只是朋友，你不要想太多。"},
+    {"category":"渣人語錄","text":"我不是在養魚，我只是比較喜歡交朋友。"},
+    {"category":"渣人語錄","text":"我都特地回你訊息了，你還想怎樣？"},
+    {"category":"渣人語錄","text":"我想你是真的，但想復合是另一回事。"},
+    {"category":"渣人語錄","text":"你可以等我，但我不能保證最後會選你。"},
+    {"category":"渣人語錄","text":"我們現在這樣不是很好嗎？為什麼一定要有個名分？"},
+    {"category":"渣人語錄","text":"我只是犯了每個想談戀愛又不想負責的人都會犯的錯。"}
   ]
 };

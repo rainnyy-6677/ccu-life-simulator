@@ -9,7 +9,8 @@ const { resolve } = require("node:path");
     const page = await browser.newPage();
     await page.goto(pathToFileURL(resolve(__dirname, "../index.html")).href);
     await page.click("#start");
-    await page.click("#notice .primary");
+    await page.click("#opening-confirm");
+    await page.click("#chapter-continue");
     await page.waitForSelector("#choices button");
     for (const [key, normal, danger] of [
       ["energy", "體力不足，該休息了！", "快撐不住了！"],

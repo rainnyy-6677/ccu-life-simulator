@@ -12,7 +12,8 @@ async function test() {
     page.on("pageerror", e => errors.push(e.message));
     await page.goto(pathToFileURL(path.resolve(__dirname, "../index.html")).href);
     await page.click("#start");
-    await page.click("#notice .primary");
+    await page.click("#opening-confirm");
+    await page.click("#chapter-continue");
     await page.waitForSelector("#choices button");
     await page.evaluate(()=>{
       window.answer = (money=0, directEnding) => {
@@ -48,7 +49,8 @@ async function test() {
     });
     assert.deepEqual(combined,[8000,-200,-200,800]);
     await page.click("#restart");
-    await page.click("#notice .primary");
+    await page.click("#opening-confirm");
+    await page.click("#chapter-continue");
     await page.waitForFunction(()=>state.history.length===0);
     assert.equal(await badge.count(),0);
     assert.deepEqual(await page.evaluate(()=>[state.player.stats.money,answer(),answer(),answer(150)]),[9000,9000,9000,8350]);
@@ -59,7 +61,7 @@ async function test() {
       },balance);
       assert.deepEqual(result.slice(0,3),[0,true,true]);
       assert.match(result[3],/^END0(38|39|40|41|42)$/);
-      assert.equal(await page.locator("#growth-rows .living-cost").textContent(),"生活費 −$800");
+      assert.equal(await page.locator("#book-totals .living-cost").textContent(),"生活費 −$800");
       console.log(balance,"->",result);
     }
     const simultaneous=await page.evaluate(()=>{

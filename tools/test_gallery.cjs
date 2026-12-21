@@ -29,7 +29,8 @@ async function test() {
     assert.equal(photos.length,0);
     await page.click("#gallery button");
     await page.click("#start");
-    await page.click("#notice .primary");
+    await page.click("#opening-confirm");
+    await page.click("#chapter-continue");
     await page.waitForSelector("#choices button");
     assert.deepEqual(await page.evaluate(()=>{
       const samples=[];
@@ -43,7 +44,8 @@ async function test() {
     const first=rows.find(r=>r.ending_id==="CAM003-A");
     await page.evaluate(row=>finishGame(row),first);
     await page.click("#graduation-restart");
-    await page.click("#notice .primary");
+    await page.click("#opening-confirm");
+    await page.click("#chapter-continue");
     await page.waitForSelector("#choices button");
     await page.click("#gallery-button");
     assert.equal(await page.textContent("#gallery-count"),"已解鎖 1 / 51");
@@ -102,7 +104,7 @@ async function test() {
             throw Error("結算 "+id+" "+innerWidth);
         }
       });
-      await page.click("#gallery-button");
+      await page.click("#book-gallery");
       assert.equal(await page.textContent("#gallery-count"),"已解鎖 51 / 51");
       await page.evaluate(async()=>{
         const list=find("gallery-list");

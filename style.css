@@ -292,16 +292,41 @@ progress { display: block; width: 100%; height: .6rem; margin-top: .4rem; accent
   color: #b12720; font-size: .85rem; font-weight: 700; pointer-events: none;
 }
 .growth-table .living-cost { margin-inline-start: 0; display: block; white-space: normal; }
-.graduation-reason {
-  margin-top: 1rem;
-  padding: 1rem 1.25rem;
+.ending-verdict { border-top: 1px solid var(--ending-light); padding-top: 1rem; line-height: 1.75; }
+.ending-verdict strong { color: var(--gold); font-size: 1.15rem; }
+#reason-text { margin: .35rem 0 0; overflow-wrap: anywhere; }
+.review {
+  align-self: start;
   background: var(--card);
-  border: 2px solid var(--forest-deep);
+  border: 1px solid var(--forest);
+  container-type: inline-size;
 }
-.graduation-reason h2 { color: #8b2926; font-size: 1.1rem; }
-.graduation-reason p { margin: .35rem 0 0; line-height: 1.7; overflow-wrap: anywhere; }
-.review { border-top: 5px solid var(--ending-dark); background: var(--ending-paper); }
-.review p { margin-top: .7rem; }
+.review-heading {
+  display: flex; align-items: center; justify-content: space-between; gap: .4rem;
+  flex-wrap: wrap; padding: .65rem 1rem; background: var(--forest); color: var(--card);
+}
+#review-title { font-size: 1.15rem; letter-spacing: .08em; }
+.review-heading span { color: var(--gold); font-size: .7rem; letter-spacing: .12em; }
+#ending-review { padding: 1rem; overflow-wrap: anywhere; }
+.review-profile {
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  align-items: center; gap: 1rem; padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .94rem; line-height: 1.55;
+}
+#review-avatar { width: 104px; height: auto; }
+#review-name { font-size: 1.65rem; color: var(--forest-deep); margin-bottom: .35rem; }
+.review-quote { margin-top: .9rem; padding-left: .8rem; border-left: 3px solid var(--gold); }
+#review-motto { font-weight: 700; font-style: italic; line-height: 1.7; }
+#review-credit { text-align: right; font-size: .88rem; margin-top: .3rem; color: var(--green); }
+@container (max-width: 340px) {
+  .review-heading { padding-inline: .7rem; }
+  .review-heading span { letter-spacing: .05em; }
+  #ending-review { padding: .75rem; }
+  #review-avatar { width: 96px; }
+  .review-profile { gap: .7rem; font-size: .88rem; }
+  #review-name { font-size: 1.4rem; }
+}
 .memories { margin-top: 1rem; }
 .growth-table { width: 100%; table-layout: fixed; margin-top: .7rem; border-collapse: collapse; font-size: .9rem; }
 .growth-table th, .growth-table td { padding: .5rem .25rem; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -360,5 +385,109 @@ dialog::backdrop { background:#0b251db0; }
 }
 #gallery-list .known { background:var(--card); box-shadow:3px 3px 0 var(--gold); }
 #gallery-list p { border-top:3px solid var(--gold); padding:.75rem; font-weight:700; line-height:1.55; }
-#result, #ending-review, #gallery-list li, #choices button { white-space:pre-wrap; overflow-wrap:anywhere; }
-#notice p { font-weight:bold; margin-bottom:1.5rem; }
+#result, #gallery-list li, #choices button { white-space:pre-wrap; overflow-wrap:anywhere; }
+/* 入學序章 */
+body:has(#notice[open]) { overflow: hidden; }
+#notice {
+  width: min(94vw, 57rem); max-height: 92vh; max-height: 92dvh;
+  overflow: auto; overscroll-behavior: contain; padding: 0;
+  overflow-wrap: anywhere; --gutter: clamp(1rem, 3vw, 1.8rem);
+}
+#notice[open] { animation: opening-in .28s ease-out; }
+@keyframes opening-in { from { opacity: 0; transform: translateY(8px); } }
+.opening-banner {
+  display: grid; grid-template-columns: 1fr 32%; align-items: center;
+  background: var(--forest); color: var(--card); border-bottom: 4px solid var(--gold);
+}
+.opening-banner > div { padding: 1rem var(--gutter); }
+.opening-banner .eyebrow { color: var(--gold); font: bold .8rem/1.4 Consolas,monospace; letter-spacing: .09em; }
+#opening-title { margin-top: .4rem; font-size: clamp(1.45rem, 3.6vw, 2.1rem); outline: none; }
+.opening-banner img { width: 100%; height: 7rem; object-fit: cover; object-position: 50% 55%; image-rendering: pixelated; }
+.opening-body {
+  padding: 1.25rem var(--gutter); display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  gap: 1.1rem 1.6rem; align-items: start;
+}
+.opening-narrative { display: flex; flex-direction: column-reverse; align-items: flex-start; }
+#opening-story { font-size: 1.06rem; }
+#opening-story p + p { margin-top: .65rem; }
+#opening-story .unread { opacity: 0; }
+#skip-story { margin-top: .35rem; font-size: .85rem; padding: .35rem .6rem; min-height: 36px; }
+#skip-story[hidden] { display: block !important; visibility: hidden; }
+.opening-file { padding: 1rem; box-shadow: 3px 3px var(--panel-line); }
+.opening-file h3, .opening-guide h3 { color: var(--green); font-size: 1.1rem; }
+.opening-file h3::before, .opening-guide h3::before { content: "◆"; color: #956324; margin-right: .45rem; }
+.opening-file .character-head { margin: .75rem 0 .45rem; }
+#freshman-name { font-size: 1.35rem; }
+#freshman-year, #freshman-credit { color: var(--green); font-size: .86rem; }
+#freshman-motto { font-weight: 700; font-style: italic; quotes: "「" "」"; }
+#freshman-credit { text-align: right; margin-top: .25rem; }
+.opening-money {
+  margin: .8rem -1rem -1rem; padding: .55rem 1rem; background: var(--forest);
+  color: var(--card); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+}
+.opening-money strong { color: var(--gold); font-size: 1.22rem; }
+.opening-guide { grid-column: 1 / -1; border-top: 2px solid var(--line); padding-top: .9rem; }
+.opening-guide ul { padding: 0; margin: .6rem 0 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem 1.5rem; }
+.opening-guide li { list-style: none; position: relative; padding-left: 1rem; line-height: 1.6; font-size: .94rem; }
+.opening-guide li::before { content: "▸"; color: var(--green); position: absolute; left: 0; }
+.opening-footer {
+  padding: 1rem var(--gutter); display: flex; flex-wrap: wrap; gap: .75rem;
+  align-items: center; justify-content: space-between; background: #e1e8d5; border-top: 2px solid var(--panel-line);
+}
+#notice-text { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+.opening-actions { display: flex; gap: .65rem; flex-wrap: wrap; }
+@media (max-width: 700px) {
+  .opening-body, .opening-guide ul { grid-template-columns: minmax(0, 1fr); }
+  .opening-banner { grid-template-columns: 1fr; }
+  .opening-banner img { height: 5rem; }
+  .opening-footer { justify-content: center; text-align: center; }
+  .opening-actions { justify-content: center; }
+  .opening-actions button { padding-inline: .55rem; }
+}
+
+/* 章節扉頁與終章 */
+#notice:has(#chapter-page:not([hidden])) { width: min(94vw, 45rem); }
+#chapter-title { font-size: clamp(1.3rem,3vw,1.8rem); margin-top:.45rem; outline:none; }
+.chapter-content { padding: 1.1rem var(--gutter); }
+#chapter-progress { margin:0 0 1.25rem; height:.7rem; }
+#chapter-copy { font-size:1.12rem; line-height:1.8; }
+#chapter-copy p + p { margin-top:.9rem; color:var(--green); border-left:4px solid #be9139; padding-left:.8rem; }
+#chapter-copy .unread { opacity:0; }
+#chapter-skip { min-height:36px; font-size:.85rem; padding:.3rem .6rem; margin-block:.65rem; }
+#chapter-skip[hidden] { display:block !important; visibility:hidden; }
+.chapter-ledger { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); align-items:center;
+  gap:1rem; padding:1rem; border:2px solid var(--forest); background:var(--card); }
+#chapter-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem 1rem; font-size:.86rem; }
+#chapter-stats .stat-track { margin-top:.2rem; }
+#chapter-money { font-weight:700; color:var(--green); }
+#chapter-count { font-size:.9rem; }
+.game-heading h1 { font-size:clamp(1.45rem,3vw,2.3rem); }
+#graduation { position:static; width:100%; max-width:none; max-height:none; padding:0; margin:0;
+  border:none; box-shadow:none; background:transparent; color:inherit; overflow:visible; overflow-wrap:anywhere; }
+body:has(#graduation[open]) #gallery-button { display: none; }
+.book-heading { text-align: center; padding: .8rem 0 1.5rem; }
+.book-heading .eyebrow { color: var(--green); letter-spacing: .18em; }
+#epilogue-title { font-size: clamp(1.2rem,2.4vw,1.85rem); margin: .3rem 0 0; outline: none; }
+.epilogue-story { padding: clamp(1.3rem,4vw,2.5rem) 0; }
+#epilogue-copy { max-width: 48em; font-size: 1.06rem; line-height: 1.9; overflow-wrap: anywhere; }
+#epilogue-copy p { margin: 1.05rem 0 0; }
+#epilogue-copy strong { color: var(--green); }
+#book-totals .living-cost { background: var(--card); display: block; width: fit-content; }
+#book-totals { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:var(--forest);
+  color:var(--card); font-size:.9rem; margin:1.1rem 0; gap:1px; }
+#book-totals div { padding:.8rem 1rem; }
+#book-totals strong { display:block; color:var(--gold); font-size:1.12rem; margin-top:.3rem; }
+.book-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:.8rem; padding:1rem 0; }
+@media (max-width: 600px) { .book-actions button { width: 100%; } }
+.memory-question { color:var(--green); font-size:.95rem; }
+#history-title { scroll-margin-top:1rem; }
+#history-list li { white-space:pre-wrap; }
+@media (max-width:700px) {
+  .chapter-ledger { grid-template-columns:1fr; }
+  #book-totals { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #book-totals div { padding:.65rem; }
+  #book-totals strong { font-size:1rem; }
+  #chapter-copy { font-size:1rem; }
+  #chapter-page .opening-footer { flex-direction:column; }
+}

@@ -32,7 +32,7 @@ function declare(name, value) {
     return v;
   })+";\n";
 }
-for(const file of ["index.html","style.css","ui.js","game.js","campuses.js","endings.js",
+for(const file of ["index.html","style.css","ui.js","story.js","game.js","campuses.js","endings.js",
   "assets/campus.svg","assets/pineapple.svg","assets/fonts/jf-openhuninn/LICENSE",
   "assets/fonts/jf-openhuninn/jf-openhuninn-2.1.ttf"]) include(file);
 
@@ -56,6 +56,7 @@ for(const [file,name] of [["characters.generated.js","characterData"],["basic-ev
   include(file,declare(name,data[name]));
 }
 for (const avatar of data.characterData.avatars) include(avatar);
+for (const avatar of Object.values(data.characterData.namedAvatars)) include(avatar);
 for (const group of Object.values(data.basicReactions)) {
   for (const reaction of Object.values(group)) include(reaction.image);
 }
