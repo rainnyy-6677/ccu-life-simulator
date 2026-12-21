@@ -17,6 +17,7 @@
   <script defer src="reactions.js"></script>
   <script defer src="story.js"></script>
   <script defer src="feedback.js"></script>
+  <script defer src="rarity.generated.js"></script>
   <script defer src="ui.js"></script>
   <script defer src="game.js"></script>
 </head>
@@ -30,6 +31,8 @@
     <form method="dialog"><button class="secondary">關閉</button></form>
     <h2 id="gallery-title">結局圖鑑</h2>
     <p id="gallery-count"></p>
+    <div id="tier-filter" role="group" aria-label="稀有度"></div>
+    <p id="gallery-matches" role="status"></p>
     <ol id="gallery-list"></ol>
   </dialog>
   <dialog id="notice" aria-labelledby="opening-title">
@@ -195,6 +198,7 @@
       <section class="graduation-cover" aria-labelledby="ending-title">
         <div>
           <p class="eyebrow" id="ending-stage"></p>
+          <div id="ending-rarity" role="status"></div>
           <h1 id="ending-title" tabindex="-1"></h1>
           <div class="ending-verdict">
             <strong id="review-status"></strong>

@@ -27,7 +27,7 @@ async function test() {
     await page.click("#gallery-button");
     assert.equal(await page.textContent("#gallery-count"),"已解鎖 0 / 51");
     assert.equal(await page.locator("#gallery-list img").count(),0);
-    assert.ok((await page.locator("#gallery-list li").allTextContents()).every(t=>t==="？"));
+    assert.ok((await page.locator("#gallery-list .locked-mark").allTextContents()).every(t=>t==="？"));
     assert.equal(photos.length,0);
     await page.click("#gallery button");
     await page.click("#start");
@@ -54,7 +54,7 @@ async function test() {
     assert.ok(photos.length>0 && photos.every(s=>s.endsWith("/CAM003-A.svg")));
     await page.reload();
     await page.click("#gallery-button");
-    assert.equal(await page.locator("#gallery-list .known").textContent(),first.text);
+    assert.equal(await page.locator("#gallery-list .known p").textContent(),first.text);
     await page.click("#gallery button");
     // 保留舊存檔，從正式事件池作答並重載，檢查同主題的結局不會互相覆蓋。
     await page.evaluate(()=>localStorage.setItem("ccu.endings.v3",JSON.stringify(["END044"])));
@@ -86,7 +86,7 @@ async function test() {
       await page.click("#gallery-button");
       assert.equal(await page.textContent("#gallery-count"),"已解鎖 "+expected.length+" / 51");
       assert.deepEqual(await page.evaluate(()=>Array.from(unlocked).sort()),[...expected].sort());
-      assert.ok((await page.locator("#gallery-list .known").allTextContents()).includes(title));
+      assert.ok((await page.locator("#gallery-list .known p").allTextContents()).includes(title));
       await page.click("#gallery button");
     }
     await page.evaluate(()=>startGame());
@@ -115,7 +115,7 @@ async function test() {
           const img=card.querySelector("img");
           await img.decode();
           const id=img.src.split("/").pop().slice(0,-4);
-          if(card.textContent!==endingCatalog.get(id).text)throw Error(id);
+          if(card.querySelector("p").textContent!==endingCatalog.get(id).text)throw Error(id);
         }
       });
       await page.click("#gallery button");

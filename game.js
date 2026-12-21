@@ -222,8 +222,8 @@ function finishGame(early) {
   state.event = null;
   const ending = early ?? resolveEnding(state.player.stats, { graduation: true, blackCard: hasBlackCard(state.player) });
   state.early = Boolean(early);
-  unlockEnding(ending);
-  renderGraduation(ending);
+  const firstUnlock = unlockEnding(ending);
+  renderGraduation(ending, firstUnlock);
 }
 
 function advanceGame() {

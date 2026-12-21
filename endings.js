@@ -45,7 +45,9 @@ function syncUnlocks() {
 
 function unlockEnding(row) {
   syncUnlocks();
+  const first = !unlocked.has(row.ending_id);
   unlocked.add(row.ending_id);
   try { localStorage.setItem(unlockKey, JSON.stringify([...unlocked])); }
   catch { /* 私密模式仍可查看本次紀錄。 */ }
+  return first;
 }

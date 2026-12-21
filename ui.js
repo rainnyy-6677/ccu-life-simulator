@@ -37,30 +37,102 @@ const choices = find("choices");
 const result = find("result");
 const next = find("next");
 
-function bindGameControls(hasEvents) {
+const tiers = ["普通", "稀有", "超稀有", "傳說"];
+
+function renderGallery() {
+  const list = find("gallery-list");
+  const selected = find("tier-filter").querySelector('[aria-pressed="true"]').value;
+  const counts = new Map(["", ...tiers].map(t => [t, {known:0, total:0}]));
+  list.replaceChildren();
+  for (const [id,row] of endingCatalog) {
+    const info = collectionInfo[id];
+    const known = unlocked.has(id);
+    for (const key of ["",info.tier]) {
+      const count = counts.get(key);
+      count.total++;
+      if (known) count.known++;
+    }
+    if (selected && selected !== info.tier) continue;
+    const item = document.createElement("li");
+    item.dataset.tier = info.tier;
+    const badge = document.createElement("span");
+    badge.className = "tier-badge";
+    badge.textContent = info.tier;
+    badge.title = info.english;
+    item.append(badge);
+    if (known) {
+      item.classList.add("known");
+      const caption = document.createElement("p");
+      caption.textContent = row.text;
+      item.append(endingImage(id), caption);
+    } else {
+      const mark = document.createElement("span");
+      mark.className = "locked-mark";
+      mark.textContent = "？";
+      mark.setAttribute("aria-label","未解鎖");
+      item.append(mark);
+    }
+    list.append(item);
+  }
+  for (const button of find("tier-filter").children) {
+    const {known,total} = counts.get(button.value);
+    button.lastElementChild.textContent = known + " / " + total;
+  }
+  find("gallery-count").textContent = "已解鎖 " + counts.get("").known + " / " + endingCatalog.size;
+  find("gallery-matches").textContent = list.children.length ? "顯示 " + list.children.length + " 種" : "此分類目前沒有結局";
+}
+
+function bindGallery() {
+  const bar = find("tier-filter");
+  for (const tier of ["", ...tiers]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.value = tier;
+    button.dataset.tier = tier;
+    button.setAttribute("aria-pressed", String(!tier));
+    button.append(tier || "全部", document.createElement("small"));
+    button.onclick = () => {
+      for (const child of bar.children) child.setAttribute("aria-pressed", String(child === button));
+      renderGallery();
+    };
+    bar.append(button);
+  }
   find("gallery-button").addEventListener("click", () => {
     syncUnlocks();
-    const list = find("gallery-list");
-    list.replaceChildren();
-    let count = 0;
-    for (const row of endingCatalog.values()) {
-      const item = document.createElement("li");
-      const known = unlocked.has(row.ending_id);
-      if (known) {
-        count++;
-        item.classList.add("known");
-        const caption = document.createElement("p");
-        caption.textContent = row.text;
-        item.append(endingImage(row.ending_id), caption);
-      } else {
-        item.textContent = "？";
-        item.setAttribute("aria-label", "未解鎖");
-      }
-      list.append(item);
-    }
-    find("gallery-count").textContent = `已解鎖 ${count} / ${endingCatalog.size}`;
+    bar.firstElementChild.click();
     find("gallery").showModal();
+    find("gallery").scrollTop = 0;
   });
+}
+
+function showRarity(id, first) {
+  const tier = collectionInfo[id].tier;
+  const slot = find("ending-rarity");
+  slot.dataset.tier = tier;
+  slot.replaceChildren();
+  const badge = document.createElement("span");
+  badge.className = "tier-badge";
+  badge.textContent = tier;
+  badge.title = collectionInfo[id].english;
+  slot.append(badge);
+  if (!first) return;
+  const notice = document.createElement("span");
+  notice.className = "first-unlock";
+  notice.textContent = "首次解鎖";
+  if (tier !== "普通") {
+    const count = tier === "傳說" ? 12 : tier === "超稀有" ? 8 : 3;
+    for (let i=0; i<count; i++) {
+      const spark = document.createElement("i");
+      spark.style.setProperty("--angle", (360*i/count)+"deg");
+      spark.style.setProperty("--delay", (i%3)*95+"ms");
+      notice.append(spark);
+    }
+  }
+  slot.append(notice);
+}
+
+function bindGameControls(hasEvents) {
+  bindGallery();
   find("statement-open").addEventListener("click", () => {
     const statement = find("work-statement");
     statement.showModal();
@@ -507,10 +579,11 @@ function renderGameReview(ending, reason) {
   find("review-status").textContent = status;
 }
 
-function renderGraduation(ending) {
+function renderGraduation(ending, firstUnlock = false) {
+  showRarity(ending.ending_id, firstUnlock);
   const { player, initialStats, history } = state;
-  if (typeof prepareLetter === "function") prepareLetter(ending.ending_id, state.semester, player.stats);
   graduation.dataset.ending = ending.ending_id;
+  if (typeof prepareLetter === "function") prepareLetter(ending.ending_id, state.semester, player.stats);
   const reason = graduationReason(ending, state.early);
   find("graduation-reason").hidden = !reason;
   find("reason-text").textContent = reason;

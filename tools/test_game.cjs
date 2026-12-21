@@ -20,7 +20,7 @@ async function test() {
     await page.goto(pathToFileURL(path.join(root, "index.html")).href);
     await page.click("#gallery-button");
     assert.equal(await page.locator("#gallery-list li").count(), 51);
-    assert.equal(await page.locator("#gallery-list li").first().textContent(), "？");
+    assert.equal(await page.locator("#gallery-list .locked-mark").first().textContent(), "？");
     await page.click("#gallery button");
     await page.evaluate(() => {
       function check(condition, msg) { if (!condition) throw Error(msg); }

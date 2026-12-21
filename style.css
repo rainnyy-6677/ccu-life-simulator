@@ -392,16 +392,60 @@ body:has(#work-statement[open]) { overflow: hidden; }
 #gallery { width:min(94vw, 62rem); padding:clamp(.85rem,3vw,1.6rem); }
 #gallery form { float:right; position:sticky; top:0; z-index:1; }
 #gallery-count { margin:.25rem 0 1rem; font-weight:700; }
-#gallery-list { clear:both; padding:0; margin:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.85rem; align-items:start; }
-#gallery-list li { overflow:hidden; border:2px solid var(--forest-deep); }
-#gallery-list li:not(.known) {
-  display:grid; place-items:center; aspect-ratio:4/3; color:var(--gold);
-  background:repeating-linear-gradient(135deg,#20483c 0 12px,#244e40 12px 24px);
-  box-shadow:inset 0 0 0 4px var(--forest-deep), inset 0 0 0 5px #ba9a53;
-  font:bold 2.4rem monospace;
+[data-tier] { --edge:var(--forest); --tint:var(--card); }
+[data-tier="普通"] { --edge:#68716f; --tint:#edefea; }
+[data-tier="稀有"] { --edge:#2265a2; --tint:#dfefff; }
+[data-tier="超稀有"] { --edge:#78439c; --tint:#f3e6ff; }
+[data-tier="傳說"] { --edge:#b57a0a; --tint:#ffedaa; }
+#tier-filter { clear:both; display:grid; grid-template-columns:repeat(5,1fr); gap:.55rem; }
+#tier-filter button {
+  min-width:0; padding:.5rem .15rem; background:var(--card); color:var(--forest);
+  border:1px solid var(--line); border-top:4px solid var(--edge); box-shadow:none; font-size:1rem;
 }
-#gallery-list .known { background:var(--card); box-shadow:3px 3px 0 var(--gold); }
-#gallery-list p { border-top:3px solid var(--gold); padding:.75rem; font-weight:700; line-height:1.55; }
+#tier-filter small { display:block; margin-top:.18rem; font: .88rem monospace; }
+#tier-filter button[aria-pressed=true] { background:var(--forest); color:var(--gold); border-color:var(--forest); }
+#tier-filter button:hover { outline:2px solid var(--edge); }
+#gallery-matches { color:var(--green); font-size:.92rem; margin:.65rem 0; text-align:right; }
+#gallery-list { padding:0; margin:0; list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.85rem; align-items:start; }
+#gallery-list li { position:relative; overflow:hidden; border:3px solid var(--edge); background:var(--card); }
+#gallery-list li[data-tier="傳說"], [data-tier="傳說"] .tier-badge { border:5px double var(--edge); }
+.tier-badge { display:inline-block; padding:.15rem .55rem; border:2px solid var(--edge); background:var(--tint); color:#162e25; font-weight:700; font-size:.88rem; line-height:1.4; }
+#gallery-list .tier-badge { position:absolute; top:.4rem; left:.4rem; }
+#gallery-list li:not(.known) { background:repeating-linear-gradient(135deg,#20483c 0 12px,#244e40 12px 24px); }
+.locked-mark { display:flex; align-items:center; justify-content:center; gap:.65rem; aspect-ratio:4/3; color:var(--gold); font:bold 2rem monospace; padding-top:1rem; }
+.locked-mark::before {
+  content:""; width:20px; height:24px; background:var(--gold);
+  clip-path:polygon(0 42%,10% 42%,10% 15%,25% 15%,25% 0,75% 0,75% 15%,90% 15%,90% 42%,70% 42%,70% 20%,30% 20%,30% 42%,100% 42%,100% 100%,0 100%);
+}
+#gallery-list p { border-top:2px solid var(--edge); padding:.75rem; font-weight:700; line-height:1.55; }
+#ending-rarity { display:flex; align-items:center; gap:1.3rem; margin: .8rem 0; }
+.first-unlock { position:relative; color:var(--tint); font-weight:bold; }
+.first-unlock i {
+  position:absolute; pointer-events:none; left:50%; top:50%; width:8px; height:8px;
+  background:var(--glow); opacity:0; animation:burst 1.45s steps(10) var(--delay) 1;
+}
+[data-tier="稀有"] .first-unlock { --glow:#75c6ff; }
+[data-tier="超稀有"] .first-unlock { --glow:#df9fff; }
+[data-tier="傳說"] .first-unlock { --glow:var(--gold); animation:reveal .65s steps(5) 1; }
+[data-tier="稀有"] .first-unlock i { width:14px; height:14px; clip-path:polygon(40% 0,60% 0,60% 30%,75% 30%,75% 40%,100% 40%,100% 60%,65% 60%,65% 100%,35% 100%,35% 60%,0 60%,0 40%,40% 40%); }
+[data-tier="超稀有"] .first-unlock i { height:4px; width:16px; box-shadow:0 0 6px var(--glow); }
+@keyframes burst {
+  0% { opacity:0; transform:rotate(var(--angle)) translateX(1.5rem); }
+  25%,65% { opacity:1; }
+  100% { opacity:0; transform:rotate(var(--angle)) translateX(4.5rem); }
+}
+@keyframes reveal { 35% { background:#fff4b1; color:var(--forest); box-shadow:0 0 0 6px var(--gold); } }
+@media (prefers-reduced-motion:reduce) { #ending-rarity * { animation:none; } }
+@media (max-width:850px) { #gallery-list { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:620px) {
+  #gallery-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+  #tier-filter { gap:.25rem; }
+  #tier-filter button { font-size:.82rem; }
+  #tier-filter small { font-size:.72rem; letter-spacing:-.04em; }
+  #gallery-list .tier-badge { font-size:.75rem; left:.15rem; top:.15rem; padding:.06rem .25rem; }
+  #gallery-list p { font-size:.9rem; padding:.5rem; }
+  .locked-mark { padding-top:1.5rem; }
+}
 #result, #gallery-list li, #choices button { white-space:pre-wrap; overflow-wrap:anywhere; }
 /* 入學序章 */
 body:has(#notice[open]) { overflow: hidden; }
