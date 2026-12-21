@@ -48,7 +48,7 @@ async function main() {
       const seen = new Set();
       for (let step=0;step<35;step++) {
         const current = await page.evaluate(()=>({
-          done:state.finished, semester:state.semester, event:state.event, stats:state.player.stats
+          card:state.player.name==="顧北辰", done:state.finished, semester:state.semester, event:state.event, stats:state.player.stats
         }));
         if (current.done) break;
         if (current.semester>1) advanced=true;
@@ -78,11 +78,12 @@ async function main() {
           const outcome=choice.outcomes.find(r=>r.id===after.last.outcomeId);
           const expected={...current.stats};
           for (const [key,delta] of Object.entries(outcome.effects)) {
+            if(current.card && key==="money") continue;
             const value=expected[key]+delta;
             expected[key]=key==="money"?value:Math.max(0,Math.min(100,value));
             if(expected[key]!==current.stats[key]) changed=true;
           }
-          const fee = seen.size % 3 === 0 ? 800 : 0;
+          const fee = !current.card && seen.size % 3 === 0 ? 800 : 0;
           expected.money = Math.max(0, expected.money - fee);
           assert.equal(after.last.livingCost, fee);
           assert.deepEqual(after.stats,expected);

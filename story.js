@@ -107,7 +107,7 @@ function turningPoint(history) {
 function epilogueLines(run, status) {
   const { player, history, initialStats, semester, early } = run;
   const first = history[0], last = history.at(-1);
-  const arrival = `那年的你｜拖著行李箱來到民雄，帶著家人給的 ${moneyText(initialStats.money)} 生活費，成了中正大學${player.department.name}的新生。`;
+  const arrival = `那年的你｜拖著行李箱來到民雄，帶著家人給的 ${hasBlackCard(player) ? moneyText(initialStats.money, player) : moneyText(initialStats.money) + " 生活費"}，成了中正大學${player.department.name}的新生。`;
 
   const memories = [];
   if (first && first !== last) memories.push(`你第一次做選擇時，選了「${first.choice}」。`);

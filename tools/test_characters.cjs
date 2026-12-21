@@ -27,6 +27,7 @@ async function main() {
       for(let i=0;i<100000;i++) {
         const p=createPlayer("ccu");
         if(pairs[p.name]){
+          if(p.motto!==characterData.namedMottos[p.name])throw Error("motto pairing");
           if(p.avatar!==pairs[p.name]||characterData.avatars.includes(p.avatar))throw Error("pair");
           counts[p.name]++;
         }else if(!characterData.avatars.includes(p.avatar))throw Error("regular avatar");
@@ -47,7 +48,7 @@ async function main() {
             Math.random=()=>n++===index?roll:0;
             const p=createPlayer("ccu");
             [p.name,p.department,p.avatar,p.motto].forEach((value,j)=>{
-              if(value!==(j===2&&pairs[p.name]?pairs[p.name]:pools[j][index===j?k:0])) throw Error("linked pools");
+              if(value!==(j===2&&pairs[p.name]?pairs[p.name]:j===3&&pairs[p.name]?characterData.namedMottos[p.name]:pools[j][index===j?k:0])) throw Error("linked pools");
             });
             if(Object.entries(ranges).some(([key,[min]])=>p.stats[key]!==min)) throw Error("stat coupling");
           }
@@ -66,14 +67,14 @@ async function main() {
             Math.random=()=>n++===0 ? (start+.5)/total : value;
             const p=createPlayer("ccu");
             if(p.name!==name||p.avatar!==pairs[name]||p.department!==characterData.departments.at(value?-1:0)||
-              p.motto!==characterData.mottos.at(value?-1:0)||
+              p.motto!==characterData.namedMottos[name]||
               Object.entries(ranges).some(([key,r])=>p.stats[key]!==r[value?1:0]))throw Error("special coupling");
           }
         }
       } finally { Math.random=original; }
       return {sizes:[names.size,departments.size,avatars.size,mottos.size],counts};
     });
-    assert.deepEqual(coverage.sizes,[70,31,62,72]);
+    assert.deepEqual(coverage.sizes,[70,31,62,74]);
     console.log(coverage.counts);
     for(const count of Object.values(coverage.counts))assert(Math.abs(count-10000)<600);
     const portraits=await page.evaluate(async()=>{
@@ -111,7 +112,7 @@ async function main() {
       });
       assert.equal(player.stats.money,9000);
       assert.equal(await page.getAttribute("#player-avatar","src"),player.avatar);
-      assert.equal(await page.textContent('#stats [data-stat="money"] dd'),"NT$ 9,000");
+      assert.equal(await page.textContent('#stats [data-stat="money"] dd'),player.name==="顧北辰"?"無上限黑卡":"NT$ 9,000");
       assert.equal(await page.textContent("#player-motto"),player.motto.text);
       starts.push(player);
     }
@@ -127,7 +128,7 @@ async function main() {
     for (const width of [1280,1024,375,320]) {
       await page.setViewportSize({width,height:920});
       await page.evaluate(()=>{
-        for(const [i,motto] of characterData.mottos.entries()) {
+        for(const [i,motto] of [...characterData.mottos,...Object.values(characterData.namedMottos)].entries()) {
           state.player.motto=motto;
           state.player.department=characterData.departments[i%characterData.departments.length];
           renderPlayer();
@@ -158,7 +159,7 @@ async function main() {
       }
     }
     assert.deepEqual(errors,[]);
-    console.log("PASS 100,000 players, independent pools, all 72 mottos x 4 widths");
+    console.log("PASS 100,000 players, independent pools, 72 random + 2 fixed mottos x 4 widths");
   } finally { await browser.close(); }
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

@@ -17,6 +17,8 @@ async function test() {
       if(req.url().includes("/assets/endings/")) photos.push(req.url());
     });
     page.setDefaultTimeout(5000);
+    // 這組案例驗證一般帳戶的實際扣款。
+    await page.addInitScript(()=>addEventListener("DOMContentLoaded",()=>{drawPlayerName=()=>characterData.names[0];}));
     await page.goto(pathToFileURL(path.join(root,"index.html")).href);
     const rows = await page.evaluate(()=>Array.from(endingCatalog.values()));
     assert.equal(rows.length,51);

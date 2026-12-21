@@ -23,6 +23,8 @@ function effects(values,id){
   const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||"msedge"});
   try{
     const page=await browser.newPage();
+    // 這組案例驗證一般帳戶的實際扣款。
+    await page.addInitScript(()=>addEventListener("DOMContentLoaded",()=>{drawPlayerName=()=>characterData.names[0];}));
     await page.goto(pathToFileURL(resolve(__dirname,"../index.html")).href);
     const {all,allEndings,unlinked}=await page.evaluate(()=>({
       all:[...eventCatalog,...basicEvents,...absEvents],allEndings:[...endingCatalog.values()],unlinked:unlinkedRows

@@ -11,6 +11,8 @@ const root=path.resolve(__dirname,"..");
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     page.setDefaultTimeout(6000);
+    // 這組案例驗證一般帳戶的實際扣款。
+    await page.addInitScript(()=>addEventListener("DOMContentLoaded",()=>{drawPlayerName=()=>characterData.names[0];}));
     await page.goto(pathToFileURL(path.join(root,"index.html")).href);
     await page.evaluate(()=>localStorage.setItem(unlockKey,JSON.stringify(["END043"])));
     await page.reload();

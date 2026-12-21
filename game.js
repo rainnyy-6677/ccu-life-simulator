@@ -30,6 +30,11 @@ function drawPlayerName() {
   throw new Error("姓名權重資料不完整");
 }
 
+// 由既有姓名判定，舊角色資料不需要額外的旗標或特殊金額。
+function hasBlackCard(player) {
+  return player?.name === "顧北辰";
+}
+
 function createPlayer(campusId) {
   const name = drawPlayerName();
   const campus = campuses[campusId];
@@ -38,7 +43,7 @@ function createPlayer(campusId) {
     campusId,
     department: pickRandom(campus.departments),
     avatar: characterData.namedAvatars[name] ?? pickRandom(characterData.avatars),
-    motto: pickRandom(characterData.mottos),
+    motto: characterData.namedMottos[name] ?? pickRandom(characterData.mottos),
     livesInDorm: Math.random() < 0.65,
     hasScooter: Math.random() < 0.5,
     joinedCamp: false,
@@ -70,6 +75,8 @@ function createGameState() {
 function startGame(newGame) {
   if (!hasEventPools) return;
   state = newGame ?? createGameState();
+  const fixedMotto = characterData.namedMottos[state.player.name];
+  if (fixedMotto) state.player.motto = fixedMotto;
   resetGameView();
   enterSemester();
 }
@@ -93,8 +100,8 @@ function drawFromPool(pool) {
     (!event.semesters || event.semesters.includes(semester)) &&
     (!event.condition || event.condition(player)) &&
     // 確保事件出現時，玩家負擔得起每個選項。
-    event.choices.every(choice => (choice.outcomes ?? [choice]).every(
-      outcome => outcome.effects.money == null || player.stats.money + outcome.effects.money >= 0))
+    (hasBlackCard(player) || event.choices.every(choice => (choice.outcomes ?? [choice]).every(
+      outcome => outcome.effects.money == null || player.stats.money + outcome.effects.money >= 0)))
   );
   return availableEvents.length ? pickRandom(availableEvents) : null;
 }
@@ -153,8 +160,13 @@ function chooseOption(choice) {
   state.answered = true;
 
   // 記下實際變動，避免碰到上限或下限時顯示錯誤的增減量。
+  const blackCard = hasBlackCard(state.player);
   const changes = {};
   for (const [key, change] of Object.entries(choice.effects)) {
+    if (blackCard && key === "money") {
+      changes.money = 0;
+      continue;
+    }
     const before = state.player.stats[key];
     const after = key === "money"
       ? before + change
@@ -166,8 +178,8 @@ function chooseOption(choice) {
 
   // 歷史紀錄跨學期累計。先結算事件，再扣生活費，餘額最低為零。
   const eventNumber = state.history.length + 1;
-  const livingCost = eventNumber % LIVING_COST_INTERVAL === 0 ? LIVING_COST : 0;
-  state.player.stats.money = Math.max(0, state.player.stats.money - livingCost);
+  const livingCost = !blackCard && eventNumber % LIVING_COST_INTERVAL === 0 ? LIVING_COST : 0;
+  if (!blackCard) state.player.stats.money = Math.max(0, state.player.stats.money - livingCost);
   state.history.push({
     livingCost,
     semester: state.semester,
@@ -185,7 +197,7 @@ function chooseOption(choice) {
   Object.assign(state.player, choice.flags);
   state.completedEvents++;
   if (livingCost) showLivingCost(livingCost);
-  const ending = resolveEnding(state.player.stats, { direct: outcome.directEnding });
+  const ending = resolveEnding(state.player.stats, { direct: outcome.directEnding, blackCard });
   if (ending) {
     finishGame(ending);
     return;
@@ -198,7 +210,7 @@ function chooseOption(choice) {
 function finishGame(early) {
   state.finished = true;
   state.event = null;
-  const ending = early ?? resolveEnding(state.player.stats, { graduation: true });
+  const ending = early ?? resolveEnding(state.player.stats, { graduation: true, blackCard: hasBlackCard(state.player) });
   state.early = Boolean(early);
   unlockEnding(ending);
   renderGraduation(ending);

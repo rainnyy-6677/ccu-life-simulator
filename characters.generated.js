@@ -107,6 +107,10 @@ const characterData = {
     {"id":"bauhinia","name":"紫荊不分系學士學位學程","college":"其他"}
   ],
   // 頭像由本機資源提供，全部放在同一個等機率抽選池。
+  namedMottos: {
+    "顧北辰": {"text":"女人，你這是在玩火🔥"},
+    "柳如煙": {"text":"哥哥若是忙，便去陪那些個好姐姐罷了，何苦來我這里應卯?"}
+  },
   namedAvatars: {
     "顧北辰": "assets/portraits/gu_beichen.png",
     "柳如煙": "assets/portraits/liu_ruyan.png"

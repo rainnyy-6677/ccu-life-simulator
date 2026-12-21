@@ -44,7 +44,7 @@ async function run(){
         },{id,early});
         const lines=await page.locator("#epilogue-copy p").allTextContents();
         assert.deepEqual(lines.map(line=>line.split("｜")[0]),["那年的你","這段時間的你","現在的你"]);
-        assert(lines[0].includes("NT$ 9,000"));
+        assert(lines[0].includes(await page.evaluate(()=>state.player.name==="顧北辰"?"無上限黑卡":"NT$ 9,000")));
         if(early){
           assert(lines[2].includes("大二上"),id);
           assert.doesNotMatch(lines[2],/順利畢業|八個學期|大四下|四年/);

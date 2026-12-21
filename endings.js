@@ -16,10 +16,10 @@ function graduationPool(stats) {
   });
 }
 
-function resolveEnding(stats, { direct, graduation = false }, pick = pickRandom, surpriseRoll = rollSurprise) {
+function resolveEnding(stats, { direct, graduation = false, blackCard = false }, pick = pickRandom, surpriseRoll = rollSurprise) {
   const early = endingRows.filter(row => {
     // 學業只在畢業時判定，歸零後仍可透過後續事件恢復。
-    if (!row.stat || row.stat === "學業") return false;
+    if (!row.stat || row.stat === "學業" || (blackCard && row.stat === "金錢")) return false;
     const value = stats[statKeys[row.stat]];
     if (row.stat === "壓力") return value >= 100 && row.source_range === "80-100%";
     return value <= 0 && ["0-20%", "生活費歸零"].includes(row.source_range);

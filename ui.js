@@ -6,7 +6,7 @@ const statLabels = {
   money: "金錢"
 };
 const moneyFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 20 });
-const moneyText = amount => "NT$ " + moneyFormat.format(amount);
+const moneyText = (amount, player) => hasBlackCard(player) ? "無上限黑卡" : "NT$ " + moneyFormat.format(amount);
 
 // 從完整事件資料收集專屬結局，暫緩抽選的事件也保留圖鑑格與解鎖紀錄。
 const endingCatalog = new Map(endingRows.map(row => [row.ending_id, row]));
@@ -141,7 +141,9 @@ function bindOpening(triggers) {
     const age = player.age ?? 18;
     story.replaceChildren(...template.cloneNode(true).childNodes);
     find("opening-age").textContent = age === 18 ? "十八" : String(age);
-    find("opening-funds").textContent = moneyFormat.format(initialStats.money);
+    const card = hasBlackCard(player);
+    find("opening-funds").textContent = card ? moneyText(initialStats.money, player) : moneyFormat.format(initialStats.money) + " 元生活費";
+    find("opening-cost").closest("li").hidden = card;
     find("freshman-avatar").src = player.avatar;
     find("freshman-name").textContent = player.name;
     find("freshman-year").textContent = `${age} 歲 · ${semesterName(semester)}`;
@@ -150,7 +152,7 @@ function bindOpening(triggers) {
     const credit = find("freshman-credit");
     credit.textContent = [player.motto.author, player.motto.source && `《${player.motto.source}》`].filter(Boolean).join(" ");
     credit.hidden = !credit.textContent;
-    find("freshman-money").textContent = moneyText(initialStats.money);
+    find("freshman-money").textContent = moneyText(initialStats.money, player);
     find("opening-interval").textContent = LIVING_COST_INTERVAL;
     find("opening-cost").textContent = moneyFormat.format(LIVING_COST);
     typeStory();
@@ -174,7 +176,7 @@ function bindOpening(triggers) {
     find("chapter-progress").value = term;
     find("chapter-count").textContent = `第 ${term} 章 ／ 共 ${TOTAL_SEMESTERS} 章 · 已做出 ${history.length} 次選擇`;
     find("chapter-name").textContent = player.name;
-    find("chapter-money").textContent = moneyText(stats.money);
+    find("chapter-money").textContent = moneyText(stats.money, player);
     find("chapter-avatar").src = player.avatar;
     const bars = find("chapter-stats");
     bars.replaceChildren();
@@ -357,7 +359,7 @@ function renderPlayer(changes = {}) {
     }
     if (key === "money" && livingCostTimer !== undefined) term.append(livingCostNotice);
     value.className = "stat-value";
-    if (key === "money") value.textContent = moneyText(amount);
+    if (key === "money") value.textContent = moneyText(amount, player);
     else value.append(makeBar("stat", amount, difference));
     row.append(term, value);
     stats.append(row);
@@ -528,7 +530,7 @@ function renderGraduation(ending) {
     for (const [index, amount] of [initial, final].entries()) {
       const cell = document.createElement("td");
       if (key === "money") {
-        cell.textContent = moneyText(amount);
+        cell.textContent = moneyText(amount, player);
       } else {
         const bar = makeBar("compare", amount);
         if (index === 0) bar.classList.add("initial");
@@ -566,8 +568,8 @@ function renderBook() {
   for (const [label, value] of [
     ["已完成章節", `${completedChapters(state)} / ${TOTAL_SEMESTERS}`],
     ["經歷事件", `${history.length} 件`],
-    ["入學生活費", moneyText(initialStats.money)],
-    ["最後餘額", moneyText(player.stats.money)]
+    ["入學生活費", moneyText(initialStats.money, player)],
+    ["最後餘額", moneyText(player.stats.money, player)]
   ]) {
     const item = document.createElement("div");
     const number = document.createElement("strong");

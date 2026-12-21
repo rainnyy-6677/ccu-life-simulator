@@ -10,6 +10,8 @@ async function test() {
     const page = await browser.newPage({reducedMotion:"reduce"});
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
+    // 這組案例驗證一般帳戶的實際扣款。
+    await page.addInitScript(()=>addEventListener("DOMContentLoaded",()=>{drawPlayerName=()=>characterData.names[0];}));
     await page.goto(pathToFileURL(path.resolve(__dirname, "../index.html")).href);
     await page.click("#start");
     await page.click("#opening-confirm");
