@@ -53,7 +53,7 @@ const path = require("node:path");
           academics:state.player.stats.academics-before};
       });
       assert.deepEqual(result,{eligible:card,denied:true,income:card?9000:109000,
-        livingCost:card?0:800,delta:card?0:-300,money:card?9000:107700,academics:3});
+        livingCost:card?0:670,delta:card?0:-300,money:card?9000:107830,academics:3});
       const saved=await page.evaluate(()=>{
         const run=createGameState();
         run.player=JSON.parse(JSON.stringify(state.player));

@@ -6,7 +6,7 @@ const generatedAbsEvents = [
     "choices": [
       {
         "id": "A",
-        "label": "不用，我已經上過了",
+        "label": "不用，我已經上過了。",
         "outcomes": [
           {
             "id": "A",
@@ -22,7 +22,7 @@ const generatedAbsEvents = [
       },
       {
         "id": "B",
-        "label": "要，教授又沒夢到我",
+        "label": "要，教授又沒夢到我。",
         "outcomes": [
           {
             "id": "B",
@@ -77,7 +77,7 @@ const generatedAbsEvents = [
     "choices": [
       {
         "id": "A",
-        "label": "算，滲透作用",
+        "label": "算，滲透作用。",
         "outcomes": [
           {
             "id": "A",
@@ -93,7 +93,7 @@ const generatedAbsEvents = [
       },
       {
         "id": "B",
-        "label": "算，潛意識學習",
+        "label": "算，潛意識學習。",
         "outcomes": [
           {
             "id": "B",
@@ -503,7 +503,7 @@ const generatedAbsEvents = [
     "choices": [
       {
         "id": "A",
-        "label": "有，我很照顧自己",
+        "label": "有，我很照顧自己。",
         "outcomes": [
           {
             "id": "A",
@@ -519,7 +519,7 @@ const generatedAbsEvents = [
       },
       {
         "id": "B",
-        "label": "沒有，他自己的事",
+        "label": "沒有，他自己的事。",
         "outcomes": [
           {
             "id": "B",
@@ -787,7 +787,7 @@ const generatedAbsEvents = [
     "choices": [
       {
         "id": "A",
-        "label": "好冷，裡面好空",
+        "label": "好冷，裡面好空。",
         "outcomes": [
           {
             "id": "A",
@@ -1048,7 +1048,7 @@ const generatedAbsEvents = [
       },
       {
         "id": "D",
-        "label": "不用錢，我現在就叫",
+        "label": "不用錢，我現在就叫。",
         "outcomes": [
           {
             "id": "D",
@@ -1168,7 +1168,7 @@ const generatedAbsEvents = [
       },
       {
         "id": "B",
-        "label": "有上，但沒在聽",
+        "label": "有上，但沒在聽。",
         "outcomes": [
           {
             "id": "B",
@@ -1229,7 +1229,7 @@ const generatedAbsEvents = [
     "choices": [
       {
         "id": "A",
-        "label": "選啊，哪次不選",
+        "label": "選啊，哪次不選。",
         "outcomes": [
           {
             "id": "A",
@@ -1308,7 +1308,7 @@ const generatedAbsEvents = [
     "choices": [
       {
         "id": "A",
-        "label": "知道，但懶得反抗",
+        "label": "知道，但懶得反抗。",
         "outcomes": [
           {
             "id": "A",
@@ -1326,7 +1326,7 @@ const generatedAbsEvents = [
       },
       {
         "id": "B",
-        "label": "不知道，他看起來笨笨的",
+        "label": "不知道，他看起來笨笨的。",
         "outcomes": [
           {
             "id": "B",
@@ -1387,7 +1387,7 @@ const generatedAbsEvents = [
     "choices": [
       {
         "id": "A",
-        "label": "對，我想換系",
+        "label": "對，我想換系。",
         "outcomes": [
           {
             "id": "A",
@@ -1405,7 +1405,7 @@ const generatedAbsEvents = [
       },
       {
         "id": "B",
-        "label": "對，我想換頭像",
+        "label": "對，我想換頭像。",
         "outcomes": [
           {
             "id": "B",
@@ -1423,7 +1423,7 @@ const generatedAbsEvents = [
       },
       {
         "id": "C",
-        "label": "不用，我接受我的命運",
+        "label": "不用，我接受我的命運。",
         "outcomes": [
           {
             "id": "C",
@@ -1545,7 +1545,7 @@ const generatedAbsEvents = [
     "choices": [
       {
         "id": "A",
-        "label": "可以，帳號給我",
+        "label": "可以，帳號給我。",
         "outcomes": [
           {
             "id": "A",

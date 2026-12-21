@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import unicodedata
+from decimal import Decimal
 from pathlib import Path
 
 from import_events import ROOT, CATEGORIES, STATS, outcomes
@@ -15,6 +16,27 @@ def require(ok, message):
 
 def render(name, value):
     return f"const {name} = " + json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + ";\n"
+
+
+def graduation_range(eid, kind, condition):
+    prefix = {"體力":"體力歸零提前結局，或", "社交":"社交歸零提前結局，或",
+              "壓力":"壓力達100提前結局，或"}.get(kind, "")
+    match = re.fullmatch(
+        rf"畢業時{kind}(\d+)～(\d+)(?:，額外(\d+(?:\.\d+)?)%抽選通過後加入候選池)?",
+        condition.removeprefix(prefix))
+    require(match, f"{eid} 畢業條件格式錯誤：{condition}")
+    lo, hi = map(int, match.groups()[:2])
+    require(0 <= lo <= hi <= 100, f"{eid} 範圍錯誤")
+    chance = match[3]
+    if eid == "END016":
+        runtime = (ROOT / "endings.js").read_text(encoding="utf-8")
+        setting = re.search(r"^const mitChance = ([0-9.]+);", runtime, re.M)
+        require(chance and setting and 0 < Decimal(chance) <= 100 and
+                Decimal(chance) == Decimal(setting[1]) * 100,
+                "END016 額外抽選機率與遊戲不一致")
+    else:
+        require(not chance, f"{eid} 不支援額外抽選")
+    return [lo, hi]
 
 
 def sync(source, build=False):
@@ -112,10 +134,10 @@ def sync(source, build=False):
         else:
             require(kind in ("學業","體力","社交","壓力","金錢"),i)
             row.update(stat=kind,source_range="生活費歸零" if kind=="金錢" else {"低值":"0-20%","高值":"80-100%"}[direction])
-            if kind=="學業" and direction=="高值":
-                limits=list(map(int,re.fullmatch(r"畢業時學業(\d+)～(\d+)",condition).groups()))
-                if limits!=[80,100]:
-                    row["specific_range"]=limits
+            if kind != "金錢":
+                limits = graduation_range(i, kind, condition)
+                require(doc.get("local_ranges", {}).get(i, limits) == limits, f"{i} 範圍不一致")
+                row["specific_range"] = limits
         rows.append(row)
     require(len(rows)==45 and len(direct)==6 and len(seen|direct.keys())==51,"結局筆數不符")
     for i in sorted(seen|direct.keys()):

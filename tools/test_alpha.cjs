@@ -37,7 +37,7 @@ const server=http.createServer((req,res)=>{
       return [campusEvents.length,basicEvents.length,absEvents.length,endingCatalog.size,
         characterData.avatars.length,document.fonts.size];
     },[...allowed]);
-    assert.deepEqual(result.slice(0,5),[55,38,23,51,60]);
+    assert.deepEqual(result.slice(0,5),[58,38,23,51,60]);
     assert(result[5]>0);
     for(const privateFile of ["data/endings_v3.json","tools/import_events.py","archive/events.legacy.js","screenshots/reactions.csv",".env",".git/config","vercel.json"]){
       assert.equal((await fetch(url+privateFile)).status,404,privateFile);

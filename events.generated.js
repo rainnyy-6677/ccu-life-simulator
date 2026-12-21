@@ -6,7 +6,7 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "印加簽單，開學第一週跑狂跑加簽",
+        "label": "印加簽單，開學第一週跑狂跑加簽。",
         "outcomes": [
           {
             "id": "A1",
@@ -114,7 +114,7 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "先去睡一覺，明天的事情天再說",
+        "label": "先去睡一覺，明天的事情天再說。",
         "outcomes": [
           {
             "id": "D",
@@ -143,7 +143,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "study",
-    "description": "通識學分乞丐，開學瘋狂跑加簽，然後選到一堆超雷，超硬又超麻煩又不甜的課",
+    "description": "通識學分乞丐，開學瘋狂跑加簽，然後選到一堆超雷，超硬又超麻煩又不甜的課。",
     "rarity": "待定",
     "memo": "中正大學選課問題網址https://oaa.ccu.edu.tw/p/406-1004-13592,r1880.php?Lang=zh-tw",
     "campus": "ccu"
@@ -183,7 +183,7 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "那種東西跟我無緣，隨便讀一讀就好",
+        "label": "那種東西跟我無緣，隨便讀一讀就好。",
         "outcomes": [
           {
             "id": "B",
@@ -211,11 +211,11 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "每天去圖書館佔位，營造認真讀書的氣氛",
+        "label": "每天去圖書館佔位，營造認真讀書的氣氛。",
         "outcomes": [
           {
             "id": "C",
-            "result": "讀書三分鐘，拍照三小時，恭喜你變圖書館網美",
+            "result": "讀書三分鐘，拍照三小時，恭喜你變圖書館網美。",
             "probability": 100,
             "effects": {
               "academics": -5,
@@ -227,7 +227,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "讀書三分鐘，拍照三小時，恭喜你變圖書館網美",
+          "讀書三分鐘，拍照三小時，恭喜你變圖書館網美。",
           -5,
           0,
           10,
@@ -239,11 +239,11 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "每天傳訊息提醒朋友要認真讀書，自己繼續睡覺",
+        "label": "每天傳訊息提醒朋友要認真讀書，自己繼續睡覺。",
         "outcomes": [
           {
             "id": "D",
-            "result": "朋友真的拿到了，你每天吵著要他請吃飯",
+            "result": "朋友真的拿到了，你每天吵著要他請吃飯。",
             "probability": 100,
             "effects": {
               "academics": -5,
@@ -255,7 +255,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "朋友真的拿到了，你每天吵著要他請吃飯",
+          "朋友真的拿到了，你每天吵著要他請吃飯。",
           -5,
           10,
           10,
@@ -336,11 +336,11 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "翻遍瀏覽器找盜版免費",
+        "label": "翻遍瀏覽器找尋免費資源",
         "outcomes": [
           {
             "id": "C",
-            "result": "全對，拿這些錢去買0050還比較有用",
+            "result": "全對，拿這些錢去買0050還比較有用。",
             "probability": 100,
             "effects": {
               "academics": 5,
@@ -352,7 +352,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "全對，拿這些錢去買0050還比較有用",
+          "全對，拿這些錢去買0050還比較有用。",
           5,
           0,
           0,
@@ -365,7 +365,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "study",
-    "description": "原文書又貴又厚，選擇購買、借閱或合法免費電子資源",
+    "description": "原文書又貴又厚，選擇購買、借閱或合法免費電子資源。",
     "rarity": "待定",
     "memo": null,
     "campus": "ccu"
@@ -433,7 +433,7 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "隨便啦，等系統自己分配就好了",
+        "label": "隨便啦，等系統自己分配就好了。",
         "outcomes": [
           {
             "id": "C",
@@ -465,7 +465,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "D",
-            "result": "沒人回你，大家都有組",
+            "result": "沒人回你，大家都有組。",
             "probability": 100,
             "effects": {
               "academics": -5,
@@ -477,7 +477,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "沒人回你，大家都有組",
+          "沒人回你，大家都有組。",
           -5,
           0,
           -10,
@@ -490,7 +490,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "study",
-    "description": "遇到不做事、失聯或溝通困難的隊友，報告時還遲到",
+    "description": "遇到不做事、失聯或溝通困難的隊友，報告時還遲到。",
     "rarity": "待定",
     "memo": "小組互評可以說實話",
     "campus": "ccu"
@@ -506,23 +506,23 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A",
-            "result": "結果你還是被噴到了，哈哈哈小丑🤡但你不是一個人",
+            "result": "結果你還是被噴到了，哈哈哈小丑🤡但你不是一個人。",
             "probability": 100,
             "effects": {
               "academics": 0,
               "energy": -10,
               "social": 0,
-              "stress": 30,
+              "stress": 15,
               "money": 0
             }
           }
         ],
         "raw": [
-          "結果你還是被噴到了，哈哈哈小丑🤡但你不是一個人",
+          "結果你還是被噴到了，哈哈哈小丑🤡但你不是一個人。",
           0,
           -10,
           0,
-          30,
+          15,
           0,
           null
         ],
@@ -534,23 +534,23 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "B",
-            "result": "如果是欣梅爾一定會這樣做的，恭喜擁有免費的保濕噴霧",
+            "result": "如果是欣梅爾一定會這樣做的，恭喜擁有免費的保濕噴霧。",
             "probability": 100,
             "effects": {
               "academics": 0,
               "energy": 0,
               "social": 0,
-              "stress": 30,
+              "stress": 5,
               "money": 0
             }
           }
         ],
         "raw": [
-          "如果是欣梅爾一定會這樣做的，恭喜擁有免費的保濕噴霧",
+          "如果是欣梅爾一定會這樣做的，恭喜擁有免費的保濕噴霧。",
           0,
           0,
           0,
-          30,
+          5,
           0,
           null
         ],
@@ -603,7 +603,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A",
-            "result": "施工沒冷氣，練到熱死法克",
+            "result": "施工沒冷氣，練到熱死法克。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -615,7 +615,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "施工沒冷氣，練到熱死法克",
+          "施工沒冷氣，練到熱死法克。",
           0,
           30,
           10,
@@ -712,7 +712,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "campus",
-    "description": "健身房施工，超熱",
+    "description": "健身房施工，超熱。",
     "rarity": "待定",
     "memo": null,
     "campus": "ccu"
@@ -853,11 +853,11 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "幹 媽的 誰的破車，發哀居限動臭他",
+        "label": "幹 媽的 誰的破車，發哀居限動臭他。",
         "outcomes": [
           {
             "id": "A",
-            "result": "一堆人碰到一樣的車，引發共鳴",
+            "result": "一堆人碰到一樣的車，引發共鳴。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -869,7 +869,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "一堆人碰到一樣的車，引發共鳴",
+          "一堆人碰到一樣的車，引發共鳴。",
           0,
           0,
           10,
@@ -881,11 +881,11 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "既然都響了，把它牽走並藏起來",
+        "label": "既然都響了，把它牽走並藏起來。",
         "outcomes": [
           {
             "id": "B",
-            "result": "你被車主告了，但因為對方長太好看，你一見鍾情",
+            "result": "你被車主告了，但因為對方長太好看，你一見鍾情。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -897,7 +897,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "你被車主告了，但因為對方長太好看，你一見鍾情",
+          "你被車主告了，但因為對方長太好看，你一見鍾情。",
           0,
           0,
           -10,
@@ -909,7 +909,7 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "「不是欸，你有需要叫成這樣嗎？」開始跟車講道理",
+        "label": "「不是欸，你有需要叫成這樣嗎？」開始跟車講道理。",
         "outcomes": [
           {
             "id": "C",
@@ -937,7 +937,7 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "習以為常，又有人碰到了",
+        "label": "習以為常，又有人碰到了。",
         "outcomes": [
           {
             "id": "D",
@@ -966,7 +966,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "campus",
-    "description": "遇到很吵的車，觸發持續一段時間的戰爭音效",
+    "description": "遇到很吵的車，觸發持續一段時間的戰爭音效。",
     "rarity": "待定",
     "memo": null,
     "campus": "ccu"
@@ -1010,7 +1010,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "B",
-            "result": "其實滿物超所值的，很青春",
+            "result": "其實滿物超所值的，很青春。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -1022,7 +1022,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "其實滿物超所值的，很青春",
+          "其實滿物超所值的，很青春。",
           0,
           -5,
           20,
@@ -1103,7 +1103,7 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "ㄟ不是流星花園是什麼，沒聽過",
+        "label": "ㄟ不是流星花園是什麼，沒聽過。",
         "outcomes": [
           {
             "id": "A",
@@ -1131,7 +1131,7 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "幹又在擋路，想撞下去",
+        "label": "幹又在擋路，想撞下去。",
         "outcomes": [
           {
             "id": "B",
@@ -1141,7 +1141,7 @@ const eventCatalog = [
               "academics": 0,
               "energy": 0,
               "social": 0,
-              "stress": 20,
+              "stress": 10,
               "money": 0
             }
           }
@@ -1151,7 +1151,7 @@ const eventCatalog = [
           0,
           0,
           0,
-          20,
+          10,
           0,
           null
         ],
@@ -1169,7 +1169,7 @@ const eventCatalog = [
               "academics": 0,
               "energy": 0,
               "social": 30,
-              "stress": 20,
+              "stress": 0,
               "money": 0
             }
           }
@@ -1179,7 +1179,7 @@ const eventCatalog = [
           0,
           0,
           30,
-          20,
+          0,
           0,
           null
         ],
@@ -1188,7 +1188,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "campus",
-    "description": "遇到在道路中央拍照的遊客，騎車必須繞道",
+    "description": "遇到在道路中央拍照的遊客，騎車必須繞道。",
     "rarity": "待定",
     "memo": null,
     "campus": "ccu"
@@ -1200,7 +1200,7 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "欸怎麼有泰奶，我要去買珍珠加",
+        "label": "欸怎麼有泰奶，我要去買珍珠加。",
         "outcomes": [
           {
             "id": "A",
@@ -1256,7 +1256,7 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "蛤，中正什麼時候有湖，我怎麼不知道",
+        "label": "蛤，中正什麼時候有湖，我怎麼不知道。",
         "outcomes": [
           {
             "id": "C",
@@ -1313,7 +1313,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "campus",
-    "description": "颱風雨水沖刷泥土入湖，湖水變奶茶色",
+    "description": "颱風雨水沖刷泥土入湖，湖水變奶茶色。",
     "rarity": "待定",
     "memo": "https://ccu-navigation.ccu.edu.tw/p/426-1253-19.php?Lang=zh-tw",
     "campus": "ccu"
@@ -1381,11 +1381,11 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "乾狗都過得比我爽，所以原地躺下跟它一起睡",
+        "label": "乾狗都過得比我爽，所以原地躺下跟它一起睡。",
         "outcomes": [
           {
             "id": "C",
-            "result": "不，你要叫他起床重睡",
+            "result": "不，你要叫他起床重睡。",
             "probability": 100,
             "effects": {
               "academics": -5,
@@ -1397,7 +1397,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "不，你要叫他起床重睡",
+          "不，你要叫他起床重睡。",
           -5,
           15,
           0,
@@ -1438,7 +1438,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "campus",
-    "description": "每天都看到小新在不同的學院睡覺，而我在為我的學分煩惱，小新才是真正懂得享受大學的人，而你只是來幫學校繳學費的",
+    "description": "每天都看到小新在不同的學院睡覺，而我在為我的學分煩惱，小新才是真正懂得享受大學的人，而你只是來幫學校繳學費的。",
     "rarity": "待定",
     "memo": "狗狗學長姐都比人會過馬路",
     "campus": "ccu"
@@ -1450,7 +1450,7 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "和學長姊一起大腳逛中正，爬坡一個禮拜",
+        "label": "和學長姊一起大腳逛中正，爬坡一個禮拜。",
         "outcomes": [
           {
             "id": "A",
@@ -1478,7 +1478,7 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "假裝身體不舒服，在宿舍睡覺",
+        "label": "假裝身體不舒服，在宿舍睡覺。",
         "outcomes": [
           {
             "id": "B",
@@ -1534,7 +1534,7 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "不去新生週，直接翹掉",
+        "label": "不去新生週，直接翹掉。",
         "outcomes": [
           {
             "id": "D",
@@ -1563,7 +1563,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "campus",
-    "description": "新生週徒步逛校園，連續上坡消耗體力",
+    "description": "新生週徒步逛校園，連續上坡消耗體力。",
     "rarity": "待定",
     "memo": "不買電動車獲得超強腳力",
     "campus": "ccu"
@@ -1575,7 +1575,7 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "二一是什麼，可以吃嗎",
+        "label": "二一是什麼，可以吃嗎。",
         "outcomes": [
           {
             "id": "A",
@@ -1603,7 +1603,7 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "走過去，哈哈哈怎麼可能現在還有人會被二一",
+        "label": "走過去，哈哈哈怎麼可能現在還有人會被二一。",
         "outcomes": [
           {
             "id": "B",
@@ -1663,7 +1663,7 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "太好看了吧，我要去拍照",
+        "label": "太好看了吧，我要去拍照。",
         "outcomes": [
           {
             "id": "D",
@@ -1708,7 +1708,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A",
-            "result": "超冷，而且雨一直飄，破中正",
+            "result": "超冷，而且雨一直飄，破中正。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -1720,7 +1720,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "超冷，而且雨一直飄，破中正",
+          "超冷，而且雨一直飄，破中正。",
           0,
           -15,
           0,
@@ -1764,7 +1764,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "C",
-            "result": "雨真的停了，因為已經晚上了",
+            "result": "雨真的停了，因為已經晚上了。",
             "probability": 100,
             "effects": {
               "academics": -10,
@@ -1776,7 +1776,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "雨真的停了，因為已經晚上了",
+          "雨真的停了，因為已經晚上了。",
           -10,
           15,
           0,
@@ -1815,11 +1815,9 @@ const eventCatalog = [
         "line": 58
       }
     ],
-    "issues": [
-      "缺劇情描述"
-    ],
+    "issues": [],
     "category": "campus",
-    "description": null,
+    "description": "下雨下很大，躁到不行。",
     "rarity": null,
     "memo": null,
     "campus": "ccu"
@@ -1835,7 +1833,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A",
-            "result": "哈哈除了小組作業，平時根本湊不到三個人",
+            "result": "哈哈除了小組作業，平時根本湊不到三個人。",
             "probability": 100,
             "effects": {
               "academics": 5,
@@ -1847,7 +1845,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "哈哈除了小組作業，平時根本湊不到三個人",
+          "哈哈除了小組作業，平時根本湊不到三個人。",
           5,
           0,
           -5,
@@ -1891,7 +1889,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "C",
-            "result": "讀書五分鐘，吃飯兩小時",
+            "result": "讀書五分鐘，吃飯兩小時。",
             "probability": 100,
             "effects": {
               "academics": -5,
@@ -1903,7 +1901,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "讀書五分鐘，吃飯兩小時",
+          "讀書五分鐘，吃飯兩小時。",
           -5,
           10,
           0,
@@ -1915,11 +1913,11 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "怎麼可能去圖書館，有這個時間不如在宿舍睡覺",
+        "label": "怎麼可能去圖書館，有這個時間不如在宿舍睡覺。",
         "outcomes": [
           {
             "id": "D",
-            "result": "全對，選你正解",
+            "result": "全對，選你正解。",
             "probability": 100,
             "effects": {
               "academics": -10,
@@ -1931,7 +1929,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "全對，選你正解",
+          "全對，選你正解。",
           -10,
           15,
           -5,
@@ -1944,7 +1942,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "campus",
-    "description": "讀書空間超夠，但會有情侶不知道在幹嘛",
+    "description": "讀書空間超夠，但會有情侶不知道在幹嘛。",
     "rarity": null,
     "memo": null,
     "campus": "ccu"
@@ -1956,11 +1954,11 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "好好溝通，跟他講道理，希望他可以改進",
+        "label": "好好溝通，跟他講道理，希望他可以改進。",
         "outcomes": [
           {
             "id": "A",
-            "result": "你覺得他有可能改嗎，如果有可能他就不是雷室友了",
+            "result": "你覺得他有可能改嗎，如果有可能他就不是雷室友了。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -1972,7 +1970,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "你覺得他有可能改嗎，如果有可能他就不是雷室友了",
+          "你覺得他有可能改嗎，如果有可能他就不是雷室友了。",
           0,
           0,
           0,
@@ -1984,11 +1982,11 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "來釘勾ㄍㄧ阿，誰贏聽誰的",
+        "label": "來釘勾ㄍㄧ阿，誰贏聽誰的。",
         "outcomes": [
           {
             "id": "B",
-            "result": "兩敗俱傷，還被宿館退宿",
+            "result": "兩敗俱傷，還被宿館退宿。",
             "probability": 100,
             "effects": {
               "academics": -10,
@@ -2000,7 +1998,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "兩敗俱傷，還被宿館退宿",
+          "兩敗俱傷，還被宿館退宿。",
           -10,
           -10,
           -20,
@@ -2012,11 +2010,11 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "放著不管，想說反正就一年",
+        "label": "放著不管，想說反正就一年。",
         "outcomes": [
           {
             "id": "C",
-            "result": "對方更加得寸進尺，邀請蟑螂朋友來打麻將",
+            "result": "對方更加得寸進尺，邀請蟑螂朋友來打麻將。",
             "probability": 100,
             "effects": {
               "academics": -20,
@@ -2028,7 +2026,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "對方更加得寸進尺，邀請蟑螂朋友來打麻將",
+          "對方更加得寸進尺，邀請蟑螂朋友來打麻將。",
           -20,
           -20,
           -20,
@@ -2040,11 +2038,11 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "決定去找小新拜師學藝，它睡哪我睡哪",
+        "label": "決定去找小新拜師學藝，它睡哪我睡哪。",
         "outcomes": [
           {
             "id": "D",
-            "result": "恭喜你出師了，整個中正地板都是你家，很多人來你家作客",
+            "result": "恭喜你出師了，整個中正地板都是你家，很多人來你家作客。",
             "probability": 100,
             "effects": {
               "academics": 10,
@@ -2056,7 +2054,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "恭喜你出師了，整個中正地板都是你家，很多人來你家作客",
+          "恭喜你出師了，整個中正地板都是你家，很多人來你家作客。",
           10,
           -20,
           25,
@@ -2069,7 +2067,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "housing",
-    "description": "不尊重睡眠，垃圾不倒，地板不清，晚回來就算了，腳步聲不放輕，刷牙拿出廁所刷，整間宿舍都他的聲音，還會打呼，做什麼都很大聲",
+    "description": "不尊重睡眠，垃圾不倒，地板不清，晚回來就算了，腳步聲不放輕，刷牙拿出廁所刷，整間宿舍都他的聲音，還會打呼，做什麼都很大聲。",
     "rarity": "待定",
     "memo": "國立中正大學學士班宿舍管理要點https://studentlife.ccu.edu.tw/var/file/34/1034/img/1116/900886791.pdf",
     "campus": "ccu"
@@ -2109,11 +2107,11 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "大崩潰，崩潰到裸奔校園一圈",
+        "label": "大崩潰，崩潰到裸奔校園一圈。",
         "outcomes": [
           {
             "id": "B",
-            "result": "被發到脆上，你紅了",
+            "result": "被發到脆上，你紅了。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -2125,7 +2123,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "被發到脆上，你紅了",
+          "被發到脆上，你紅了。",
           0,
           15,
           15,
@@ -2165,7 +2163,7 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "分科生沒人權，繳一樣的錢還要被斷網",
+        "label": "分科生沒人權，繳一樣的錢還要被斷網。",
         "outcomes": [
           {
             "id": "D",
@@ -2210,7 +2208,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A",
-            "result": "雖然很臭，但雞屎使身體變健康",
+            "result": "雖然很臭，但雞屎使身體變健康。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -2222,7 +2220,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "雖然很臭，但雞屎使身體變健康",
+          "雖然很臭，但雞屎使身體變健康。",
           0,
           10,
           0,
@@ -2238,7 +2236,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "B",
-            "result": "你媽覺得你有病，轉1000元叫你去看醫生",
+            "result": "你媽覺得你有病，轉1000元叫你去看醫生。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -2250,7 +2248,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "你媽覺得你有病，轉1000元叫你去看醫生",
+          "你媽覺得你有病，轉1000元叫你去看醫生。",
           0,
           10,
           0,
@@ -2460,7 +2458,7 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "我可是天選之人欸，這波直接歐皇降臨",
+        "label": "我可是天選之人欸，這波直接歐皇降臨。",
         "outcomes": [
           {
             "id": "A",
@@ -2766,11 +2764,11 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "ㄟ?我剛好缺一件欸，直接偷走",
+        "label": "ㄟ?我剛好缺一件欸，直接偷走。",
         "outcomes": [
           {
             "id": "C",
-            "result": "隔天起來你的照片被貼在宿舍大群，你變成了家喻戶曉的通緝犯",
+            "result": "隔天起來你的照片被貼在宿舍大群，你變成了家喻戶曉的通緝犯。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -2782,7 +2780,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "隔天起來你的照片被貼在宿舍大群，你變成了家喻戶曉的通緝犯",
+          "隔天起來你的照片被貼在宿舍大群，你變成了家喻戶曉的通緝犯。",
           0,
           0,
           -20,
@@ -2839,7 +2837,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A",
-            "result": "每想到它運作正常!!!在這裡，外表不能相信",
+            "result": "每想到它運作正常!!!在這裡，外表不能相信。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -2851,7 +2849,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "每想到它運作正常!!!在這裡，外表不能相信",
+          "每想到它運作正常!!!在這裡，外表不能相信。",
           0,
           0,
           0,
@@ -2863,11 +2861,11 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "一台看起來全新，完全沒有人使用",
+        "label": "一台看起來全新，完全沒有人使用。",
         "outcomes": [
           {
             "id": "B",
-            "result": "結果它才是大BOSS，洗到一半狂冒煙，裡面的衣服都燒焦了",
+            "result": "結果它才是大BOSS，洗到一半狂冒煙，裡面的衣服都燒焦了。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -2879,7 +2877,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "結果它才是大BOSS，洗到一半狂冒煙，裡面的衣服都燒焦了",
+          "結果它才是大BOSS，洗到一半狂冒煙，裡面的衣服都燒焦了。",
           0,
           0,
           0,
@@ -2891,7 +2889,7 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "一台正在運轉，但裡面只有一件襪子",
+        "label": "一台正在運轉，但裡面只有一件襪子。",
         "outcomes": [
           {
             "id": "C",
@@ -2964,7 +2962,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A",
-            "result": "路上偶遇朋友，他很傷心，因為你不揪他",
+            "result": "路上偶遇朋友，他很傷心，因為你不揪他。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -2976,7 +2974,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "路上偶遇朋友，他很傷心，因為你不揪他",
+          "路上偶遇朋友，他很傷心，因為你不揪他。",
           0,
           5,
           -10,
@@ -2992,7 +2990,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "B1",
-            "result": "不想花錢，旁邊的陌生人給了你名片去玩魷魚遊戲結果 \n你贏得了最終獎金",
+            "result": "不想花錢，旁邊的陌生人給了你名片去玩魷魚遊戲結果。 \n你贏得了最終獎金",
             "probability": 50.0,
             "effects": {
               "academics": 0,
@@ -3007,7 +3005,7 @@ const eventCatalog = [
           },
           {
             "id": "B2",
-            "result": "不想花錢，旁邊的陌生人給了你名片去玩魷魚遊戲結果 \n你聰明的拒絕了，但錢包君瘦了",
+            "result": "不想花錢，旁邊的陌生人給了你名片去玩魷魚遊戲結果。 \n你聰明的拒絕了，但錢包君瘦了。",
             "probability": 50.0,
             "effects": {
               "academics": 0,
@@ -3019,7 +3017,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "不想花錢，旁邊的陌生人給了你名片去玩魷魚遊戲結果 \n結果 ID：B1\n結果描述：你贏得了最終獎金\n機率：50%\n\n結果 ID：B2\n結果描述：你聰明的拒絕了，但錢包君瘦了\n機率：50%",
+          "不想花錢，旁邊的陌生人給了你名片去玩魷魚遊戲結果。 \n結果 ID：B1\n結果描述：你贏得了最終獎金\n機率：50%\n\n結果 ID：B2\n結果描述：你聰明的拒絕了，但錢包君瘦了。\n機率：50%",
           0,
           0,
           "B2: -10",
@@ -3035,7 +3033,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "C",
-            "result": "被狗狗萌到，跟室友討論要不要養一隻在宿舍",
+            "result": "被狗狗萌到，跟室友討論要不要養一隻在宿舍。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -3047,7 +3045,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "被狗狗萌到，跟室友討論要不要養一隻在宿舍",
+          "被狗狗萌到，跟室友討論要不要養一隻在宿舍。",
           0,
           5,
           -10,
@@ -3088,7 +3086,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "food",
-    "description": "很便宜又很爽，我愛豪記",
+    "description": "很便宜又很爽，我愛豪記。",
     "rarity": "待定",
     "memo": "https://maps.app.goo.gl/MMKLP1RfpXPJfhWz7",
     "campus": "ccu"
@@ -3104,7 +3102,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A",
-            "result": "你朋友要你幫他也買一杯，你答應了但沒買",
+            "result": "你朋友要你幫他也買一杯，你答應了但沒買。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -3116,7 +3114,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "你朋友要你幫他也買一杯，你答應了但沒買",
+          "你朋友要你幫他也買一杯，你答應了但沒買。",
           0,
           -10,
           0,
@@ -3132,7 +3130,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "B",
-            "result": "加運費後一杯超過100，幹，破中正",
+            "result": "加運費後一杯超過100，e04，破中正。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -3144,7 +3142,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "加運費後一杯超過100，幹，破中正",
+          "加運費後一杯超過100，e04，破中正。",
           0,
           5,
           0,
@@ -3160,7 +3158,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "C",
-            "result": "騎到一半沒電，還要把它扛回中正，心想這破學校誰愛念誰念，我要退學",
+            "result": "騎到一半沒電，還要把它扛回中正，心想這破學校誰愛念誰念，我要退學。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -3172,7 +3170,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "騎到一半沒電，還要把它扛回中正，心想這破學校誰愛念誰念，我要退學",
+          "騎到一半沒電，還要把它扛回中正，心想這破學校誰愛念誰念，我要退學。",
           0,
           -20,
           0,
@@ -3188,34 +3186,32 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "D",
-            "result": "結果朋友只買了自己的，還在你面前喝給你看",
+            "result": "結果朋友只買了自己的，還在你面前喝給你看。",
             "probability": 100,
             "effects": {
               "academics": 0,
               "energy": 0,
               "social": -20,
-              "stress": 20,
+              "stress": 10,
               "money": 0
             }
           }
         ],
         "raw": [
-          "結果朋友只買了自己的，還在你面前喝給你看",
+          "結果朋友只買了自己的，還在你面前喝給你看。",
           0,
           0,
           -20,
-          20,
+          10,
           0,
           null
         ],
         "line": 102
       }
     ],
-    "issues": [
-      "缺劇情描述"
-    ],
+    "issues": [],
     "category": "food",
-    "description": null,
+    "description": "中正山上沒有五十嵐",
     "rarity": "待定",
     "memo": null,
     "campus": "ccu"
@@ -3231,7 +3227,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A",
-            "result": "烙賽烙了三天三夜，發誓以後不隨便相信網路上的人",
+            "result": "烙賽烙了三天三夜，發誓以後不隨便相信網路上的人。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -3243,7 +3239,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "烙賽烙了三天三夜，發誓以後不隨便相信網路上的人",
+          "烙賽烙了三天三夜，發誓以後不隨便相信網路上的人。",
           0,
           -25,
           0,
@@ -3324,7 +3320,7 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "去鳳梨田挖鳳梨，自己打來喝",
+        "label": "去鳳梨田挖鳳梨，自己打來喝。",
         "outcomes": [
           {
             "id": "B",
@@ -3380,7 +3376,7 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "決定挑戰自己，用嘴巴把水果榨成汁",
+        "label": "決定挑戰自己，用嘴巴把水果榨成汁。",
         "outcomes": [
           {
             "id": "D",
@@ -3534,7 +3530,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "food",
-    "description": "七里香生意很好，乖乖排隊",
+    "description": "七里香生意很好，乖乖排隊。",
     "rarity": "待定",
     "memo": "https://maps.app.goo.gl/C5aLyfpQwgByWBBFA",
     "campus": "ccu"
@@ -3546,11 +3542,11 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "沒有機車，所以決定電腳衝一波",
+        "label": "沒有機車，所以決定電腳衝一波。",
         "outcomes": [
           {
             "id": "A",
-            "result": "回程的時候電腳沒電，踩回來的時候累得跟狗一樣",
+            "result": "回程的時候電腳沒電，踩回來的時候累得跟狗一樣。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -3562,7 +3558,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "回程的時候電腳沒電，踩回來的時候累得跟狗一樣",
+          "回程的時候電腳沒電，踩回來的時候累得跟狗一樣。",
           0,
           -20,
           0,
@@ -3630,7 +3626,7 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "我是廚神🧑‍🍳決定自己下廚，告別外食人生",
+        "label": "我是廚神🧑‍🍳決定自己下廚，告別外食人生。",
         "outcomes": [
           {
             "id": "D",
@@ -3675,7 +3671,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A",
-            "result": "從此成癮，一天一杯，沒喝到就裸奔校園一圈",
+            "result": "從此成癮，一天一杯，沒喝到就裸奔校園一圈。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -3687,7 +3683,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "從此成癮，一天一杯，沒喝到就裸奔校園一圈",
+          "從此成癮，一天一杯，沒喝到就裸奔校園一圈。",
           0,
           -5,
           0,
@@ -3759,7 +3755,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "D",
-            "result": "冬天沒人抱沒關係，你有伯伯",
+            "result": "冬天沒人抱沒關係，你有伯伯。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -3771,7 +3767,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "冬天沒人抱沒關係，你有伯伯",
+          "冬天沒人抱沒關係，你有伯伯。",
           0,
           0,
           5,
@@ -3856,7 +3852,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "C",
-            "result": "從今天開始拒絕吃地瓜球，因為那是我的同類",
+            "result": "從今天開始拒絕吃地瓜球，因為那是我的同類。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -3868,7 +3864,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "從今天開始拒絕吃地瓜球，因為那是我的同類",
+          "從今天開始拒絕吃地瓜球，因為那是我的同類。",
           0,
           0,
           -5,
@@ -4034,7 +4030,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "food",
-    "description": "跑了學校800圈，別人都找到奶龍了，但你還是找不到",
+    "description": "跑了學校800圈，別人都找到奶龍了，但你還是找不到。",
     "rarity": "待定",
     "memo": "奶娃」其實就是網路迷因「奶蛙」（也有人叫它「流動奶龍」）的諧音或常見誤寫，指的是一隻黃色、圓滾滾、表情呆滯又神似青蛙的抽象網路角色。https://baike.baidu.com/item/奶蛙/69649754",
     "campus": "ccu"
@@ -4050,7 +4046,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A1",
-            "result": "發現去完你還是一個新朋友都沒有，甚至認不出自己的小組員",
+            "result": "發現去完你還是一個新朋友都沒有，甚至認不出自己的小組員。",
             "probability": 25.0,
             "effects": {
               "academics": 0,
@@ -4074,7 +4070,7 @@ const eventCatalog = [
           },
           {
             "id": "A3",
-            "result": "認識很多朋友，天天出去嗨",
+            "result": "認識很多朋友，天天出去嗨。",
             "probability": 20.0,
             "effects": {
               "academics": 0,
@@ -4095,7 +4091,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "結果 ID：A1\n結果描述：發現去完你還是一個新朋友都沒有，甚至認不出自己的小組員\n機率：25%\n\n結果 ID：A2\n結果描述：恭喜你🥳確診A流，在宿舍躺了一個禮拜還沒好，真是可喜可賀👏\n機率：40%\n\n結果 ID：A3\n結果描述：認識很多朋友，天天出去嗨\n機率：20%\n\n結果 ID：A4\n結果描述：恭喜你觀賞到學長的法式舌吻，他們結婚的時候記得來🥰\n機率：15%",
+          "結果 ID：A1\n結果描述：發現去完你還是一個新朋友都沒有，甚至認不出自己的小組員。\n機率：25%\n\n結果 ID：A2\n結果描述：恭喜你🥳確診A流，在宿舍躺了一個禮拜還沒好，真是可喜可賀👏\n機率：40%\n\n結果 ID：A3\n結果描述：認識很多朋友，天天出去嗨。\n機率：20%\n\n結果 ID：A4\n結果描述：恭喜你觀賞到學長的法式舌吻，他們結婚的時候記得來🥰\n機率：15%",
           0,
           "A1: -20\nA2: -20\nA4: -30",
           "A1: -20\nA2: -20\nA3: +20",
@@ -4107,7 +4103,7 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "不了不了，我獨美",
+        "label": "不了不了，我獨美。",
         "outcomes": [
           {
             "id": "B",
@@ -4136,7 +4132,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "social",
-    "description": "群聚感染，幾乎一半的人都得流感，那個禮拜的限動，大家都在看醫生，根本災難",
+    "description": "群聚感染，幾乎一半的人都得流感，那個禮拜的限動，大家都在看醫生，根本災難。",
     "rarity": "待定",
     "memo": null,
     "campus": "ccu"
@@ -4205,7 +4201,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "social",
-    "description": "這是喝酒的地方，可以邊喝邊唱還有桌遊，氣氛很好",
+    "description": "這是喝酒的地方，可以邊喝邊唱還有桌遊，氣氛很好。",
     "rarity": "待定",
     "memo": "https://maps.app.goo.gl/4TKB9uDM2FhbxU7fA",
     "campus": "ccu"
@@ -4221,7 +4217,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A",
-            "result": "儲幹一直缺人，社長決定把你一輩子關在社團做事",
+            "result": "儲幹一直缺人，社長決定把你一輩子關在社團做事。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -4233,7 +4229,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "儲幹一直缺人，社長決定把你一輩子關在社團做事",
+          "儲幹一直缺人，社長決定把你一輩子關在社團做事。",
           0,
           -10,
           20,
@@ -4374,7 +4370,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "C",
-            "result": "睡著後，穿越回學測/分科填志願，成功逃離中正",
+            "result": "睡著後，穿越回學測/分科填志願，成功逃離中正。",
             "probability": 100,
             "effects": {
               "academics": -5,
@@ -4386,7 +4382,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "睡著後，穿越回學測/分科填志願，成功逃離中正",
+          "睡著後，穿越回學測/分科填志願，成功逃離中正。",
           -5,
           10,
           0,
@@ -4439,7 +4435,7 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "找個舒服的角落，享受一個人的電影時光",
+        "label": "找個舒服的角落，享受一個人的電影時光。",
         "outcomes": [
           {
             "id": "A",
@@ -4527,7 +4523,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "D",
-            "result": "醒來發現其他人都走光了，剩你一個",
+            "result": "醒來發現其他人都走光了，剩你一個。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -4539,7 +4535,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "醒來發現其他人都走光了，剩你一個",
+          "醒來發現其他人都走光了，剩你一個。",
           0,
           10,
           -5,
@@ -4596,7 +4592,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "B",
-            "result": "沒想到遇到金主，你被包養了",
+            "result": "沒想到遇到金主，你被包養了。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -4612,7 +4608,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "沒想到遇到金主，你被包養了",
+          "沒想到遇到金主，你被包養了。",
           0,
           10,
           15,
@@ -4624,7 +4620,7 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "想說明天再開始，然後這學期就過完了",
+        "label": "想說明天再開始，然後這學期就過完了。",
         "outcomes": [
           {
             "id": "C",
@@ -4652,11 +4648,11 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "騙你的，我有拖延症",
+        "label": "騙你的，我有拖延症。",
         "outcomes": [
           {
             "id": "D",
-            "result": "欸，我也",
+            "result": "欸，我也。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -4668,7 +4664,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "欸，我也",
+          "欸，我也。",
           0,
           -5,
           0,
@@ -4697,7 +4693,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A",
-            "result": "哪次不衝，對吧",
+            "result": "哪次不衝，對吧。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -4709,7 +4705,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "哪次不衝，對吧",
+          "哪次不衝，對吧。",
           0,
           -15,
           15,
@@ -4721,11 +4717,11 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "算了算了，明天早八",
+        "label": "算了算了，明天早八。",
         "outcomes": [
           {
             "id": "B",
-            "result": "親愛的，你很沒料喔",
+            "result": "親愛的，你很沒料喔。",
             "probability": 100,
             "effects": {
               "academics": 5,
@@ -4737,7 +4733,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "親愛的，你很沒料喔",
+          "親愛的，你很沒料喔。",
           5,
           10,
           -5,
@@ -4749,7 +4745,7 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "叫朋友載我去，我在後座睡",
+        "label": "叫朋友載我去，我在後座睡。",
         "outcomes": [
           {
             "id": "C",
@@ -4817,11 +4813,11 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "揪阿，操場",
+        "label": "揪阿，操場。",
         "outcomes": [
           {
             "id": "A",
-            "result": "看到7顆星星，願望都會實現",
+            "result": "看到7顆星星，願望都會實現。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -4833,7 +4829,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "看到7顆星星，願望都會實現",
+          "看到7顆星星，願望都會實現。",
           0,
           -5,
           15,
@@ -4877,7 +4873,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "C",
-            "result": "告白告白，一定可以成功的",
+            "result": "告白告白，一定可以成功的。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -4889,7 +4885,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "告白告白，一定可以成功的",
+          "告白告白，一定可以成功的。",
           0,
           -5,
           20,
@@ -5027,9 +5023,22 @@ const eventCatalog = [
       {
         "id": "D",
         "label": "系上有活動?",
-        "outcomes": [],
+        "outcomes": [
+          {
+            "id": "D",
+            "result": "要這樣不關心大家??????",
+            "probability": 100,
+            "effects": {
+              "academics": 0,
+              "energy": 0,
+              "social": -10,
+              "stress": 5,
+              "money": 0
+            }
+          }
+        ],
         "raw": [
-          null,
+          "要這樣不關心大家??????",
           0,
           0,
           -10,
@@ -5040,9 +5049,7 @@ const eventCatalog = [
         "line": 206
       }
     ],
-    "issues": [
-      "D 缺結果"
-    ],
+    "issues": [],
     "category": "social",
     "description": "可以吃",
     "rarity": "待定",
@@ -5056,7 +5063,7 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "只能像一朵向日葵，在夜裏默默地堅持",
+        "label": "只能像一朵向日葵，在夜裏默默地堅持。",
         "outcomes": [
           {
             "id": "A",
@@ -5088,7 +5095,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "B",
-            "result": "by Backstreet Boys",
+            "result": "by One Direction",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -5100,7 +5107,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "by Backstreet Boys",
+          "by One Direction",
           0,
           -5,
           10,
@@ -5144,7 +5151,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "D",
-            "result": "by One Direction",
+            "result": "by Backstreet Boys",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -5156,7 +5163,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "by One Direction",
+          "by Backstreet Boys",
           0,
           -5,
           10,
@@ -5169,23 +5176,9 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "social",
-    "description": "宿營口號，我們是資工系宿營，但我們的口號和電機系有關",
+    "description": "宿營口號，我們是資工系宿營，但我們的口號和電機系有關。",
     "rarity": "待定",
     "memo": "有事找電機><",
-    "campus": "ccu"
-  },
-  {
-    "id": "SOC011",
-    "title": "91",
-    "question": null,
-    "choices": [],
-    "issues": [
-      "缺問題或選項不足"
-    ],
-    "category": "social",
-    "description": "這是很便宜的KTV，只是要下山",
-    "rarity": "待定",
-    "memo": "https://maps.app.goo.gl/i9p3bjdxDkYoNCty8",
     "campus": "ccu"
   },
   {
@@ -5223,11 +5216,11 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "把朋友以為是曖昧對象，瘋狂告白",
+        "label": "把朋友以為是曖昧對象，瘋狂告白。",
         "outcomes": [
           {
             "id": "B",
-            "result": "被朋友發到脆上公審，廣為流傳，路上看到的人都會學一下",
+            "result": "被朋友發到脆上公審，廣為流傳，路上看到的人都會學一下。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -5239,7 +5232,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "被朋友發到脆上公審，廣為流傳，路上看到的人都會學一下",
+          "被朋友發到脆上公審，廣為流傳，路上看到的人都會學一下。",
           0,
           -5,
           -30,
@@ -5283,7 +5276,7 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "跑到路邊狂吐，和小新一起睡覺",
+        "label": "跑到路邊狂吐，和小新一起睡覺。",
         "outcomes": [
           {
             "id": "D",
@@ -5324,7 +5317,7 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "從此愛上，每天狂打",
+        "label": "從此愛上，每天狂打。",
         "outcomes": [
           {
             "id": "A",
@@ -5334,7 +5327,7 @@ const eventCatalog = [
               "academics": -20,
               "energy": -10,
               "social": 30,
-              "stress": 50,
+              "stress": 30,
               "money": -500
             }
           }
@@ -5344,7 +5337,7 @@ const eventCatalog = [
           -20,
           -10,
           30,
-          50,
+          30,
           -500,
           null
         ],
@@ -5352,11 +5345,11 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "拒絕朋友，在家卷",
+        "label": "拒絕朋友，在家卷。",
         "outcomes": [
           {
             "id": "B",
-            "result": "你朋友覺得你沒料，跟你絕交",
+            "result": "你朋友覺得你沒料，跟你絕交。",
             "probability": 100,
             "effects": {
               "academics": 20,
@@ -5368,7 +5361,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "你朋友覺得你沒料，跟你絕交",
+          "你朋友覺得你沒料，跟你絕交。",
           20,
           -5,
           -30,
@@ -5380,7 +5373,7 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "拒絕，在家偷卷，然後嗆朋友都不揪自己",
+        "label": "拒絕，在家偷卷，然後嗆朋友都不揪自己。",
         "outcomes": [
           {
             "id": "C",
@@ -5408,7 +5401,7 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "答應，但在喝酒的時候還在偷卷",
+        "label": "答應，但在喝酒的時候還在偷卷。",
         "outcomes": [
           {
             "id": "D",
@@ -5437,7 +5430,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "special",
-    "description": "感覺之後失業可以來中正旁邊開麻將館，很賺",
+    "description": "感覺之後失業可以來中正旁邊開麻將館，很賺。",
     "rarity": "待定",
     "memo": null,
     "campus": "ccu"
@@ -5574,7 +5567,7 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "算了，不翹課怎麼叫大學生呢，繼續睡",
+        "label": "算了，不翹課怎麼叫大學生呢，繼續睡。",
         "outcomes": [
           {
             "id": "A",
@@ -5602,11 +5595,11 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "我超乖，怎麼可以翹課!狂奔去教室",
+        "label": "我超乖，怎麼可以翹課!狂奔去教室。",
         "outcomes": [
           {
             "id": "B",
-            "result": "結果你還是遲到，而且又累又渴快熱死",
+            "result": "結果你還是遲到，而且又累又渴快熱死。",
             "probability": 100,
             "effects": {
               "academics": 5,
@@ -5618,7 +5611,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "結果你還是遲到，而且又累又渴快熱死",
+          "結果你還是遲到，而且又累又渴快熱死。",
           5,
           -15,
           0,
@@ -5645,7 +5638,7 @@ const eventCatalog = [
           },
           {
             "id": "C2",
-            "result": "朋友狂奔來找你，但他也遲到了，所以爆打你一頓",
+            "result": "朋友狂奔來找你，但他也遲到了，所以爆打你一頓。",
             "probability": 50.0,
             "effects": {
               "academics": -5,
@@ -5656,7 +5649,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "結果 ID：C1\n結果描述：沒朋友call不到\n機率：50%\n\n結果 ID：C2\n結果描述：朋友狂奔來找你，但他也遲到了，所以爆打你一頓\n機率：50%",
+          "結果 ID：C1\n結果描述：沒朋友call不到\n機率：50%\n\n結果 ID：C2\n結果描述：朋友狂奔來找你，但他也遲到了，所以爆打你一頓。\n機率：50%",
           -5,
           -5,
           "C2-20",
@@ -5697,7 +5690,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "transport",
-    "description": "走20分鐘的路去上課，然後太陽超大，還要爬坡",
+    "description": "走20分鐘的路去上課，然後太陽超大，還要爬坡。",
     "rarity": "待定",
     "memo": "記得時刻檢查電動車電量",
     "campus": "ccu"
@@ -5709,11 +5702,11 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "哈怎樣我錢多，搭UBER",
+        "label": "哈怎樣我錢多，搭UBER。",
         "outcomes": [
           {
             "id": "A",
-            "result": "爽爛，計程車司機跟你大聊年輕經歷",
+            "result": "爽爛，計程車司機跟你大聊年輕經歷。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -5725,7 +5718,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "爽爛，計程車司機跟你大聊年輕經歷",
+          "爽爛，計程車司機跟你大聊年輕經歷。",
           0,
           5,
           10,
@@ -5737,11 +5730,11 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "破中正，繼續等",
+        "label": "破中正，繼續等。",
         "outcomes": [
           {
             "id": "B1",
-            "result": "滑了一個小時的手機，脖子超酸但還是等到了公車",
+            "result": "滑了一個小時的手機，脖子超酸但還是等到了公車。",
             "probability": 50.0,
             "effects": {
               "academics": 0,
@@ -5753,7 +5746,7 @@ const eventCatalog = [
           },
           {
             "id": "B2",
-            "result": "發現站錯站，強制搭UBER",
+            "result": "發現站錯站，強制搭UBER。",
             "probability": 50.0,
             "effects": {
               "academics": 0,
@@ -5765,7 +5758,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "結果 ID：B1\n結果描述：滑了一個小時的手機，脖子超酸但還是等到了公車\n機率：50%\n\n結果 ID：B2\n結果描述：發現站錯站，強制搭UBER\n機率：50%",
+          "結果 ID：B1\n結果描述：滑了一個小時的手機，脖子超酸但還是等到了公車。\n機率：50%\n\n結果 ID：B2\n結果描述：發現站錯站，強制搭UBER。\n機率：50%",
           0,
           "B1: -10\nB2: -15",
           0,
@@ -5777,7 +5770,7 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "展現友誼的時刻，把同學當UBER",
+        "label": "展現友誼的時刻，把同學當UBER。",
         "outcomes": [
           {
             "id": "C",
@@ -5805,11 +5798,11 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "騎電腳下山，自己奔赴火車站",
+        "label": "騎電腳下山，自己奔赴火車站。",
         "outcomes": [
           {
             "id": "D",
-            "result": "與命運對抗，有可能遇到危險",
+            "result": "與命運對抗，有可能遇到危險。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -5821,7 +5814,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "與命運對抗，有可能遇到危險",
+          "與命運對抗，有可能遇到危險。",
           0,
           -10,
           0,
@@ -5878,7 +5871,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "B",
-            "result": "坐前面籃子，體驗四貼後的翻車大禮包",
+            "result": "坐前面籃子，體驗四貼後的翻車大禮包。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -5890,7 +5883,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "坐前面籃子，體驗四貼後的翻車大禮包",
+          "坐前面籃子，體驗四貼後的翻車大禮包。",
           0,
           -25,
           5,
@@ -5902,11 +5895,11 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "覺得有料，當天回去跟同學嘗試",
+        "label": "覺得有料，當天回去跟同學嘗試。",
         "outcomes": [
           {
             "id": "C",
-            "result": "乾摔死，甩尾翻車",
+            "result": "乾摔死，甩尾翻車。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -5918,7 +5911,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "乾摔死，甩尾翻車",
+          "乾摔死，甩尾翻車。",
           0,
           -25,
           5,
@@ -5947,7 +5940,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "A",
-            "result": "去急診等很久才輪到你，還花一堆錢",
+            "result": "去急診等很久才輪到你，還花一堆錢。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -5959,7 +5952,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "去急診等很久才輪到你，還花一堆錢",
+          "去急診等很久才輪到你，還花一堆錢。",
           0,
           -10,
           0,
@@ -6003,7 +5996,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "C",
-            "result": "你贏得了三寶比賽，但被發到脆上公審",
+            "result": "你贏得了三寶比賽，但被發到脆上公審。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -6015,7 +6008,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "你贏得了三寶比賽，但被發到脆上公審",
+          "你贏得了三寶比賽，但被發到脆上公審。",
           0,
           -5,
           -20,
@@ -6027,11 +6020,11 @@ const eventCatalog = [
       },
       {
         "id": "D",
-        "label": "心理os:乾~%$#@，甚麼時候禁電腳",
+        "label": "心理os:乾~%$#@，甚麼時候禁電腳。",
         "outcomes": [
           {
             "id": "D",
-            "result": "發脆公審，引發熱烈關注",
+            "result": "發脆公審，引發熱烈關注。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -6043,7 +6036,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "發脆公審，引發熱烈關注",
+          "發脆公審，引發熱烈關注。",
           0,
           0,
           20,
@@ -6056,7 +6049,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "transport",
-    "description": "很趕著要去點名，結果直接被三寶搞到大摔車，只能去大林慈濟",
+    "description": "很趕著要去點名，結果直接被三寶搞到大摔車，只能去大林慈濟。",
     "rarity": "待定",
     "memo": null,
     "campus": "ccu"
@@ -6100,7 +6093,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "B",
-            "result": "哈哈，怎麼可能，做什麼美夢，再吵繳一百",
+            "result": "哈哈，怎麼可能，做什麼美夢，再吵繳一百。",
             "probability": 100,
             "effects": {
               "academics": -10,
@@ -6112,7 +6105,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "哈哈，怎麼可能，做什麼美夢，再吵繳一百",
+          "哈哈，怎麼可能，做什麼美夢，再吵繳一百。",
           -10,
           0,
           0,
@@ -6128,7 +6121,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "C",
-            "result": "聽到要50元後，直接下船，解掉",
+            "result": "聽到要50元後，直接下船，解掉。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -6140,7 +6133,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "聽到要50元後，直接下船，解掉",
+          "聽到要50元後，直接下船，解掉。",
           0,
           0,
           0,
@@ -6156,7 +6149,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "D",
-            "result": "本來月底就沒錢，媽的還被罰，只能每天去白嫖免費鳳梨酥",
+            "result": "本來月底就沒錢，媽的還被罰，只能每天去白嫖免費鳳梨酥。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -6168,7 +6161,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "本來月底就沒錢，媽的還被罰，只能每天去白嫖免費鳳梨酥",
+          "本來月底就沒錢，媽的還被罰，只能每天去白嫖免費鳳梨酥。",
           0,
           0,
           0,
@@ -6181,7 +6174,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "transport",
-    "description": "被少正(中正校長)抓車證，沒辦車證在校門口被警衛攔截，被強制補辦(辦一張50元)，差評",
+    "description": "被少正(中正校長)抓車證，沒辦車證在校門口被警衛攔截，被強制補辦(辦一張50元)，差評。",
     "rarity": "待定",
     "memo": null,
     "campus": "ccu"
@@ -6221,11 +6214,11 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "小心翼翼的避開，瘋狂向別人道歉",
+        "label": "小心翼翼的避開，瘋狂向別人道歉。",
         "outcomes": [
           {
             "id": "B",
-            "result": "沒想到你才是那個亂源，後面的人都在翻你白眼",
+            "result": "沒想到你才是那個亂源，後面的人都在翻你白眼。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -6237,7 +6230,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "沒想到你才是那個亂源，後面的人都在翻你白眼",
+          "沒想到你才是那個亂源，後面的人都在翻你白眼。",
           0,
           0,
           -5,
@@ -6253,7 +6246,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "C",
-            "result": "好啦至少死亡率可以降低一點",
+            "result": "那你期中可能會出車禍",
             "probability": 100,
             "effects": {
               "academics": -15,
@@ -6265,7 +6258,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "好啦至少死亡率可以降低一點",
+          "那你期中可能會出車禍",
           -15,
           10,
           -5,
@@ -6318,7 +6311,7 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "我才是最強三寶，跟著鬼切",
+        "label": "我才是最強三寶，跟著鬼切。",
         "outcomes": [
           {
             "id": "A",
@@ -6346,7 +6339,7 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "「這位是用意念在打方向燈嗎？」，邊罵邊保持距離",
+        "label": "「這位是用意念在打方向燈嗎？」，邊罵邊保持距離。",
         "outcomes": [
           {
             "id": "B",
@@ -6406,7 +6399,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "D",
-            "result": "幹超爽",
+            "result": "乾超爽",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -6418,7 +6411,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "幹超爽",
+          "乾超爽",
           0,
           0,
           -5,
@@ -6443,11 +6436,11 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "???阿不揪喔，我也要，也直接騎過去",
+        "label": "???阿不揪喔，我也要，也直接騎過去。",
         "outcomes": [
           {
             "id": "A",
-            "result": "你被車撞，重傷進急診",
+            "result": "你被車撞，重傷進急診。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -6459,7 +6452,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "你被車撞，重傷進急診",
+          "你被車撞，重傷進急診。",
           0,
           -30,
           0,
@@ -6475,7 +6468,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "B",
-            "result": "被聽到，所以被爆打一頓，大林慈濟報到",
+            "result": "被聽到，所以被爆打一頓，大林慈濟報到。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -6487,7 +6480,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "被聽到，所以被爆打一頓，大林慈濟報到",
+          "被聽到，所以被爆打一頓，大林慈濟報到。",
           0,
           -25,
           -10,
@@ -6499,7 +6492,7 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "果然是嘉義，紅綠燈都是裝飾品",
+        "label": "果然是嘉義，紅綠燈都是裝飾品。",
         "outcomes": [
           {
             "id": "C",
@@ -6531,7 +6524,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "D",
-            "result": "被後面的叭，他也想超車",
+            "result": "被後面的叭，他也想超車。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -6543,7 +6536,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "被後面的叭，他也想超車",
+          "被後面的叭，他也想超車。",
           0,
           0,
           0,
@@ -6568,11 +6561,11 @@ const eventCatalog = [
     "choices": [
       {
         "id": "A",
-        "label": "爽啦，衝衝衝衝衝",
+        "label": "爽啦，衝衝衝衝衝。",
         "outcomes": [
           {
             "id": "A",
-            "result": "要確欸，真的有可能被撞死",
+            "result": "要確欸，真的有可能被撞死。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -6584,7 +6577,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "要確欸，真的有可能被撞死",
+          "要確欸，真的有可能被撞死。",
           0,
           -5,
           0,
@@ -6806,7 +6799,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "transport",
-    "description": "電動車未停停車格而被鎖，阿就沒車位啊，是要我們怎麼樣",
+    "description": "電動車未停停車格而被鎖，阿就沒車位啊，是要我們怎麼樣。",
     "rarity": "待定",
     "memo": null,
     "campus": "ccu"
@@ -6850,7 +6843,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "B",
-            "result": "你很感謝一對有錢的夫妻贊助你，value 一堆東西回嘉",
+            "result": "你很感謝一對有錢的夫妻贊助你，value 一堆東西回嘉。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -6862,7 +6855,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "你很感謝一對有錢的夫妻贊助你，value 一堆東西回嘉",
+          "你很感謝一對有錢的夫妻贊助你，value 一堆東西回嘉。",
           0,
           10,
           5,
@@ -6906,7 +6899,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "D",
-            "result": "你被嗆爆，他們叫你自己滾回來",
+            "result": "你被嗆爆，他們叫你自己滾回來。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -6918,7 +6911,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "你被嗆爆，他們叫你自己滾回來",
+          "你被嗆爆，他們叫你自己滾回來。",
           0,
           0,
           -5,
@@ -6999,11 +6992,11 @@ const eventCatalog = [
       },
       {
         "id": "C",
-        "label": "算了算了，我開上路會撞死人，還是犧牲我的腳就好",
+        "label": "算了算了，我開上路會撞死人，還是犧牲我的腳就好。",
         "outcomes": [
           {
             "id": "C",
-            "result": "走完四年，看你要走遶境還是朝聖之路都輕鬆拿下",
+            "result": "走完四年，看你要走遶境還是朝聖之路都輕鬆拿下。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -7015,7 +7008,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "走完四年，看你要走遶境還是朝聖之路都輕鬆拿下",
+          "走完四年，看你要走遶境還是朝聖之路都輕鬆拿下。",
           0,
           15,
           0,
@@ -7031,7 +7024,7 @@ const eventCatalog = [
         "outcomes": [
           {
             "id": "D",
-            "result": "你覺得朋友開車太帥愛上他了，從此纏著他不放",
+            "result": "你覺得朋友開車太帥愛上他了，從此纏著他不放。",
             "probability": 100,
             "effects": {
               "academics": 0,
@@ -7043,7 +7036,7 @@ const eventCatalog = [
           }
         ],
         "raw": [
-          "你覺得朋友開車太帥愛上他了，從此纏著他不放",
+          "你覺得朋友開車太帥愛上他了，從此纏著他不放。",
           0,
           5,
           15,
@@ -7056,7 +7049,7 @@ const eventCatalog = [
     ],
     "issues": [],
     "category": "transport",
-    "description": "一群人揪團學開車，好像可以一人便宜500，然後可以直接變中正路權最大的四輪大爺",
+    "description": "一群人揪團學開車，好像可以一人便宜500，然後可以直接變中正路權最大的四輪大爺。",
     "rarity": "待定",
     "memo": null,
     "campus": "ccu"
@@ -7068,103 +7061,159 @@ const endingRows = [
     "ending_id": "END001",
     "text": "暴斃(猝死)",
     "stat": "體力",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      18
+    ]
   },
   {
     "ending_id": "END002",
-    "text": "因為長期不運動，被教授誤認為人體模型，搬進實驗室展示",
+    "text": "因為長期不運動，被教授誤認為人體模型，搬進實驗室展示。",
     "stat": "體力",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      18
+    ]
   },
   {
     "ending_id": "END003",
-    "text": "因為太常跑保健中心，被聘為保健中心形象代言人",
+    "text": "因為太常跑保健中心，被聘為保健中心形象代言人。",
     "stat": "體力",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      18
+    ]
   },
   {
     "ending_id": "END004",
     "text": "與宿舍床鋪融為一體，從此成為宿舍的都市傳說。",
     "stat": "體力",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      18
+    ]
   },
   {
     "ending_id": "END005",
-    "text": "被教練看中，去當奧運國手",
+    "text": "被教練看中，去當奧運國手。",
     "stat": "體力",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      84,
+      100
+    ]
   },
   {
     "ending_id": "END006",
-    "text": "每天從嘉義市區跑步到民雄上課，最後被中正大學奉為都市傳說",
+    "text": "每天從嘉義市區跑步到民雄上課，最後被中正大學奉為都市傳說。",
     "stat": "體力",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      84,
+      100
+    ]
   },
   {
     "ending_id": "END007",
-    "text": "體能測驗太強，老師宣布退休",
+    "text": "體能測驗太強，老師宣布退休。",
     "stat": "體力",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      84,
+      100
+    ]
   },
   {
     "ending_id": "END008",
-    "text": "退學經營健身頻道，粉絲突破百萬",
+    "text": "退學經營健身頻道，粉絲突破百萬。",
     "stat": "體力",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      84,
+      100
+    ]
   },
   {
     "ending_id": "END009",
     "text": "延畢",
     "stat": "學業",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      24
+    ]
   },
   {
     "ending_id": "END010",
-    "text": "退學，直接去掃條碼",
+    "text": "退學，直接去掃條碼。",
     "stat": "學業",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      24
+    ]
   },
   {
     "ending_id": "END011",
     "text": "讀到學弟都變教授了，你還在修大一必修。",
     "stat": "學業",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      24
+    ]
   },
   {
     "ending_id": "END012",
     "text": "校園活化石：因為讀太久，被學校列入校史館永久展示。",
     "stat": "學業",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      24
+    ]
   },
   {
     "ending_id": "END013",
     "text": "每科都考 59 分，教授懷疑你是不是故意的。",
     "stat": "學業",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      24
+    ]
   },
   {
     "ending_id": "END014",
     "text": "每年都修同一堂課，教授已經會幫你保留座位。",
     "stat": "學業",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      24
+    ]
   },
   {
     "ending_id": "END015",
-    "text": "考上或推甄台大研究所(學業能力90-94)",
+    "text": "考上或推甄台大研究所(學業能力90-100)",
     "stat": "學業",
     "source_range": "80-100%",
     "specific_range": [
       90,
-      94
+      100
     ]
   },
   {
     "ending_id": "END016",
-    "text": "考上麻省理工(學業能力95-100)",
+    "text": "考上麻省理工(學業能力98-100)",
     "stat": "學業",
     "source_range": "80-100%",
     "specific_range": [
-      95,
+      98,
       100
     ]
   },
@@ -7172,127 +7221,211 @@ const endingRows = [
     "ending_id": "END017",
     "text": "教授看你太優秀，直接把研究室交給你，自己跑去退休。",
     "stat": "學業",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      86,
+      100
+    ]
   },
   {
     "ending_id": "END018",
     "text": "還沒畢業就發表論文，結果教授要求你幫忙改他的論文。",
     "stat": "學業",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      86,
+      100
+    ]
   },
   {
     "ending_id": "END019",
-    "text": "研究報告被誤送到國際研討會，意外獲得世界關注",
+    "text": "研究報告被誤送到國際研討會，意外獲得世界關注。",
     "stat": "學業",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      86,
+      100
+    ]
   },
   {
     "ending_id": "END020",
-    "text": "因為沒有朋友只能待在宿舍修煉，最後成功渡劫飛升",
+    "text": "因為沒有朋友只能待在宿舍修煉，最後成功渡劫飛升。",
     "stat": "社交",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      17
+    ]
   },
   {
     "ending_id": "END021",
-    "text": "整整四年沒有人知道你的名字，畢業紀念冊直接漏掉你",
+    "text": "整整四年沒有人知道你的名字，畢業紀念冊直接漏掉你。",
     "stat": "社交",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      17
+    ]
   },
   {
     "ending_id": "END022",
-    "text": "因為從來沒跟任何人互動，系統判定你是背景 NPC",
+    "text": "因為從來沒跟任何人互動，系統判定你是背景 NPC。",
     "stat": "社交",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      17
+    ]
   },
   {
     "ending_id": "END023",
-    "text": "社交值太低，連詐騙電話都不想打給你",
+    "text": "社交值太低，連詐騙電話都不想打給你。",
     "stat": "社交",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      17
+    ]
   },
   {
     "ending_id": "END024",
-    "text": "走在校園裡每個人都認識你，最後決定直接出來選里長",
+    "text": "走在校園裡每個人都認識你，最後決定直接出來選里長。",
     "stat": "社交",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      88,
+      100
+    ]
   },
   {
     "ending_id": "END025",
     "text": "畢業前認識全校師生，連校門口的狗都會跟你打招呼。",
     "stat": "社交",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      88,
+      100
+    ]
   },
   {
     "ending_id": "END026",
     "text": "加入太多社團，最後所有社團都推舉你當社長。",
     "stat": "社交",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      88,
+      100
+    ]
   },
   {
     "ending_id": "END027",
-    "text": "因為朋友太多，畢業後每天都在主持同學婚禮，副業是主持人",
+    "text": "因為朋友太多，畢業後每天都在主持同學婚禮，副業是主持人。",
     "stat": "社交",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      88,
+      100
+    ]
   },
   {
     "ending_id": "END028",
     "text": "每天都有聚餐，已經三年沒自己付過晚餐錢。",
     "stat": "社交",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      88,
+      100
+    ]
   },
   {
     "ending_id": "END029",
     "text": "因為完全沒有壓力，被系統判定不是地球人，返回母星研究如何統治地球。",
     "stat": "壓力",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      18
+    ]
   },
   {
     "ending_id": "END030",
-    "text": "發瘋(去鳳梨田游泳並附上鳳梨維基百科連結了解鳳梨",
+    "text": "發瘋(去鳳梨田游泳)",
     "stat": "壓力",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      87,
+      100
+    ]
   },
   {
     "ending_id": "END031",
-    "text": "因為報告太多，最後進化成印表機，說話都會發出列印聲",
+    "text": "因為報告太多，最後進化成印表機，說話都會發出列印聲。",
     "stat": "壓力",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      87,
+      100
+    ]
   },
   {
     "ending_id": "END032",
     "text": "期末考、報告、延畢都無法動搖你，最後被寺廟邀請擔任住持。",
     "stat": "壓力",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      18
+    ]
   },
   {
     "ending_id": "END033",
     "text": "因為情緒太穩定，逐漸變成水豚，每天泡在水裡發呆。",
     "stat": "壓力",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      18
+    ]
   },
   {
     "ending_id": "END034",
-    "text": "明明才大學生，卻已經過著退休生活，早上六點起床泡茶",
+    "text": "明明才大學生，卻已經過著退休生活，早上六點起床泡茶。",
     "stat": "壓力",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      18
+    ]
   },
   {
     "ending_id": "END035",
     "text": "教授宣布明天期末考，你只淡淡地說：「一切都是宇宙的安排。",
     "stat": "壓力",
-    "source_range": "0-20%"
+    "source_range": "0-20%",
+    "specific_range": [
+      0,
+      18
+    ]
   },
   {
     "ending_id": "END036",
     "text": "壓力突破人類極限，意識離開肉體，跑去宇宙觀察自己的期末報告。",
     "stat": "壓力",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      87,
+      100
+    ]
   },
   {
     "ending_id": "END037",
     "text": "看到任何穿襯衫的人，都會下意識喊：「教授，我作業明天交！」",
     "stat": "壓力",
-    "source_range": "80-100%"
+    "source_range": "80-100%",
+    "specific_range": [
+      87,
+      100
+    ]
   },
   {
     "ending_id": "END038",
@@ -7302,7 +7435,7 @@ const endingRows = [
   },
   {
     "ending_id": "END039",
-    "text": "去玩魷魚遊戲靠著各大賣場的試吃活動生存，最後成為美食評論家。",
+    "text": "靠著各大賣場的試吃活動生存，最後成為美食評論家。",
     "stat": "金錢",
     "source_range": "生活費歸零"
   },

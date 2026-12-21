@@ -16,7 +16,7 @@ async function main() {
     await page.goto(pathToFileURL(path.join(root, "index.html")).href);
     const coverage = await page.evaluate(()=>{
       const names=new Set(), departments=new Set(), avatars=new Set(), mottos=new Set();
-      const ranges={academics:[35,75],energy:[50,90],social:[30,75],stress:[10,35],money:[9000,9000]};
+      const ranges={academics:[30,92],energy:[55,95],social:[30,75],stress:[5,30],money:[9000,9000]};
       const pairs={"顧北辰":"assets/portraits/gu_beichen.png","柳如煙":"assets/portraits/liu_ruyan.png"};
       const counts={"顧北辰":0,"柳如煙":0};
       const others=characterData.names.filter(name=>!pairs[name]);

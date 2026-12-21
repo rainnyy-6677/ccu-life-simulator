@@ -7,12 +7,14 @@ function rollSurprise(random = Math.random) {
   return random() < 0.05;
 }
 
-function graduationPool(stats) {
+const mitChance = 0.46;
+function graduationPool(stats, random = Math.random) {
   return endingRows.filter(row => {
     if (!row.stat || row.stat === "金錢") return false;
     const value = stats[statKeys[row.stat]];
     const [min, max] = row.specific_range ?? (row.source_range === "0-20%" ? [0, 20] : [80, 100]);
-    return value >= min && value <= max;
+    if (value < min || value > max || !Number.isFinite(value)) return false;
+    return row.ending_id !== "END016" || random() < mitChance;
   });
 }
 

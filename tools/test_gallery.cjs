@@ -62,7 +62,7 @@ async function test() {
     const expected=["END044"];
     for (const [id,choiceId,money,stress,result,title] of [
       ["DOR003","C",109000,30,"有個神秘人花重金買下了你的特製香水","被神秘人抓走，關起來研製香水"],
-      ["SOC006","B",8500,35,"沒想到遇到金主，你被包養了","沒想到遇到金主，你被包養了🥳"]
+      ["SOC006","B",8500,35,"沒想到遇到金主，你被包養了。","沒想到遇到金主，你被包養了🥳"]
     ]) {
       const key=id+"-"+choiceId;
       const index=await page.evaluate(([id,choiceId])=>{

@@ -121,13 +121,13 @@ const characterData = {
   ],
   stats: {
     "academics": {
-      "min": 35,
-      "max": 75,
+      "min": 30,
+      "max": 92,
       "step": 1
     },
     "energy": {
-      "min": 50,
-      "max": 90,
+      "min": 55,
+      "max": 95,
       "step": 1
     },
     "social": {
@@ -136,8 +136,8 @@ const characterData = {
       "step": 1
     },
     "stress": {
-      "min": 10,
-      "max": 35,
+      "min": 5,
+      "max": 30,
       "step": 1
     },
     "money": {

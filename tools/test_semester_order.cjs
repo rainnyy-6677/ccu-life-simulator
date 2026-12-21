@@ -72,7 +72,7 @@ const { pathToFileURL } = require("node:url");
           Object.assign(state.player.stats,baseline,{stress:40});
           const choice=state.event.choices.find(c=>c.outcomes.length && c.outcomes.every(o=>!o.directEnding));
           chooseOption(choice);
-          check(state.history[i].livingCost===((i+1)%3===0?800:0),"fee");
+          check(state.history[i].livingCost===((i+1)%3===0?670:0),"fee");
           advanceGame();
         }
         check(state.finished && !state.early && state.seenEventIds.size===24,"graduation");

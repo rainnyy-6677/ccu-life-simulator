@@ -32,6 +32,7 @@ async function main() {
         }
       }
       for(const i of [0,1]) ids.add(resolveEnding(stats,{graduation:true},a=>a[i],()=>true).ending_id);
+      for (const row of graduationPool({...stats,academics:100},()=>0)) ids.add(row.ending_id);
       const direct=campusEvents.flatMap(e=>e.choices.flatMap(c=>c.outcomes
         .filter(r=>r.directEnding).map(r=>r.directEnding.ending_id)));
       return {count:ids.size,direct};
@@ -83,7 +84,7 @@ async function main() {
             expected[key]=key==="money"?value:Math.max(0,Math.min(100,value));
             if(expected[key]!==current.stats[key]) changed=true;
           }
-          const fee = !current.card && seen.size % 3 === 0 ? 800 : 0;
+          const fee = !current.card && seen.size % 3 === 0 ? 670 : 0;
           expected.money = Math.max(0, expected.money - fee);
           assert.equal(after.last.livingCost, fee);
           assert.deepEqual(after.stats,expected);

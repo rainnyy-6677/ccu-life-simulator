@@ -29,19 +29,22 @@ async function test() {
       const resolve = (changes, options = {}, pick = first, roll = () => false) =>
         resolveEnding({...stats, ...changes}, options, pick, roll);
       check(resolve({}, {graduation:true}).ending_id === "END043", "normal");
+      const limits={academics:[24,86],energy:[18,84],social:[17,88],stress:[18,87]};
       for (const [label, key] of Object.entries(statKeys)) {
         if (key !== "stress" && key !== "academics") {
           for (const value of [0, -1]) check(resolve({[key]:value}).stat === label, key);
         }
         if (key === "money") continue;
-        for (const v of [1,20,21,79,80,100]) {
-          check(Boolean(graduationPool({...stats,[key]:v}).length) === (v<=20 || v>=80), key + v);
+        const [lo,hi]=limits[key];
+        for (const v of [1,lo,lo+1,hi-1,hi,100]) {
+          check(Boolean(graduationPool({...stats,[key]:v}).length) === (v<=lo || v>=hi), key + v);
         }
       }
       for (let v=80; v<=100; v++) {
-        const ids = graduationPool({...stats, academics:v}).map(r => r.ending_id);
-        check(ids.includes("END015") === (v>=90 && v<=94), "NTU");
-        check(ids.includes("END016") === (v>=95), "MIT");
+        const ids = graduationPool({...stats, academics:v},()=>0).map(r => r.ending_id);
+        check(ids.includes("END015") === (v>=90), "NTU");
+        check(ids.includes("END016") === (v>=98), "MIT");
+        check(!graduationPool({...stats,academics:v},()=>mitChance).some(r=>r.ending_id==="END016"),"MIT gate");
       }
       const direct = eventCatalog.find(e => e.id==="FOD001").choices[1].outcomes[0].directEnding;
       check(resolve({energy:0}, {direct}, first).stat === "體力", "zero first");
@@ -50,7 +53,7 @@ async function test() {
       check(resolve({academics:0}, {}, first, forbidden) === null, "academic recovery");
       check(resolve({academics:0}, {direct}, first, forbidden) === direct, "direct at zero academics");
       check(resolve({academics:0, social:0}, {}, first, forbidden).stat === "社交", "social still ends");
-      for (const academics of [0,20,80,100]) {
+      for (const academics of [0,20,90,100]) {
         const row = resolve({academics}, {graduation:true});
         check(row.stat === "學業" && row.source_range === (academics<=20 ? "0-20%" : "80-100%"), "academic graduation");
       }
@@ -71,8 +74,8 @@ async function test() {
       check(resolve({}, {}, first, forbidden)===null, "no surprise per event");
       check(resolve({}, {graduation:true}, first, ()=>true).category==="驚喜結局","surprise");
       check(resolve({energy:10}, {graduation:true}, last, ()=>true).ending_id==="END045","extreme surprise");
-      check(resolve({energy:20,social:80},{graduation:true},first).stat==="體力" &&
-        resolve({energy:20,social:80},{graduation:true},last).stat==="社交","multiple");
+      check(resolve({energy:15,social:90},{graduation:true},first).stat==="體力" &&
+        resolve({energy:15,social:90},{graduation:true},last).stat==="社交","multiple");
       let hits=0;
       for(let i=0;i<10000;i++) {
         const ending = resolve({}, {graduation:true}, first, ()=>rollSurprise(()=>i/10000));
@@ -177,9 +180,12 @@ async function test() {
     assert.equal(await page.evaluate(()=>state.finished && state.semester===8 && rolls===1),true);
     await page.evaluate(()=>{startGame();showEvent(campusEvents[0]);Math.random=()=>0.1;state.player.stats.stress=50;chooseOption(state.event.choices[1]);});
     assert.equal(await page.getAttribute("#graduation","data-ending"),"FOD001-B1");
+    // Finish decoding the outgoing portrait before replacing it in the next run.
+    await page.locator("#review-avatar").evaluate(img=>img.decode());
     await page.evaluate(()=>{startGame();showEvent(campusEvents[0]);state.player.stats.social=5;chooseOption(state.event.choices[0]);});
     assert.equal(await page.evaluate(()=>state.finished && state.early && state.player.stats.social===0 && rolls===1),true);
     const id = await page.getAttribute("#graduation","data-ending");
+    await page.locator("#review-avatar").evaluate(img=>img.decode());
     await page.reload();
     await page.click("#gallery-button");
     assert.equal(await page.evaluate(id=>unlocked.has(id),id),true);

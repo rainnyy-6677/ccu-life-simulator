@@ -1,7 +1,9 @@
 const TOTAL_SEMESTERS = 8;
 const EVENTS_PER_SEMESTER = 3;
 const LIVING_COST_INTERVAL = 3;
-const LIVING_COST = 800;
+const LIVING_COST = 670;
+const directEventIds = new Set(["CAM003","CAM010","DOR003","FOD001","SOC006","SPE001"]);
+const directEventWeight = 0.79;
 const DEFAULT_CAMPUS = "ccu";
 const years = ["大一", "大二", "大三", "大四"];
 const campusEvents = typeof generatedEvents !== "undefined" && Array.isArray(generatedEvents)
@@ -103,7 +105,15 @@ function drawFromPool(pool) {
     (hasBlackCard(player) || event.choices.every(choice => (choice.outcomes ?? [choice]).every(
       outcome => outcome.effects.money == null || player.stats.money + outcome.effects.money >= 0)))
   );
-  return availableEvents.length ? pickRandom(availableEvents) : null;
+  if (!availableEvents.length) return null;
+  if (pool !== campusEvents) return pickRandom(availableEvents);
+  let total = 0;
+  const cumulative = availableEvents.map(event => {
+    total += directEventIds.has(event.id) ? directEventWeight : 1;
+    return total;
+  });
+  const ticket = Math.random() * total;
+  return availableEvents[cumulative.findIndex(limit => ticket < limit)];
 }
 
 function semesterPools(hasAbs) {
