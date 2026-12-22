@@ -22,7 +22,8 @@ async function main() {
       const others=characterData.names.filter(name=>!pairs[name]);
       if(others.length!==68||new Set(characterData.names).size!==70) throw Error("names");
       const total=characterData.nameWeights.reduce((a,b)=>a+b,0);
-      if(total!==170 || characterData.names.some((name,i)=>characterData.nameWeights[i] !== (pairs[name]?17:2))) throw Error("weights");
+      const expectedWeight=name=>name==="顧北辰"?85:name==="柳如煙"?119:22;
+      if(total!==1700 || characterData.names.some((name,i)=>characterData.nameWeights[i] !== expectedWeight(name))) throw Error("weights");
       if(characterData.mottos.filter(m=>m.category==="渣人語錄").length!==15) throw Error("mottos");
       for(let i=0;i<100000;i++) {
         const p=createPlayer("ccu");
@@ -59,7 +60,7 @@ async function main() {
           const name=drawPlayerName();
           bins.set(name,bins.get(name)+1);
         }
-        for(const [name,n] of bins)if(n!==(pairs[name]?170:20))throw Error(name);
+        for(const [name,n] of bins)if(n!==expectedWeight(name))throw Error(name);
         for(const [index,name] of Object.keys(pairs).entries()){
           for(const value of [0,.99999]){
             let n=0;
@@ -76,7 +77,7 @@ async function main() {
     });
     assert.deepEqual(coverage.sizes,[70,31,62,74]);
     console.log(coverage.counts);
-    for(const count of Object.values(coverage.counts))assert(Math.abs(count-10000)<600);
+    for(const [name,count] of Object.entries(coverage.counts))assert(Math.abs(count-(name==="顧北辰"?5000:7000))<600);
     const portraits=await page.evaluate(async()=>{
       const counts=new Map(characterData.avatars.map(path=>[path,0]));
       const original=Math.random;

@@ -6464,7 +6464,7 @@ const eventCatalog = [
       },
       {
         "id": "B",
-        "label": "問旁邊的人，「欸，他是色盲嗎?」",
+        "label": "小新到你旁邊說: 狗都比你會看馬路",
         "outcomes": [
           {
             "id": "B",
