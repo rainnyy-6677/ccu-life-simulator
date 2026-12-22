@@ -70,9 +70,19 @@ const characterData = {
     "鄭明德",
     "謝月娥",
     "郭清水",
-    "洪素貞"
+    "洪素貞",
+    "聖誕阿鳳",
+    "鹿過早八",
+    "雪人融融",
+    "禮物阿橘",
+    "薑餅學長",
+    "水豚暖暖",
+    "平安夜貓",
+    "企鵝小派",
+    "樹懶得動",
+    "鈴鐺阿柴"
   ],
-  nameWeights: [22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 85, 119, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22],
+  nameWeights: [63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 340, 476, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 170, 170, 170, 170, 170, 170, 170, 170, 170, 170],
   departments: [
     {"id":"chinese","name":"中國文學學系","college":"文學院"},
     {"id":"foreign","name":"外國語文學學系","college":"文學院"},
@@ -112,6 +122,16 @@ const characterData = {
     "柳如煙": {"text":"哥哥若是忙，便去陪那些個好姐姐罷了，何苦來我這里應卯?"}
   },
   namedAvatars: {
+    "聖誕阿鳳": "assets/portraits/christmas_001.png",
+    "鹿過早八": "assets/portraits/christmas_002.png",
+    "雪人融融": "assets/portraits/christmas_003.png",
+    "禮物阿橘": "assets/portraits/christmas_004.png",
+    "薑餅學長": "assets/portraits/christmas_005.png",
+    "水豚暖暖": "assets/portraits/christmas_006.png",
+    "平安夜貓": "assets/portraits/christmas_007.png",
+    "企鵝小派": "assets/portraits/christmas_008.png",
+    "樹懶得動": "assets/portraits/christmas_009.png",
+    "鈴鐺阿柴": "assets/portraits/christmas_010.png",
     "顧北辰": "assets/portraits/gu_beichen.png",
     "柳如煙": "assets/portraits/liu_ruyan.png"
   },

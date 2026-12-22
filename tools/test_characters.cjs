@@ -18,17 +18,19 @@ async function main() {
       const names=new Set(), departments=new Set(), avatars=new Set(), mottos=new Set();
       const ranges={academics:[30,92],energy:[55,95],social:[30,75],stress:[5,30],money:[9000,9000]};
       const pairs={"顧北辰":"assets/portraits/gu_beichen.png","柳如煙":"assets/portraits/liu_ruyan.png"};
-      const counts={"顧北辰":0,"柳如煙":0};
+      const seasonal=["聖誕阿鳳","鹿過早八","雪人融融","禮物阿橘","薑餅學長","水豚暖暖","平安夜貓","企鵝小派","樹懶得動","鈴鐺阿柴"];
+      seasonal.forEach((name,i)=>pairs[name]="assets/portraits/christmas_"+String(i+1).padStart(3,"0")+".png");
+      const counts=Object.fromEntries(Object.keys(pairs).map(name=>[name,0]));
       const others=characterData.names.filter(name=>!pairs[name]);
-      if(others.length!==68||new Set(characterData.names).size!==70) throw Error("names");
+      if(others.length!==68||new Set(characterData.names).size!==80) throw Error("names");
       const total=characterData.nameWeights.reduce((a,b)=>a+b,0);
-      const expectedWeight=name=>name==="顧北辰"?85:name==="柳如煙"?119:22;
-      if(total!==1700 || characterData.names.some((name,i)=>characterData.nameWeights[i] !== expectedWeight(name))) throw Error("weights");
+      const expectedWeight=name=>name==="顧北辰"?340:name==="柳如煙"?476:seasonal.includes(name)?170:63;
+      if(total!==6800 || characterData.names.some((name,i)=>characterData.nameWeights[i] !== expectedWeight(name))) throw Error("weights");
       if(characterData.mottos.filter(m=>m.category==="渣人語錄").length!==15) throw Error("mottos");
       for(let i=0;i<100000;i++) {
         const p=createPlayer("ccu");
         if(pairs[p.name]){
-          if(p.motto!==characterData.namedMottos[p.name])throw Error("motto pairing");
+          if(seasonal.includes(p.name)?!characterData.mottos.includes(p.motto):p.motto!==characterData.namedMottos[p.name])throw Error("motto pairing");
           if(p.avatar!==pairs[p.name]||characterData.avatars.includes(p.avatar))throw Error("pair");
           counts[p.name]++;
         }else if(!characterData.avatars.includes(p.avatar))throw Error("regular avatar");
@@ -49,14 +51,14 @@ async function main() {
             Math.random=()=>n++===index?roll:0;
             const p=createPlayer("ccu");
             [p.name,p.department,p.avatar,p.motto].forEach((value,j)=>{
-              if(value!==(j===2&&pairs[p.name]?pairs[p.name]:j===3&&pairs[p.name]?characterData.namedMottos[p.name]:pools[j][index===j?k:0])) throw Error("linked pools");
+              if(value!==(j===2&&pairs[p.name]?pairs[p.name]:j===3&&characterData.namedMottos[p.name]?characterData.namedMottos[p.name]:pools[j][index===j?k:0])) throw Error("linked pools");
             });
             if(Object.entries(ranges).some(([key,[min]])=>p.stats[key]!==min)) throw Error("stat coupling");
           }
         }
         const bins=new Map(characterData.names.map(n=>[n,0]));
-        for(let i=0;i<1700;i++){
-          Math.random=()=>(i+.5)/1700;
+        for(let i=0;i<6800;i++){
+          Math.random=()=>(i+.5)/6800;
           const name=drawPlayerName();
           bins.set(name,bins.get(name)+1);
         }
@@ -68,16 +70,16 @@ async function main() {
             Math.random=()=>n++===0 ? (start+.5)/total : value;
             const p=createPlayer("ccu");
             if(p.name!==name||p.avatar!==pairs[name]||p.department!==characterData.departments.at(value?-1:0)||
-              p.motto!==characterData.namedMottos[name]||
+              p.motto!==(characterData.namedMottos[name]??characterData.mottos.at(value?-1:0))||
               Object.entries(ranges).some(([key,r])=>p.stats[key]!==r[value?1:0]))throw Error("special coupling");
           }
         }
       } finally { Math.random=original; }
       return {sizes:[names.size,departments.size,avatars.size,mottos.size],counts};
     });
-    assert.deepEqual(coverage.sizes,[70,31,62,74]);
+    assert.deepEqual(coverage.sizes,[80,31,72,74]);
     console.log(coverage.counts);
-    for(const [name,count] of Object.entries(coverage.counts))assert(Math.abs(count-(name==="顧北辰"?5000:7000))<600);
+    for(const [name,count] of Object.entries(coverage.counts))assert(Math.abs(count-(name==="顧北辰"?5000:name==="柳如煙"?7000:2500))<600);
     const portraits=await page.evaluate(async()=>{
       const counts=new Map(characterData.avatars.map(path=>[path,0]));
       const original=Math.random;
@@ -94,11 +96,17 @@ async function main() {
         await image.decode();
         if(count!==200 || image.naturalWidth!==64 || image.naturalHeight!==64) throw Error(path);
       }
-      return [...counts.keys()];
+      for(const path of Object.values(characterData.namedAvatars)){
+        const image=new Image();
+        image.src=path;
+        await image.decode();
+        if(image.naturalWidth!==64||image.naturalHeight!==64)throw Error(path);
+      }
+      return [...counts.keys(),...Object.values(characterData.namedAvatars)];
     });
     assert.equal(portraits.filter(p=>p.includes("/human_")).length,38);
     assert.equal(portraits.filter(p=>p.includes("/special_")).length,22);
-    assert.equal(new Set(portraits.map(p=>fs.readFileSync(path.join(root,p),"base64"))).size,60);
+    assert.equal(new Set(portraits.map(p=>fs.readFileSync(path.join(root,p),"base64"))).size,72);
     const starts=[];
     for(let i=0;i<12;i++) {
       await page.click(i?"#restart":"#start");
